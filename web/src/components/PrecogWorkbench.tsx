@@ -652,9 +652,9 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
           </div>
 
           <SpotlightCard
-            className="grid grid-cols-1 lg:grid-cols-12 items-stretch"
             spotlightColor="rgba(59, 130, 246, 0.22)"
           >
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
             {/* Left: Leica/Dieter Rams Compiler Monolith Studio Render */}
             <div className="lg:col-span-7 relative min-h-[300px] sm:min-h-[380px] bg-[#05070B] overflow-hidden border-b lg:border-b-0 lg:border-r border-white/[0.08]">
               <img
@@ -757,6 +757,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
                 </button>
               </div>
             </div>
+                      </div>
           </SpotlightCard>
         </div>
       </section>
