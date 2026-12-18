@@ -8,7 +8,7 @@
     "files": 186,
     "chars": 3437879,
     "sha256": "966d014cd7d3dc214ac4ca45bef611a17aae73767cb22510968262e73656a627",
-    "oracle_cases": 18328,
+    "oracle_cases": 18069,
     "oracle_runtime_s": 4.9
   },
   "freeze": {
@@ -149,7 +149,7 @@
   "ribbon": {
     "total_files": 186,
     "total_chars": 3430997,
-    "prompt_tokens_full": 866028,
+    "prompt_tokens_full": 865882,
     "prompt_tokens_baseline": 128000,
     "baseline_share": 0.1478,
     "groups": [

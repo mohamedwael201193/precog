@@ -210,7 +210,7 @@ export function ThermalReceipt({
 
   return (
     <div className={`w-full ${compact ? "max-w-full" : "max-w-[440px] mx-auto"}`}>
-      {/* Machined obsidian printer slot housing (dqnamo tactile style) */}
+      {/* Machined obsidian printer slot housing */}
       <div className="rounded-t-xl border border-white/15 bg-[#090D16] px-3.5 pt-2.5 pb-2 shadow-[0_8px_24px_rgba(0,0,0,0.6)]">
         <div className="flex items-center justify-between text-[9.5px] font-mono text-[#94A3B8] mb-1.5">
           <span className="tracking-wider">

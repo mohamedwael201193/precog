@@ -8,6 +8,7 @@ interface ShearToggleProps {
   metricScope?: "case" | "aggregate";
   onScopeChange?: (scope: "case" | "aggregate") => void;
   compact?: boolean;
+  totalCases?: number;
 }
 
 export function ShearToggle({
@@ -16,6 +17,7 @@ export function ShearToggle({
   metricScope = "case",
   onScopeChange,
   compact = false,
+  totalCases = 8,
 }: ShearToggleProps) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -80,7 +82,7 @@ export function ShearToggle({
                 : "text-[#94A3B8] hover:text-white"
             }`}
           >
-            All 8 Gate
+            All {totalCases} Cases
           </button>
         </div>
       )}

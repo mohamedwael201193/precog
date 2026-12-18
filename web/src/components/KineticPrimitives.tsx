@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion, useSpring, useTransform } from "framer-motion";
 
 /* ============================================================================
- * 1. BlurText — ReactBits-inspired staggered word blur-to-crisp reveal
+ * 1. BlurText — Staggered word blur-to-crisp reveal
  * ========================================================================== */
 interface BlurTextProps {
   text: string;
@@ -42,7 +42,7 @@ export function BlurText({
 }
 
 /* ============================================================================
- * 2. SpotlightCard — Cursify / ReactBits cursor-tracking radial cobalt glow
+ * 2. SpotlightCard — Cursor-tracking radial cobalt glow
  * ========================================================================== */
 interface SpotlightCardProps {
   children: React.ReactNode;
@@ -229,7 +229,7 @@ export function StarlightCanvas({ className = "" }: { className?: string }) {
 }
 
 /* ============================================================================
- * 5. RadialArcGauge — PayOnce-inspired animated semicircle instrument gauge
+ * 5. RadialArcGauge — Animated semicircle instrument gauge
  * ========================================================================== */
 interface RadialArcGaugeProps {
   value: number; // 0..100
@@ -324,7 +324,11 @@ export function RadialArcGauge({
           </div>
         </div>
       </div>
-      <div className="mt-1 font-mono text-[10.5px] text-[#94A3B8] text-center pc-num">
+      <div
+        className={`mt-1 font-mono text-[10.5px] text-center pc-num ${
+          sheared ? "text-[#FCA5A5] font-semibold" : "text-[#94A3B8]"
+        }`}
+      >
         {sublabel}
       </div>
     </div>

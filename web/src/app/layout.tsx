@@ -36,9 +36,33 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://precog-savant.vercel.app"),
   title: "PRECOG — Compile nothing. Predict everything.",
   description:
-    "Mental execution of a whole 186-file SQL compiler in one SubQ Savant 1.4 context window. Verified deterministically against 18,069 executable SQL behaviors.",
+    "Mental execution of a whole 186-file SQL compiler in one SubQ Savant 1.4 context window (865,882 tokens). Verified deterministically against 18,069 executable SQL behaviors.",
+  openGraph: {
+    title: "PRECOG — Compile nothing. Predict everything.",
+    description:
+      "99.0% F1 predicting 18,069 SQL outputs across 31 dialects in one 866K-token SubQ Savant 1.4 pass—without executing a single test.",
+    url: "https://precog-savant.vercel.app",
+    siteName: "PRECOG",
+    type: "website",
+    images: [
+      {
+        url: "/images/hero-observatory.jpg",
+        width: 1200,
+        height: 630,
+        alt: "PRECOG — Whole-compiler mental execution for sqlglot powered by SubQ Savant 1.4",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "PRECOG — Compile nothing. Predict everything.",
+    description:
+      "99.0% F1 predicting 18,069 SQL outputs across 31 dialects in one 866K-token SubQ Savant 1.4 pass (+30.2 pts DEEP recall vs 128K Grep).",
+    images: ["/images/hero-observatory.jpg"],
+  },
 };
 
 export default function RootLayout({

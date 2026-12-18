@@ -65,7 +65,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
     {
       key: "coverage",
       label: "Coverage Control",
-      sublabel: "No LLM · predicts all change",
+      sublabel: "Deterministic · predicts all change",
       stats: data.arms.coverage,
     },
   ];
@@ -75,14 +75,20 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
     let wins = 0;
     let ties = 0;
     let losses = 0;
+    const tieIds: string[] = [];
+    let misses = 0;
     for (const c of data.cases) {
       const aF1 = c.arm_a_summary.overall.f1;
       const dF1 = c.arm_d_summary.overall.f1;
       if (aF1 > dF1 + 1e-6) wins++;
       else if (dF1 > aF1 + 1e-6) losses++;
-      else ties++;
+      else {
+        ties++;
+        tieIds.push(c.id);
+      }
+      if (c.arm_a_summary.overall.fn > 0) misses++;
     }
-    return { wins, ties, losses, total: data.cases.length };
+    return { wins, ties, losses, tieIds, misses, total: data.cases.length };
   }, [data.cases]);
 
   const filteredCases = useMemo(() => {
@@ -208,7 +214,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
               01 · 5-Arm Ablation Table
             </h2>
             <span className="font-mono text-xs text-[#94A3B8]">
-              Source: work/gate_precog/scores.json · Recorded real runs
+              Source: data/benchmark.json &amp; data/receipts.json · SHA-256 verified offline
             </span>
           </div>
 
@@ -337,7 +343,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                 aria-label="Comparison bar chart of Overall F1 and DEEP Recall across benchmark arms"
               >
                 {[0, 25, 50, 75, 100].map((pct) => {
-                  const x = 115 + (pct / 100) * 370;
+                  const x = 115 + (pct / 100) * 340;
                   return (
                     <g key={pct}>
                       <line
@@ -368,8 +374,8 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                   { label: "Coverage", arm: data.arms.coverage },
                 ].map((item, idx) => {
                   const yBase = 24 + idx * 40;
-                  const f1W = item.arm.overall.f1 * 370;
-                  const deepW = item.arm.deep.recall * 370;
+                  const f1W = item.arm.overall.f1 * 340;
+                  const deepW = item.arm.deep.recall * 340;
                   return (
                     <g key={item.label}>
                       <text
@@ -470,7 +476,11 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                 })}
 
                 {data.cases.map((c, idx) => {
-                  const xCenter = 74 + idx * 56;
+                  const nCases = Math.max(1, data.cases.length);
+                  const plotW = 445;
+                  const step = plotW / nCases;
+                  const xCenter = 54 + step * (idx + 0.5);
+                  const barW = Math.min(12, Math.max(4, step * 0.24));
                   const aSec = c.receipt_a.total_s;
                   const dSec = c.receipt_d?.total_s ?? 0;
                   const aH = (aSec / maxLat) * 150;
@@ -479,17 +489,17 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                   return (
                     <g key={c.id}>
                       <rect
-                        x={xCenter - 14}
+                        x={xCenter - barW - 1}
                         y={175 - aH}
-                        width={12}
+                        width={barW}
                         height={Math.max(2, aH)}
                         rx={2}
                         fill="#3B82F6"
                       />
                       <rect
-                        x={xCenter + 2}
+                        x={xCenter + 1}
                         y={175 - dH}
-                        width={12}
+                        width={barW}
                         height={Math.max(2, dH)}
                         rx={2}
                         fill="#EF4444"
@@ -499,7 +509,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                         y={194}
                         textAnchor="middle"
                         fill="#CBD5E1"
-                        style={{ fontSize: "10.5px" }}
+                        style={{ fontSize: nCases > 12 ? "8px" : "10.5px" }}
                       >
                         {c.id}
                       </text>
@@ -525,7 +535,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                 02 · Per-Case Breakdown (Honest Wins, Ties &amp; Misses)
               </h2>
               <p className="mt-1 text-sm text-[#94A3B8]">
-                Every tie (M01, M05, M07, M08) and our single miss (M06 C23) are
+                Every tie ({pairedStats.tieIds.join(", ")}) and every miss are
                 published in full. Click any row to inspect SQL diffs.
               </p>
             </div>
@@ -536,7 +546,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                   ["all", `All (${data.cases.length})`],
                   ["a_wins", `Arm A Wins (${pairedStats.wins})`],
                   ["ties", `F1 Ties (${pairedStats.ties})`],
-                  ["misses", "Arm A Misses (1)"],
+                  ["misses", `Arm A Misses (${pairedStats.misses})`],
                 ] as [CaseFilter, string][]
               ).map(([mode, label]) => (
                 <button

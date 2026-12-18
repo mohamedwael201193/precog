@@ -197,9 +197,14 @@ export function DialectWheel({
   const mutStart = activeCase.file_angle.start_deg;
   const mutEnd = Math.max(activeCase.file_angle.end_deg, mutStart + 3.5);
 
+  const slicedPct = ((1 - data.ribbon.baseline_share) * 100).toFixed(1);
+  const retainedPct = (data.ribbon.baseline_share * 100).toFixed(1);
+  const defaultFlips = dialectStatus.get("default");
+  const affectedDialectCount = causalArcs.length + (defaultFlips ? 1 : 0);
+
   const defaultReadout = sheared
-    ? `128K Grep slices 85.2% of sqlglot — ${activeCase.arm_d_summary.overall.fn} of ${activeCase.arm_d_summary.overall.pos} flips lost (NO LEXICAL PATH)`
-    : `${activeCase.file}:${activeCase.line} (${activeCase.symbol || activeCase.mutation_kind}) → ${causalArcs.length} affected SQL dialects via dynamic dispatch`;
+    ? `128K Grep slices ${slicedPct}% of sqlglot — ${activeCase.arm_d_summary.overall.fn} of ${activeCase.arm_d_summary.overall.pos} flips lost (NO LEXICAL PATH)`
+    : `${activeCase.file}:${activeCase.line} (${activeCase.symbol || activeCase.mutation_kind}) → ${affectedDialectCount} affected SQL dialect${affectedDialectCount === 1 ? "" : "s"}${defaultFlips ? ` (incl. ${defaultFlips.flips} generic default)` : ""} via dynamic dispatch`;
 
   return (
     <div className="flex flex-col items-center w-full">
@@ -643,7 +648,7 @@ export function DialectWheel({
               className="font-mono font-semibold"
               style={{ fontSize: "10.5px", letterSpacing: "0.05em" }}
             >
-              {sheared ? "128K GREP (14.8%)" : "WHOLE 866K · 1 PASS"}
+              {sheared ? `128K GREP (${retainedPct}%)` : "WHOLE 866K · 1 PASS"}
             </text>
 
             <text

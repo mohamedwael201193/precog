@@ -30,7 +30,9 @@ from pydantic import BaseModel, Field  # noqa: E402
 from precog import __version__, config, corpus, oracle  # noqa: E402
 
 LIVE_LIMIT_PER_HOUR = int(os.environ.get("PRECOG_LIVE_LIMIT_PER_HOUR", "15"))
+GLOBAL_LIVE_LIMIT_PER_HOUR = int(os.environ.get("PRECOG_GLOBAL_LIVE_LIMIT_PER_HOUR", "60"))
 ORACLE_LIMIT_PER_HOUR = int(os.environ.get("PRECOG_ORACLE_LIMIT_PER_HOUR", "120"))
+DEFAULT_CORS_ORIGINS = "https://precog-savant.vercel.app,http://localhost:3000"
 
 
 
@@ -57,7 +59,11 @@ app = FastAPI(
     description="Whole-compiler change-impact prediction, graded by a deterministic oracle.",
     lifespan=lifespan,
 )
-origins = [o.strip() for o in os.environ.get("PRECOG_CORS_ORIGINS", "*").split(",") if o.strip()]
+origins = [
+    o.strip()
+    for o in os.environ.get("PRECOG_CORS_ORIGINS", DEFAULT_CORS_ORIGINS).split(",")
+    if o.strip()
+]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
@@ -114,13 +120,23 @@ class RateLimiter:
 
 
 live_limiter = RateLimiter(LIVE_LIMIT_PER_HOUR)
+global_live_limiter = RateLimiter(GLOBAL_LIVE_LIMIT_PER_HOUR)
 oracle_limiter = RateLimiter(ORACLE_LIMIT_PER_HOUR)
 
 
 def client_ip(request: Request) -> str:
+    """Extract client IP robustly against spoofed leftmost X-Forwarded-For values."""
+    for hdr in ("cf-connecting-ip", "true-client-ip"):
+        val = request.headers.get(hdr)
+        if val and val.strip():
+            return val.strip()
     fwd = request.headers.get("x-forwarded-for")
     if fwd:
-        return fwd.split(",")[0].strip()
+        hops = [p.strip() for p in fwd.split(",") if p.strip()]
+        if hops:
+            # Rightmost hop is appended by the trusted edge proxy (e.g. Render),
+            # preventing trivial client spoofing of the leftmost header entry.
+            return hops[-1]
     return request.client.host if request.client else "unknown"
 
 
@@ -134,6 +150,9 @@ def resolve_key(request: Request, api_key: str | None) -> tuple[str, str]:
     key = config.server_api_key()
     if not key:
         raise HTTPException(503, "no server key configured; pass your own api_key")
+    g_ok, _, g_retry = global_live_limiter.check("__global__")
+    if not g_ok:
+        raise HTTPException(429, f"global shared-key hourly cap ({GLOBAL_LIVE_LIMIT_PER_HOUR}/hour) reached; retry in {int(g_retry)} s or pass your own api_key")
     ok, remaining, retry = live_limiter.check(client_ip(request))
     if not ok:
         raise HTTPException(429, f"shared-key limit of {LIVE_LIMIT_PER_HOUR}/hour reached; retry in {int(retry)} s or pass your own api_key")
@@ -176,19 +195,20 @@ def benchmark():
 def _case_summary(c: dict) -> dict:
     return {
         "id": c["id"],
-        "kind": c["kind"],
-        "rel": c["rel"],
-        "subdir": c["subdir"],
-        "line": c["line"],
-        "fn": c["fn"],
-        "diff": c["diff"],
+        "kind": c.get("kind"),
+        "rel": c.get("rel"),
+        "subdir": c.get("subdir"),
+        "line": c.get("line"),
+        "fn": c.get("fn"),
+        "diff": c.get("diff"),
         "site_id": c.get("site_id"),
-        "n_candidates": c["n_candidates"],
-        "n_flips": c["n_flips"],
-        "n_deep_flips": c["n_deep_flips"],
+        "n_candidates": c.get("n_candidates"),
+        "n_flips": c.get("n_flips"),
+        "n_deep_flips": c.get("n_deep_flips"),
         "arms": {
             arm: {k: v[k] for k in ("overall", "exact_hits", "exact_total") if k in v} | {"ok": v.get("ok", False)}
-            for arm, v in c["arms"].items()
+            for arm, v in c.get("arms", {}).items()
+            if isinstance(v, dict)
         },
     }
 

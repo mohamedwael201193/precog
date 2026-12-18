@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
@@ -43,20 +43,43 @@ import {
 
 type FilterMode = "all" | "deep" | "flips" | "decoys";
 
-const ORACLE_STAGES = [
-  "1. Apply 1-line diff",
-  "2. Execute 18,069 SQL cases",
-  "3. Diff vs HEAD",
-  "4. Stamp verdicts",
-];
-
-const PIPELINE_LAYERS = [
-  { id: "01", name: "Tokenizer", tokens: "42K", desc: "Dialect keyword & quote tables" },
-  { id: "02", name: "Parser", tokens: "127K", desc: "Recursive descent & fallback rules" },
-  { id: "03", name: "AST Expressions", tokens: "94K", desc: "Typed expression hierarchy" },
-  { id: "04", name: "Optimizer", tokens: "133K", desc: "Simplify, qualify, pushdown passes" },
-  { id: "05", name: "Generator", tokens: "86K", desc: "Dynamic getattr(self, f\"{key}_sql\")" },
-  { id: "06", name: "31 Dialects", tokens: "384K", desc: "Snowflake, DuckDB, Presto, Spark…" },
+const WAFER_SPEC = [
+  {
+    id: "01",
+    name: "Tokenizer & Core",
+    groupIds: ["tokenizer_core.py", "core/"],
+    desc: "Lexer, token tables, schema & diff core",
+  },
+  {
+    id: "02",
+    name: "Parser",
+    groupIds: ["parser.py", "parsers/"],
+    desc: "Recursive descent & 35 dialect parsers",
+  },
+  {
+    id: "03",
+    name: "AST Expressions",
+    groupIds: ["expressions/"],
+    desc: "Typed expression node hierarchy",
+  },
+  {
+    id: "04",
+    name: "Optimizer",
+    groupIds: ["optimizer/", "transforms.py"],
+    desc: "Simplify, qualify, pushdown & transforms",
+  },
+  {
+    id: "05",
+    name: "Generator",
+    groupIds: ["generator.py", "generators/"],
+    desc: "Dynamic getattr(self, f\"{key}_sql\") emitters",
+  },
+  {
+    id: "06",
+    name: "Dialects & Typing",
+    groupIds: ["dialects/", "typing/", "executor/"],
+    desc: "31 SQL dialects, type annotations & executor",
+  },
 ];
 
 interface PrecogWorkbenchProps {
@@ -106,6 +129,42 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
     timersRef.current = [];
   };
 
+  useEffect(() => () => clearTimers(), []);
+
+  const oracleStages = useMemo(
+    () => [
+      "1. Apply 1-line diff",
+      `2. Execute ${fmtNum(data.corpus.oracle_cases)} SQL behaviors`,
+      "3. Diff vs HEAD",
+      "4. Stamp verdicts",
+    ],
+    [data.corpus.oracle_cases]
+  );
+
+  // Exact per-layer wafer token breakdown derived directly from corpus ribbon groups
+  const pipelineLayers = useMemo(() => {
+    const byId = new Map(data.ribbon.groups.map((g) => [g.id, g]));
+    const totalChars = Math.max(1, data.ribbon.total_chars);
+    const totalTokens = data.ribbon.prompt_tokens_full;
+    return WAFER_SPEC.map((spec) => {
+      let chars = 0;
+      let files = 0;
+      for (const gid of spec.groupIds) {
+        const g = byId.get(gid);
+        if (g) {
+          chars += g.chars;
+          files += g.files;
+        }
+      }
+      const tokens = Math.round((chars / totalChars) * totalTokens);
+      return {
+        ...spec,
+        files,
+        tokens: `${Math.round(tokens / 1000)}K`,
+      };
+    });
+  }, [data.ribbon]);
+
   const handleSelectCase = (id: string) => {
     clearTimers();
     setActiveCaseId(id);
@@ -128,7 +187,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
     const schedule: [number, () => void][] = [
       [350, () => { setOracleStage(1); setOracleElapsed(1.4); }],
       [850, () => { setOracleStage(2); setOracleElapsed(3.2); }],
-      [1300, () => { setOracleStage(3); setOracleElapsed(4.9); }],
+      [1300, () => { setOracleStage(3); setOracleElapsed(data.corpus.oracle_runtime_s); }],
       [
         1650,
         () => {
@@ -189,11 +248,20 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
 
   const heroExactTotal = armA.exact_non_exc_total;
 
-  // Sparkline points derived from actual per-case exact_hits / exact_total
+  // Sparkline points derived from per-case non-exception exact rate (matching header metric)
   const sparkPoints = useMemo(() => {
     const pts = data.cases.map((c, idx) => {
-      const s = sheared ? c.arm_d_summary : c.arm_a_summary;
-      const ratio = s.exact_total > 0 ? s.exact_hits / s.exact_total : 1;
+      const nonExc = c.candidates.filter(
+        (cand) => cand.oracle_changed && !cand.oracle_is_exception
+      );
+      const ratio =
+        nonExc.length > 0
+          ? nonExc.filter((cand) =>
+              sheared ? cand.arm_d.exact_match : cand.arm_a.exact_match
+            ).length / nonExc.length
+          : sheared
+            ? c.arm_d_summary.overall.f1
+            : c.arm_a_summary.overall.f1;
       const x = (idx / Math.max(1, data.cases.length - 1)) * 180;
       const y = 34 - ratio * 28;
       return `${x.toFixed(1)},${y.toFixed(1)}`;
@@ -311,11 +379,11 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55 }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#60A5FA]/35 bg-[#0B101B]/75 px-4 py-1.5 backdrop-blur-xl shadow-[0_0_30px_rgba(59,130,246,0.28)]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#60A5FA]/35 bg-[#0B101B]/75 px-3 sm:px-4 py-1.5 backdrop-blur-xl shadow-[0_0_30px_rgba(59,130,246,0.28)]"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#60A5FA]" />
-              <span className="font-mono text-[11px] font-medium tracking-wide text-[#DBEAFE]">
-                Whole-Compiler Mental Execution · 866K Tokens · 1 Pass
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#60A5FA]" />
+              <span className="font-mono text-[10px] sm:text-[11px] font-medium tracking-wide text-[#DBEAFE] whitespace-nowrap">
+                866K Tokens · 1 Pass · Whole Compiler
               </span>
             </motion.div>
 
@@ -371,7 +439,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
                   setTourOpen(true);
                   applyTourStep(0);
                 }}
-                className="inline-flex min-h-[46px] items-center gap-1.5 rounded-full border border-white/15 bg-[#0B101B]/65 px-5 py-2.5 text-sm font-medium text-[#DBEAFE] backdrop-blur-xl hover:border-white/30 hover:text-white transition-all"
+                className="inline-flex min-h-[46px] items-center gap-1.5 rounded-full border border-[#60A5FA]/40 bg-[#0B101B]/85 px-5 py-2.5 text-sm font-semibold text-[#DBEAFE] backdrop-blur-xl shadow-[0_6px_24px_rgba(0,0,0,0.45)] hover:border-[#60A5FA] hover:text-white transition-all"
               >
                 <Compass className="h-4 w-4 text-[#60A5FA]" />
                 6-Step Judge Tour
@@ -380,7 +448,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
           </div>
 
           {/* =================================================================
-              PAYONCE × QREDIBLE SIGNATURE: EMBEDDED LIVING INSTRUMENT WINDOW
+              EMBEDDED LIVING INSTRUMENT WINDOW
              ================================================================= */}
           <motion.div
             initial={{ opacity: 0, y: 36 }}
@@ -412,7 +480,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              {/* Compact Left Navigation Rail (PayOnce / Qredible shell) */}
+              {/* Compact Left Navigation Rail */}
               <aside className="hidden lg:flex lg:col-span-2 flex-col justify-between border-r border-white/[0.08] bg-[#070B14]/60 p-3.5">
                 <div className="space-y-1">
                   <div className="px-2.5 pb-1.5 font-mono text-[10px] uppercase tracking-widest text-[#64748B]">
@@ -451,7 +519,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
 
                 <div className="rounded-xl border border-white/[0.08] bg-[#0B101B] p-2.5 font-mono text-[10px] text-[#94A3B8] space-y-1 pc-num">
                   <div className="text-[#CBD5E1] font-semibold">CORPUS PIN</div>
-                  <div>{data.corpus.files} files · 3.43M ch</div>
+                  <div>{data.corpus.files} files · 3.43M chars</div>
                   <div className="text-[#34D399]">0 tests/ in prompt</div>
                 </div>
               </aside>
@@ -499,6 +567,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
                       disabled={oracleRunning}
                       onClick={() => {
                         runOracleReplay();
+                        scrollTo("workbench");
                       }}
                       className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#3B82F6] px-4 py-1.5 font-mono text-[11px] font-bold tracking-wide text-white shadow-[0_0_24px_rgba(59,130,246,0.45)] hover:bg-[#2563EB] disabled:opacity-60 transition-all"
                     >
@@ -510,7 +579,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
                   </div>
                 </div>
 
-                {/* 3 Live PayOnce-Style Instrument Cards */}
+                {/* 3 Live Instrument Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
                   {/* Card 1: Animated Radial Semicircle Gauge */}
                   <SpotlightCard className="p-4 flex flex-col justify-between bg-[#070B14]">
@@ -536,7 +605,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
                         label={sheared ? "SHEARED TO 128K" : "866K · 1 PASS"}
                         sublabel={`DEEP Recall: ${fmtPct(
                           sheared ? armD.deep.recall : armA.deep.recall
-                        )} (+${deepRecallDeltaPts} pts)`}
+                        )} (${sheared ? `-${deepRecallDeltaPts} pts vs 866K` : `+${deepRecallDeltaPts} pts`})`}
                       />
                     </div>
                   </SpotlightCard>
@@ -545,7 +614,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
                   <SpotlightCard className="p-4 flex flex-col justify-between bg-[#070B14]">
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-[11px] uppercase tracking-wider text-[#94A3B8]">
-                        Exact Byte-Equal SQL
+                        Exact Byte-Equal SQL (Non-Exc)
                       </span>
                       <Link
                         href="/judges"
@@ -605,7 +674,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
                     </div>
                   </SpotlightCard>
 
-                  {/* Card 3: LIVE THERMAL RECEIPT PRINTER SLOT (dqnamo style) */}
+                  {/* Card 3: LIVE THERMAL RECEIPT PRINTER SLOT */}
                   <div className="rounded-2xl border border-white/[0.09] bg-[#070B14] p-3.5 flex flex-col justify-between">
                     <ThermalReceipt
                       compact
@@ -695,7 +764,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
                 />
                 <circle cx="430" cy="312" r="3" fill="#34D399" />
                 <text x="410" y="330" fill="#6EE7B7" fontSize="10">
-                  31 DIALECTS · 18,069 ORACLE BEHAVIORS
+                  31 DIALECTS · {fmtNum(data.corpus.oracle_cases)} ORACLE BEHAVIORS
                 </text>
               </svg>
             </div>
@@ -713,7 +782,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
                 </div>
 
                 <div className="mt-4 space-y-2.5">
-                  {PIPELINE_LAYERS.map((layer) => (
+                  {pipelineLayers.map((layer) => (
                     <div
                       key={layer.id}
                       className="group flex items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-[#05070B]/70 px-3.5 py-2.5 hover:border-[#3B82F6]/45 transition-colors"
@@ -727,7 +796,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
                             {layer.name}
                           </div>
                           <div className="font-mono text-[11px] text-[#94A3B8] truncate">
-                            {layer.desc}
+                            {layer.files} files · {layer.desc}
                           </div>
                         </div>
                       </div>
@@ -742,7 +811,10 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
               <div className="mt-6 pt-4 border-t border-white/[0.08] flex items-center justify-between gap-3 font-mono text-xs pc-num">
                 <span className="text-[#94A3B8]">
                   128K budget holds{" "}
-                  <strong className="text-[#F87171]">14.8%</strong> of sqlglot
+                  <strong className="text-[#F87171]">
+                    {(data.ribbon.baseline_share * 100).toFixed(1)}%
+                  </strong>{" "}
+                  of sqlglot
                 </span>
                 <button
                   type="button"
@@ -845,6 +917,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
                 onChange={setSheared}
                 metricScope={metricScope}
                 onScopeChange={setMetricScope}
+                totalCases={data.cases.length}
               />
             </div>
 
@@ -910,7 +983,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
                         Recorded oracle · {oracleElapsed.toFixed(1)} s
                       </span>
                     ) : (
-                      <span>4.9 s deterministic replay</span>
+                      <span>{data.corpus.oracle_runtime_s} s deterministic replay</span>
                     )}
                     {oracleStamped && (
                       <button
@@ -931,7 +1004,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
 
                 {/* 4-Stage Named Progress Strip */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 py-3 border-b border-white/[0.08]">
-                  {ORACLE_STAGES.map((label, idx) => {
+                  {oracleStages.map((label, idx) => {
                     const done = oracleStamped || oracleStage > idx;
                     const active = oracleRunning && oracleStage === idx;
                     return (
@@ -963,7 +1036,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
                       ["flips", `Flips Only (${activeCase.n_flips})`],
                       [
                         "decoys",
-                        `Coverage Decoys (${activeCase.candidates.length - activeCase.n_flips})`,
+                        `Coverage Decoys (${activeCase.candidates.filter((c) => c.is_coverage_decoy).length})`,
                       ],
                     ] as [FilterMode, string][]
                   ).map(([mode, label]) => (
@@ -1125,8 +1198,8 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
       </section>
 
       {/* =====================================================================
-          SECTION 4: LONSER-INSPIRED EDITORIAL COBALT SPIRAL INTERLUDE
-          (Reverse Causality / BACKTRACE — Dramatic High-Contrast Alabaster Band)
+          SECTION 4: EDITORIAL COBALT SPIRAL INTERLUDE
+          (Reverse Causality / BACKTRACE — High-Contrast Alabaster Band)
          ===================================================================== */}
       <section className="relative overflow-hidden bg-[#ECE8DE] text-[#0A1931] border-y border-white/10">
         {/* Top solid cobalt gallery band + fine-art spiral canvas */}
@@ -1148,7 +1221,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
               </div>
 
               <h2 className="font-display text-[40px] sm:text-[54px] leading-[1.02] tracking-[-0.02em] text-[#051B47]">
-                6 SQL outputs broke. 186 files. Zero stack trace.{" "}
+                8 SQL outputs broke. 186 files. Zero stack trace.{" "}
                 <span className="italic text-[#0038A8]">
                   One cached prefix finds the line.
                 </span>
@@ -1183,11 +1256,11 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
               </div>
             </div>
 
-            {/* Right: Hairline.lucasmarkes.com Architectural Reverse-Causality Figure */}
+            {/* Right: Architectural Reverse-Causality Figure (Real M02 Symptom Queries) */}
             <div className="lg:col-span-5">
               <div className="rounded-2xl border border-[#0038A8]/20 bg-[#F7F5EF] p-5 shadow-[0_20px_50px_-20px_rgba(5,27,71,0.18)]">
                 <div className="flex items-center justify-between border-b border-[#0038A8]/15 pb-2.5 mb-3 font-mono text-[10.5px] text-[#0038A8]">
-                  <span>FIG. 04 — BACKTRACE CONVERGENCE</span>
+                  <span>FIG. 04 — M02 BACKTRACE CONVERGENCE</span>
                   <span>99.8% CACHE HIT</span>
                 </div>
 
@@ -1195,20 +1268,20 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
                   viewBox="0 0 420 230"
                   className="w-full h-auto font-mono"
                   role="img"
-                  aria-label="Hairline architectural diagram showing 6 failing SQL dialect symptoms converging onto a single compiler line"
+                  aria-label="Architectural diagram showing real M02 failing SQL queries across duckdb to spark and snowflake to presto converging onto simplify.py line 389"
                 >
-                  {/* Left: 6 failing SQL dialect symptom nodes */}
+                  {/* Left: 6 real failing SQL symptom queries from M02 (simplify.py:389) */}
                   {[
-                    { y: 26, label: "duckdb · FLIP" },
-                    { y: 62, label: "presto · FLIP" },
-                    { y: 98, label: "snowflake · FLIP" },
-                    { y: 134, label: "spark · FLIP" },
-                    { y: 170, label: "bigquery · FLIP" },
-                    { y: 206, label: "postgres · FLIP" },
+                    { y: 26, label: "duckdb→spark · C01" },
+                    { y: 62, label: "duckdb→spark · C03" },
+                    { y: 98, label: "duckdb→spark · C05" },
+                    { y: 134, label: "snowflake→presto · C06" },
+                    { y: 170, label: "duckdb→spark · C08" },
+                    { y: 206, label: "duckdb→spark · C20" },
                   ].map((node, i) => (
                     <g key={node.label}>
                       <path
-                        d={`M 122 ${node.y} C 195 ${node.y}, 210 116, 286 116`}
+                        d={`M 156 ${node.y} C 210 ${node.y}, 224 116, 286 116`}
                         fill="none"
                         stroke="#0038A8"
                         strokeWidth="1.2"
@@ -1216,27 +1289,27 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
                         className="pc-hairline-anim"
                       />
                       <rect
-                        x="8"
+                        x="6"
                         y={node.y - 12}
-                        width="114"
+                        width="150"
                         height="24"
                         rx="6"
                         fill="#FFFFFF"
                         stroke="#0038A8"
                         strokeOpacity="0.35"
                       />
-                      <circle cx="20" cy={node.y} r="3" fill="#DC2626" />
+                      <circle cx="17" cy={node.y} r="3" fill="#DC2626" />
                       <text
-                        x="30"
+                        x="26"
                         y={node.y + 3.5}
                         fill="#051B47"
-                        fontSize="9.5"
+                        fontSize="8.8"
                         fontWeight="600"
                       >
                         {node.label}
                       </text>
                       {i === 2 && (
-                        <text x="168" y="106" fill="#0038A8" fontSize="8.5">
+                        <text x="186" y="106" fill="#0038A8" fontSize="8.5">
                           866K PREFIX
                         </text>
                       )}
@@ -1247,13 +1320,13 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
                   <rect
                     x="286"
                     y="72"
-                    width="126"
+                    width="128"
                     height="88"
                     rx="10"
                     fill="#0038A8"
                   />
                   <text
-                    x="349"
+                    x="350"
                     y="98"
                     textAnchor="middle"
                     fill="#BFDBFE"
@@ -1263,7 +1336,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
                     LOCALIZED LINE
                   </text>
                   <text
-                    x="349"
+                    x="350"
                     y="118"
                     textAnchor="middle"
                     fill="#FFFFFF"
@@ -1273,14 +1346,14 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
                     simplify.py:389
                   </text>
                   <text
-                    x="349"
+                    x="350"
                     y="138"
                     textAnchor="middle"
                     fill="#6EE7B7"
-                    fontSize="9.5"
+                    fontSize="9.2"
                     fontWeight="600"
                   >
-                    18,069 / 18,069 OK
+                    {fmtNum(data.corpus.oracle_cases)} / {fmtNum(data.corpus.oracle_cases)} OK
                   </text>
                 </svg>
               </div>
@@ -1396,6 +1469,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
       <JudgeTour
         open={tourOpen}
         stepIndex={tourStep}
+        oracleCases={data.corpus.oracle_cases}
         onOpenChange={setTourOpen}
         onStepChange={applyTourStep}
       />

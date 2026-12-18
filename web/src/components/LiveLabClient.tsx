@@ -210,6 +210,7 @@ interface LivePredictResult {
     cached_tokens?: number;
     total_s?: number;
     ttft_s?: number;
+    error?: string | null;
   };
   oracle?: {
     n_flipped: number;
@@ -249,7 +250,7 @@ interface LiveBacktraceResult {
     status: string;
     applied_at_line?: number;
     restored_all?: boolean;
-    remaining_flips?: number;
+    remaining_flips?: number | null;
     oracle_ms?: number;
     restores_head_line?: boolean;
   };
@@ -258,27 +259,92 @@ interface LiveBacktraceResult {
     prompt_tokens?: number;
     cached_tokens?: number;
     total_s?: number;
+    error?: string | null;
   };
   elapsed_ms?: number;
 }
 
 type LabResult = OracleOnlyResult | LivePredictResult | LiveBacktraceResult;
 
-const FORWARD_STAGES = [
-  "1. Validate AST swap",
-  "2. Hit cached 866K prefix",
-  "3. Stream Savant 1.4",
-  "4. Run 18,069 SQL oracle",
-  "5. Grade & stamp receipt",
-];
+function isIdentChar(ch: string | undefined): boolean {
+  return Boolean(ch && /[A-Za-z0-9_]/.test(ch));
+}
 
-const BACKTRACE_STAGES = [
-  "1. Load SQL symptoms",
-  "2. Search cached 866K prefix",
-  "3. Locate file:line & patch",
-  "4. Apply & run 18,069 SQL",
-  "5. Verify 18,069/18,069 green",
-];
+/**
+ * Token-boundary and string-literal aware Python operator replacement.
+ * Prevents naive substring collisions like replacing "in" inside "self.kind"
+ * or "or" inside "for".
+ */
+function replacePythonOperator(
+  line: string,
+  oldOp: string,
+  newOp: string
+): string {
+  if (!oldOp) return line;
+  const startsWord = /[A-Za-z0-9_]/.test(oldOp[0]);
+  const endsWord = /[A-Za-z0-9_]/.test(oldOp[oldOp.length - 1]);
+
+  let inSingle = false;
+  let inDouble = false;
+  const matches: number[] = [];
+
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (inSingle) {
+      if (ch === "\\") {
+        i++;
+      } else if (ch === "'") {
+        inSingle = false;
+      }
+      continue;
+    }
+    if (inDouble) {
+      if (ch === "\\") {
+        i++;
+      } else if (ch === '"') {
+        inDouble = false;
+      }
+      continue;
+    }
+    if (ch === "#") break;
+    if (ch === "'") {
+      inSingle = true;
+      continue;
+    }
+    if (ch === '"') {
+      inDouble = true;
+      continue;
+    }
+
+    if (line.startsWith(oldOp, i)) {
+      const prev = i > 0 ? line[i - 1] : undefined;
+      const next = i + oldOp.length < line.length ? line[i + oldOp.length] : undefined;
+      if (startsWord && isIdentChar(prev)) continue;
+      if (endsWord && isIdentChar(next)) continue;
+      // Avoid matching "=" inside "==", "!=", "<=", ">="
+      if (!startsWord && !endsWord) {
+        if (oldOp === "<" && next === "=") continue;
+        if (oldOp === ">" && next === "=") continue;
+      }
+      matches.push(i);
+    }
+  }
+
+  if (matches.length === 0) return line;
+  // Prefer a match surrounded by whitespace when multiple exist
+  const preferred =
+    matches.find((idx) => {
+      const prev = idx > 0 ? line[idx - 1] : " ";
+      const next = idx + oldOp.length < line.length ? line[idx + oldOp.length] : " ";
+      return /\s/.test(prev) && /\s/.test(next);
+    }) ?? matches[0];
+
+  return (
+    line.slice(0, preferred) +
+    newOp +
+    line.slice(preferred + oldOp.length)
+  );
+}
 
 const DEFAULT_API_URL = "https://precog-api-rhx4.onrender.com";
 
@@ -324,6 +390,41 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
   const [elapsed, setElapsed] = useState(0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [result, setResult] = useState<LabResult | null>(null);
+  const [expandedLiveCandId, setExpandedLiveCandId] = useState<string | null>(null);
+  const [healthTick, setHealthTick] = useState(0);
+
+  const oracleLabel = fmtNum(data.corpus.oracle_cases);
+
+  const forwardStages = useMemo(
+    () => [
+      "1. Validate AST swap",
+      "2. Hit cached 866K prefix",
+      "3. Stream Savant 1.4",
+      `4. Run ${oracleLabel} SQL oracle`,
+      "5. Grade & stamp receipt",
+    ],
+    [oracleLabel]
+  );
+
+  const oracleOnlyStages = useMemo(
+    () => [
+      "1. Validate AST swap",
+      `2. Run ${oracleLabel} SQL oracle`,
+      "3. Diff vs HEAD & return flips",
+    ],
+    [oracleLabel]
+  );
+
+  const backtraceStages = useMemo(
+    () => [
+      "1. Load SQL symptoms",
+      "2. Search cached 866K prefix",
+      "3. Locate file:line & patch",
+      `4. Apply & run ${oracleLabel} SQL`,
+      `5. Verify ${oracleLabel}/${oracleLabel} green`,
+    ],
+    [oracleLabel]
+  );
 
   // Read ?mode=backtrace from URL
   useEffect(() => {
@@ -337,10 +438,11 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
   // Health + live S01..S48 mutation-sites fetch
   useEffect(() => {
     let cancelled = false;
+    setProxyStatus("checking");
     (async () => {
       try {
         const res = await fetch(`${apiUrl}/health`, {
-          signal: AbortSignal.timeout(12000),
+          signal: AbortSignal.timeout(45000),
         });
         if (!cancelled) {
           if (res.ok) {
@@ -353,7 +455,7 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
         }
         if (res.ok) {
           const sitesRes = await fetch(`${apiUrl}/api/mutation-sites`, {
-            signal: AbortSignal.timeout(15000),
+            signal: AbortSignal.timeout(20000),
           });
           if (sitesRes.ok) {
             const sitesJson = await sitesRes.json();
@@ -373,7 +475,7 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
     return () => {
       cancelled = true;
     };
-  }, [apiUrl]);
+  }, [apiUrl, healthTick]);
 
   useEffect(() => {
     if (!running) return;
@@ -410,12 +512,10 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
 
   const previewNewLine = useMemo(() => {
     if (!selectedSite) return "";
-    const idx = selectedSite.old_line.indexOf(selectedSite.old_op);
-    if (idx === -1) return selectedSite.old_line;
-    return (
-      selectedSite.old_line.slice(0, idx) +
-      selectedOp +
-      selectedSite.old_line.slice(idx + selectedSite.old_op.length)
+    return replacePythonOperator(
+      selectedSite.old_line,
+      selectedSite.old_op,
+      selectedOp
     );
   }, [selectedSite, selectedOp]);
 
@@ -440,12 +540,12 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
     if (!selectedSite) return;
     setErrorMsg(null);
     setResult(null);
+    setExpandedLiveCandId(null);
     setRunning("oracle");
-    setStageIdx(0);
+    setStageIdx(1);
     setElapsed(0);
 
     try {
-      setStageIdx(3);
       const res = await fetch(`${apiUrl}/api/oracle/run`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -453,13 +553,13 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
           site_id: selectedSite.id,
           new_op: selectedOp,
         }),
-        signal: AbortSignal.timeout(120000),
+        signal: AbortSignal.timeout(180000),
       });
       const json = await res.json();
       if (!res.ok) {
         throw new Error(json.detail || `Oracle API returned HTTP ${res.status}`);
       }
-      setStageIdx(4);
+      setStageIdx(2);
       setProxyStatus("online");
       setResult({
         kind: "oracle",
@@ -470,7 +570,7 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
         behaviors_checked: json.behaviors_checked ?? data.corpus.oracle_cases,
         oracle_ms: json.oracle_ms ?? json.elapsed_ms ?? 0,
         diff: json.diff,
-        sample_flips: json.sample_flips ?? json.flips?.slice(0, 12),
+        sample_flips: (json.sample_flips ?? json.flipped ?? json.flips)?.slice(0, 12),
       });
     } catch (err) {
       setErrorMsg(
@@ -484,14 +584,13 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
   const handleRunLive = async () => {
     setErrorMsg(null);
     setResult(null);
+    setExpandedLiveCandId(null);
     setRunning(mode === "forward" ? "predict" : "backtrace");
-    setStageIdx(0);
+    setStageIdx(2);
     setElapsed(0);
 
     try {
-      setStageIdx(1);
       if (mode === "forward" && selectedSite) {
-        setStageIdx(2);
         const payload: Record<string, unknown> = {
           site_id: selectedSite.id,
           new_op: selectedOp,
@@ -503,7 +602,7 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
-          signal: AbortSignal.timeout(120000),
+          signal: AbortSignal.timeout(180000),
         });
         setStageIdx(3);
         const json = await res.json();
@@ -524,7 +623,6 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
           candidates: json.candidates,
         });
       } else if (mode === "backtrace" && selectedSymptom) {
-        setStageIdx(2);
         const payload: Record<string, unknown> = {
           case_id: selectedSymptom.id,
         };
@@ -534,7 +632,7 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
-          signal: AbortSignal.timeout(120000),
+          signal: AbortSignal.timeout(180000),
         });
         setStageIdx(3);
         const json = await res.json();
@@ -563,7 +661,13 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
     }
   };
 
-  const stages = mode === "forward" ? FORWARD_STAGES : BACKTRACE_STAGES;
+  const isOracleOnlyPipeline =
+    running === "oracle" || (!running && result?.kind === "oracle");
+  const stages = isOracleOnlyPipeline
+    ? oracleOnlyStages
+    : mode === "forward"
+      ? forwardStages
+      : backtraceStages;
 
   return (
     <div className="min-h-screen bg-[#05070B] pc-grid-bg text-[#F8FAFC]">
@@ -597,9 +701,18 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                 {proxyStatus === "online"
                   ? `Render API Online (${sites.length} AST Sites)`
                   : proxyStatus === "checking"
-                    ? "Waking Render FastAPI Proxy…"
+                    ? "Waking Render FastAPI Proxy (~30–60 s on free tier)…"
                     : "Render API Cold / Unreachable"}
               </span>
+              {proxyStatus === "offline" && (
+                <button
+                  type="button"
+                  onClick={() => setHealthTick((t) => t + 1)}
+                  className="rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#93C5FD] hover:border-[#3B82F6] hover:text-white transition-colors"
+                >
+                  Wake / Retry API
+                </button>
+              )}
             </div>
             <h1 className="mt-1.5 font-display text-[38px] sm:text-[50px] leading-[1.03] text-white">
               Live Savant 1.4 &amp; BACKTRACE Lab
@@ -680,7 +793,7 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                   className="w-full min-h-[40px] rounded-xl border border-white/15 bg-[#05070B] px-3 py-1.5 font-mono text-xs text-white placeholder:text-[#64748B] focus:border-[#3B82F6] focus:outline-none"
                 />
 
-                <div className="max-h-[270px] overflow-y-auto divide-y divide-white/[0.07] rounded-xl border border-white/10 bg-[#05070B]">
+                <div className="max-h-[288px] overflow-y-auto divide-y divide-white/[0.07] rounded-xl border border-white/10 bg-[#05070B]">
                   {filteredSites.map((item) => {
                     const active = item.id === selectedSite?.id;
                     return (
@@ -885,8 +998,8 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                 >
                   <Zap className="h-3.5 w-3.5 text-[#34D399]" />
                   {running === "oracle"
-                    ? `Running 18,069-SQL Oracle (${elapsed.toFixed(1)} s)…`
-                    : "Run Deterministic Oracle Only (~5 s)"}
+                    ? `Running ${oracleLabel}-SQL Oracle (${elapsed.toFixed(1)} s)…`
+                    : "Run Deterministic Oracle Only (~5 s local / ~60 s free-tier API)"}
                 </button>
               )}
             </div>
@@ -990,7 +1103,11 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                         : "Ready"}
                   </span>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-5 gap-1.5">
+                <div
+                  className={`grid grid-cols-1 ${
+                    stages.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-5"
+                  } gap-1.5`}
+                >
                   {stages.map((label, idx) => {
                     const done = !running && result !== null && stageIdx >= idx;
                     const active = Boolean(running) && stageIdx === idx;
@@ -1103,8 +1220,16 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                 {result.kind === "predict" && (
                   <>
                     <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
-                      <span className="rounded-full bg-[#10B981]/15 border border-[#10B981]/40 px-3 py-0.5 font-mono text-xs font-bold text-[#34D399]">
-                        LIVE · SAVANT 1.4 ARM {result.arm} VERIFIED
+                      <span
+                        className={`rounded-full border px-3 py-0.5 font-mono text-xs font-bold ${
+                          result.ok
+                            ? "bg-[#10B981]/15 border-[#10B981]/40 text-[#34D399]"
+                            : "bg-[#EF4444]/15 border-[#EF4444]/40 text-[#FCA5A5]"
+                        }`}
+                      >
+                        {result.ok
+                          ? `LIVE · SAVANT 1.4 ARM ${result.arm} VERIFIED`
+                          : `LIVE · SAVANT 1.4 ARM ${result.arm} FAILED`}
                       </span>
                       <div className="font-mono text-xs text-[#94A3B8] pc-num">
                         {result.receipt?.request_id && `ID: ${result.receipt.request_id} · `}
@@ -1114,6 +1239,13 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                           ` (${fmtNum(result.receipt.cached_tokens)} cached)`}
                       </div>
                     </div>
+
+                    {!result.ok && (
+                      <div className="rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 p-3.5 font-mono text-xs text-[#FCA5A5]">
+                        {result.receipt?.error ??
+                          "Savant 1.4 call did not complete or returned invalid JSON."}
+                      </div>
+                    )}
 
                     {result.metrics?.overall && (
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono pc-num">
@@ -1145,34 +1277,67 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                     )}
 
                     {result.candidates && (
-                      <div className="divide-y divide-white/[0.07] max-h-[380px] overflow-y-auto">
+                      <div className="divide-y divide-white/[0.07] max-h-[420px] overflow-y-auto">
                         {result.candidates.map((c) => {
                           const hit = c.truth?.changes && c.prediction?.changes;
                           const miss = c.truth?.changes && !c.prediction?.changes;
                           const fp = !c.truth?.changes && c.prediction?.changes;
+                          const isExp = expandedLiveCandId === c.id;
                           return (
-                            <div
-                              key={c.id}
-                              className="py-2.5 flex items-center justify-between gap-3 font-mono text-xs"
-                            >
-                              <div className="min-w-0">
-                                <span className="font-bold text-white">{c.id}</span>{" "}
-                                <span className="text-[#94A3B8]">
-                                  {c.src}→{c.dst}
-                                </span>{" "}
-                                <span className="text-[#CBD5E1] truncate">{c.sql}</span>
-                              </div>
-                              <span
-                                className={`shrink-0 rounded px-2 py-0.5 text-[10px] font-bold ${
-                                  hit
-                                    ? "bg-[#10B981]/20 text-[#34D399]"
-                                    : miss || fp
-                                      ? "bg-[#EF4444]/20 text-[#FCA5A5]"
-                                      : "bg-white/10 text-[#94A3B8]"
-                                }`}
+                            <div key={c.id} className="py-2">
+                              <button
+                                type="button"
+                                onClick={() => setExpandedLiveCandId(isExp ? null : c.id)}
+                                className="w-full text-left py-1 flex items-center justify-between gap-3 font-mono text-xs hover:bg-white/[0.03] rounded-lg px-1.5 transition-colors"
                               >
-                                {c.grade ?? (hit ? "HIT" : miss ? "MISS" : fp ? "FALSE ALARM" : "SAFE")}
-                              </span>
+                                <div className="min-w-0 truncate">
+                                  <span className="font-bold text-white">{c.id}</span>{" "}
+                                  <span className="text-[#94A3B8]">
+                                    {c.src}→{c.dst}
+                                  </span>{" "}
+                                  <span className="text-[#CBD5E1]">{c.sql}</span>
+                                </div>
+                                <div className="flex items-center gap-2 shrink-0">
+                                  <span
+                                    className={`rounded px-2 py-0.5 text-[10px] font-bold ${
+                                      hit
+                                        ? "bg-[#10B981]/20 text-[#34D399]"
+                                        : miss || fp
+                                          ? "bg-[#EF4444]/20 text-[#FCA5A5]"
+                                          : "bg-white/10 text-[#94A3B8]"
+                                    }`}
+                                  >
+                                    {c.grade ?? (hit ? "HIT" : miss ? "MISS" : fp ? "FALSE ALARM" : "SAFE")}
+                                  </span>
+                                  {isExp ? (
+                                    <ChevronUp className="h-3.5 w-3.5 text-[#64748B]" />
+                                  ) : (
+                                    <ChevronDown className="h-3.5 w-3.5 text-[#64748B]" />
+                                  )}
+                                </div>
+                              </button>
+                              {isExp && (
+                                <div className="mt-1.5 mx-1.5 rounded-xl border border-white/10 bg-[#05070B] p-3 font-mono text-[11px] space-y-1.5">
+                                  {c.current_output && (
+                                    <div className="text-[#CBD5E1] break-all">
+                                      <span className="text-[#64748B]">HEAD: </span>
+                                      {c.current_output}
+                                    </div>
+                                  )}
+                                  <div className="text-[#FCA5A5] break-all">
+                                    <span className="text-[#64748B]">ORACLE: </span>
+                                    {c.truth?.changes
+                                      ? c.truth.new_output ?? "(Exception)"
+                                      : "Unchanged (matches HEAD)"}
+                                  </div>
+                                  <div className="text-[#6EE7B7] break-all">
+                                    <span className="text-[#64748B]">SAVANT: </span>
+                                    {c.prediction?.changes
+                                      ? c.prediction.new_output ?? "(Predicted flip)"
+                                      : "Predicted unchanged"}
+                                  </div>
+                                </div>
+                              )}
                             </div>
                           );
                         })}
@@ -1181,43 +1346,80 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                   </>
                 )}
 
-                {result.kind === "backtrace" && (
-                  <>
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
-                      <span className="rounded-full bg-[#10B981]/15 border border-[#10B981]/40 px-3 py-0.5 font-mono text-xs font-bold text-[#34D399]">
-                        BACKTRACE LIVE · {result.case_id}
-                      </span>
-                      <span className="font-mono text-xs text-[#94A3B8] pc-num">
-                        {result.receipt?.request_id && `ID: ${result.receipt.request_id} · `}
-                        {result.elapsed_ms ? `${(result.elapsed_ms / 1000).toFixed(1)} s` : ""}
-                      </span>
-                    </div>
-
-                    {result.prediction && (
-                      <div className="space-y-3 font-mono text-xs">
-                        <div className="rounded-xl border border-[#10B981]/35 bg-[#10B981]/10 p-3.5 text-[#6EE7B7]">
-                          <div className="font-bold flex items-center gap-2">
-                            <Cpu className="h-4 w-4" />
-                            Localized: {result.prediction.file}:{result.prediction.line} (def {result.prediction.function})
-                          </div>
-                          {result.verification && (
-                            <div className="mt-1 text-[11px]">
-                              Patch status: {result.verification.status} · Remaining flips:{" "}
-                              {result.verification.remaining_flips ?? 0}
-                            </div>
-                          )}
-                        </div>
-                        <div className="rounded-xl border border-white/10 bg-[#05070B] p-3.5 space-y-1">
-                          <div className="text-[#FCA5A5]">- {result.prediction.broken_line}</div>
-                          <div className="text-[#6EE7B7]">+ {result.prediction.replacement_line}</div>
-                        </div>
-                        <p className="font-sans text-xs text-[#CBD5E1] leading-relaxed">
-                          {result.prediction.rationale}
-                        </p>
+                {result.kind === "backtrace" && (() => {
+                  const verifiedGreen =
+                    result.ok && result.verification?.restored_all === true;
+                  const remainingDisplay =
+                    result.verification?.remaining_flips !== null &&
+                    result.verification?.remaining_flips !== undefined
+                      ? String(result.verification.remaining_flips)
+                      : "N/A (patch not applied)";
+                  return (
+                    <>
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
+                        <span
+                          className={`rounded-full border px-3 py-0.5 font-mono text-xs font-bold ${
+                            verifiedGreen
+                              ? "bg-[#10B981]/15 border-[#10B981]/40 text-[#34D399]"
+                              : "bg-[#EF4444]/15 border-[#EF4444]/40 text-[#FCA5A5]"
+                          }`}
+                        >
+                          {verifiedGreen
+                            ? `BACKTRACE LIVE · ${result.case_id} VERIFIED`
+                            : !result.ok
+                              ? `BACKTRACE LIVE · ${result.case_id} CALL FAILED`
+                              : `BACKTRACE LIVE · ${result.case_id} PATCH REJECTED`}
+                        </span>
+                        <span className="font-mono text-xs text-[#94A3B8] pc-num">
+                          {result.receipt?.request_id && `ID: ${result.receipt.request_id} · `}
+                          {result.elapsed_ms ? `${(result.elapsed_ms / 1000).toFixed(1)} s` : ""}
+                        </span>
                       </div>
-                    )}
-                  </>
-                )}
+
+                      {!result.ok && (
+                        <div className="rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 p-3.5 font-mono text-xs text-[#FCA5A5]">
+                          {result.receipt?.error ??
+                            "BACKTRACE call did not complete or returned no localization payload."}
+                        </div>
+                      )}
+
+                      {result.prediction && (
+                        <div className="space-y-3 font-mono text-xs">
+                          <div
+                            className={`rounded-xl border p-3.5 ${
+                              verifiedGreen
+                                ? "border-[#10B981]/35 bg-[#10B981]/10 text-[#6EE7B7]"
+                                : "border-[#EF4444]/40 bg-[#EF4444]/10 text-[#FCA5A5]"
+                            }`}
+                          >
+                            <div className="font-bold flex items-center gap-2">
+                              <Cpu className="h-4 w-4" />
+                              Localized: {result.prediction.file}:{result.prediction.line} (def {result.prediction.function})
+                            </div>
+                            {result.verification && (
+                              <div className="mt-1 text-[11px]">
+                                Patch status: {result.verification.status} · Remaining flips:{" "}
+                                {remainingDisplay}
+                              </div>
+                            )}
+                            {result.truth && (
+                              <div className="mt-1 text-[11px] text-[#CBD5E1]">
+                                Ground truth: {result.truth.file}:{result.truth.line} (def {result.truth.function})
+                              </div>
+                            )}
+                          </div>
+                          <div className="rounded-xl border border-white/10 bg-[#05070B] p-3.5 space-y-1">
+                            <div className="text-[#FCA5A5]">- {result.prediction.broken_line}</div>
+                            <div className="text-[#6EE7B7]">+ {result.prediction.replacement_line}</div>
+                          </div>
+                          <p className="font-sans text-xs text-[#CBD5E1] leading-relaxed">
+                            {result.prediction.rationale}
+                          </p>
+                        </div>
+                      )}
+                    </>
+                  );
+                })()}
               </SpotlightCard>
             )}
           </div>

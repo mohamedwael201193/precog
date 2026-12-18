@@ -12,8 +12,9 @@ interface DocsClientProps {
   data: BenchmarkData;
 }
 
-const VERIFY_CMD = `git clone https://github.com/precog-sql/precog && cd precog
-python3 -m precog verify --receipts data/receipts.json --scores data/scores.json`;
+const VERIFY_CMD = `git clone https://github.com/mohamedwael201193/precog.git && cd precog
+pip install -r requirements.txt
+python3 -m precog verify`;
 
 export function DocsClient({ data }: DocsClientProps) {
   const [copied, setCopied] = useState(false);
@@ -87,7 +88,9 @@ export function DocsClient({ data }: DocsClientProps) {
                 —PRECOG loads all {data.corpus.files} source files of{" "}
                 <code className="font-mono text-xs">sqlglot</code> into one
                 immutable static prefix ({fmtNum(data.ribbon.prompt_tokens_full)}{" "}
-                tokens). Subsequent edits reuse 99.8% of the cached KV prefix.
+                tokens — the full natural size of all 186 files of{" "}
+                <code className="font-mono text-xs">sqlglot</code> with zero
+                chunking). Subsequent edits reuse 99.8% of the cached KV prefix.
               </p>
 
               {/* Hairline SVG Pipeline Diagram */}
@@ -99,11 +102,11 @@ export function DocsClient({ data }: DocsClientProps) {
                   aria-label="PRECOG architecture pipeline from 186 sqlglot files to hashed deterministic oracle receipt"
                 >
                   {[
-                    { x: 10, title: "sqlglot Corpus", sub: "186 files · 3.43M ch", accent: "#334155" },
+                    { x: 10, title: "sqlglot Corpus", sub: "186 files · 3.43M chars", accent: "#334155" },
                     { x: 152, title: "Static Prefix", sub: "866K tok · 0 tests/", accent: "#3B82F6" },
                     { x: 294, title: "Savant 1.4", sub: "99.8% cached · 1 pass", accent: "#3B82F6" },
                     { x: 436, title: "json_schema", sub: "changes + new_output", accent: "#334155" },
-                    { x: 578, title: "SQL Oracle", sub: "18,069 SQL · 4.9 s", accent: "#10B981" },
+                    { x: 578, title: "SQL Oracle", sub: `${fmtNum(data.corpus.oracle_cases)} SQL · ${data.corpus.oracle_runtime_s} s`, accent: "#10B981" },
                   ].map((box, idx) => (
                     <g key={box.title}>
                       <rect
@@ -179,6 +182,12 @@ export function DocsClient({ data }: DocsClientProps) {
                   </span>
                 </div>
                 <div className="flex flex-wrap justify-between gap-2">
+                  <span className="text-[#94A3B8]">Oracle Scope</span>
+                  <span className="text-[#F8FAFC]">
+                    {fmtNum(data.corpus.oracle_cases)} HEAD-passing behaviors extracted from 18,328 tests/dialects assertions
+                  </span>
+                </div>
+                <div className="flex flex-wrap justify-between gap-2">
                   <span className="text-[#94A3B8]">Holdout Rule</span>
                   <span className="text-[#F8FAFC]">
                     tests/ (3.35M chars) strictly excluded from every prompt
@@ -221,7 +230,7 @@ export function DocsClient({ data }: DocsClientProps) {
                 </code>{" "}
                 from behaviors that actually execute the mutated line yet stay
                 unchanged—defeating trivial coverage-only heuristics (Coverage
-                Control scores 42.0% F1, 0/51 exact).
+                Control scores 42.0% F1, 0/34 non-exception exact).
               </p>
             </section>
 
@@ -255,6 +264,16 @@ export function DocsClient({ data }: DocsClientProps) {
                 </button>
                 <pre className="overflow-x-auto pr-20">{VERIFY_CMD}</pre>
               </div>
+              <p className="text-xs text-[#94A3B8] leading-relaxed">
+                For full deterministic SQL oracle replay after fetching the pinned{" "}
+                <code className="font-mono text-[#CBD5E1]">sqlglot</code> commit (
+                <code className="font-mono text-[#CBD5E1]">bash scripts/fetch_sqlglot.sh</code>
+                ), run{" "}
+                <code className="font-mono text-[#60A5FA]">
+                  python3 -m precog verify --oracle
+                </code>
+                .
+              </p>
             </section>
 
             {/* 05 Live Proxy API Contract */}
@@ -275,7 +294,7 @@ export function DocsClient({ data }: DocsClientProps) {
                 {[
                   ["GET", "/health", "Returns proxy readiness, corpus SHA-256, and live key status."],
                   ["GET", "/api/mutation-sites", "Lists 48 AST-validated safe operator swap sites (S01–S48) across sqlglot."],
-                  ["POST", "/api/oracle/run", "Runs the 18,069-SQL deterministic oracle (~4.9 s) for any site_id and new_op."],
+                  ["POST", "/api/oracle/run", `Runs the ${fmtNum(data.corpus.oracle_cases)}-SQL deterministic oracle (~5 s local / ~60 s free-tier API) for any site_id and new_op.`],
                   ["POST", "/api/live/predict", "Runs Savant 1.4 forward prediction (Arm A or D) + parallel oracle grading."],
                   ["POST", "/api/live/backtrace", "Accepts a masked case_id, localizes file:line, and verifies the patch."],
                 ].map(([method, path, desc]) => (

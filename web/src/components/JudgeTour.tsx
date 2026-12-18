@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Compass, X } from "lucide-react";
 
@@ -32,7 +32,7 @@ export const TOUR_STEPS: {
   {
     id: 3,
     title: "One-Line Edit (M02)",
-    body: "In optimizer/simplify.py:389, flipping a == b to a != b silently alters transpilation in duckdb, presto, snowflake, and spark with zero lexical overlap.",
+    body: "In optimizer/simplify.py:389, flipping a == b to a != b silently alters 8 SQL transpilations (duckdb → spark and snowflake → presto) with zero lexical overlap.",
     action: { selectCaseId: "M02", setSheared: false, scrollToId: "workbench" },
   },
   {
@@ -58,6 +58,7 @@ export const TOUR_STEPS: {
 interface JudgeTourProps {
   open: boolean;
   stepIndex: number;
+  oracleCases?: number;
   onOpenChange: (open: boolean) => void;
   onStepChange: (idx: number) => void;
 }
@@ -65,20 +66,38 @@ interface JudgeTourProps {
 export function JudgeTour({
   open,
   stepIndex,
+  oracleCases = 18069,
   onOpenChange,
   onStepChange,
 }: JudgeTourProps) {
-  const step = TOUR_STEPS[stepIndex] ?? TOUR_STEPS[0];
+  const [pastHero, setPastHero] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setPastHero(window.scrollY > 760);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const rawStep = TOUR_STEPS[stepIndex] ?? TOUR_STEPS[0];
+  const step =
+    rawStep.id === 4
+      ? {
+          ...rawStep,
+          body: `Clicking RUN ORACLE replays all ${oracleCases.toLocaleString("en-US")} executable SQL behaviors (4.9 s) and stamps HIT, EXACT BYTE MATCH, or MISS (see M06 C23) deterministically.`,
+        }
+      : rawStep;
 
   if (!open) {
+    if (!pastHero) return null;
     return (
       <button
         type="button"
         onClick={() => onOpenChange(true)}
-        className="fixed bottom-4 right-4 z-40 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/15 bg-[#0B101B]/90 backdrop-blur-xl px-4 py-2.5 text-xs font-semibold text-white shadow-[0_12px_40px_rgba(0,0,0,0.7)] hover:border-[#3B82F6]/60 transition-all"
+        className="hidden lg:inline-flex fixed bottom-5 right-5 z-40 min-h-[40px] items-center gap-2 rounded-full border border-white/15 bg-[#0B101B]/90 backdrop-blur-xl px-3.5 py-2 text-xs font-semibold text-white shadow-[0_12px_40px_rgba(0,0,0,0.7)] hover:border-[#3B82F6]/60 transition-all"
       >
-        <Compass className="h-4 w-4 text-[#60A5FA]" />
-        <span>6-Step Judge Tour</span>
+        <Compass className="h-3.5 w-3.5 text-[#60A5FA]" />
+        <span>Judge Tour</span>
       </button>
     );
   }

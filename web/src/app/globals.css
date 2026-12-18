@@ -31,8 +31,11 @@ body {
 time,
 code,
 pre,
+.font-mono,
 .pc-mono {
   font-variant-numeric: tabular-nums;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
 }
 
 .pc-card {
@@ -60,7 +63,7 @@ pre,
   animation: pc-dash-flow 1.3s linear infinite;
 }
 
-/* ReactBits ShinyText cobalt shimmer */
+/* Cobalt metallic text shimmer */
 @keyframes pc-shimmer {
   0% {
     background-position: 120% 0;
