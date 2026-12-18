@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: precog-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: SUBQ_API_KEY
+        sync: false
+      - key: PRECOG_CORS_ORIGINS
+        value: "*"
+      - key: PRECOG_LIVE_LIMIT_PER_HOUR
+        value: "15"

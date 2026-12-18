@@ -1,0 +1,1194 @@
+{
+  "M01": {
+    "ok": true,
+    "predictions": [
+      {
+        "changes": false,
+        "id": "C01",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C02",
+        "new_output": null
+      },
+      {
+        "changes": true,
+        "id": "C03",
+        "new_output": "EXCEPTION: AttributeError"
+      },
+      {
+        "changes": false,
+        "id": "C04",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C05",
+        "new_output": null
+      },
+      {
+        "changes": true,
+        "id": "C06",
+        "new_output": "EXCEPTION: AttributeError"
+      },
+      {
+        "changes": false,
+        "id": "C07",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C08",
+        "new_output": null
+      },
+      {
+        "changes": true,
+        "id": "C09",
+        "new_output": "EXCEPTION: AttributeError"
+      },
+      {
+        "changes": false,
+        "id": "C10",
+        "new_output": null
+      },
+      {
+        "changes": true,
+        "id": "C11",
+        "new_output": "EXCEPTION: AttributeError"
+      },
+      {
+        "changes": false,
+        "id": "C12",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C13",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C14",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C15",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C16",
+        "new_output": null
+      },
+      {
+        "changes": true,
+        "id": "C17",
+        "new_output": "EXCEPTION: AttributeError"
+      },
+      {
+        "changes": false,
+        "id": "C18",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C19",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C20",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C21",
+        "new_output": null
+      },
+      {
+        "changes": true,
+        "id": "C22",
+        "new_output": "EXCEPTION: AttributeError"
+      },
+      {
+        "changes": true,
+        "id": "C23",
+        "new_output": "EXCEPTION: AttributeError"
+      },
+      {
+        "changes": true,
+        "id": "C24",
+        "new_output": "EXCEPTION: AttributeError"
+      }
+    ],
+    "receipt": {
+      "label": "D_M01",
+      "attempt": 1,
+      "reasoning_effort": "low",
+      "request_id": "req_proxy_mxtfj5wc_869czd",
+      "http_status": 200,
+      "prompt_tokens": 119995,
+      "cached_tokens": 0,
+      "completion_tokens": 10372,
+      "reasoning_tokens": 9980,
+      "ttfb_s": 7.927,
+      "ttft_s": 154.859,
+      "total_s": 157.809,
+      "done_seen": true,
+      "finish_reason": "stop",
+      "error": null,
+      "request_bytes": 420570
+    },
+    "ctx_meta": {
+      "chars": 400000,
+      "grep_hits": 1,
+      "bm25_chunks": 169,
+      "n_files": 58
+    }
+  },
+  "M02": {
+    "ok": true,
+    "predictions": [
+      {
+        "id": "C01",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C02",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C03",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C04",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C05",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C06",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C07",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C08",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C09",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C10",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C11",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C12",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C13",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C14",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C15",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C16",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C17",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C18",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C19",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C20",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C21",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C22",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C23",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C24",
+        "changes": false,
+        "new_output": null
+      }
+    ],
+    "receipt": {
+      "label": "D_M02",
+      "attempt": 1,
+      "reasoning_effort": "low",
+      "request_id": "req_proxy_mxtfj5u7_80pkt8",
+      "http_status": 200,
+      "prompt_tokens": 116077,
+      "cached_tokens": 0,
+      "completion_tokens": 3958,
+      "reasoning_tokens": 3614,
+      "ttfb_s": 4.741,
+      "ttft_s": 41.746,
+      "total_s": 43.161,
+      "done_seen": true,
+      "finish_reason": "stop",
+      "error": null,
+      "request_bytes": 419239
+    },
+    "ctx_meta": {
+      "chars": 400000,
+      "grep_hits": 4,
+      "bm25_chunks": 160,
+      "n_files": 40
+    }
+  },
+  "M03": {
+    "ok": true,
+    "predictions": [
+      {
+        "id": "C01",
+        "changes": true,
+        "new_output": "SELECT e'a\tb'"
+      },
+      {
+        "id": "C02",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C03",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C04",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C05",
+        "changes": true,
+        "new_output": "SELECT e'\n'"
+      },
+      {
+        "id": "C06",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C07",
+        "changes": true,
+        "new_output": "SELECT e'\t'"
+      },
+      {
+        "id": "C08",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C09",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C10",
+        "changes": true,
+        "new_output": "SELECT e'\t'"
+      },
+      {
+        "id": "C11",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C12",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C13",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C14",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C15",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C16",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C17",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C18",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C19",
+        "changes": true,
+        "new_output": "SELECT e'Hello\nworld'"
+      },
+      {
+        "id": "C20",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C21",
+        "changes": true,
+        "new_output": "SELECT 'a\tb'"
+      },
+      {
+        "id": "C22",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C23",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C24",
+        "changes": true,
+        "new_output": "SELECT e'\n'"
+      }
+    ],
+    "receipt": {
+      "label": "D_M03",
+      "attempt": 1,
+      "reasoning_effort": "low",
+      "request_id": "req_proxy_mxtfk32e_6eupny",
+      "http_status": 200,
+      "prompt_tokens": 113796,
+      "cached_tokens": 0,
+      "completion_tokens": 12439,
+      "reasoning_tokens": 12063,
+      "ttfb_s": 3.365,
+      "ttft_s": 141.978,
+      "total_s": 144.335,
+      "done_seen": true,
+      "finish_reason": "stop",
+      "error": null,
+      "request_bytes": 418779
+    },
+    "ctx_meta": {
+      "chars": 400000,
+      "grep_hits": 2,
+      "bm25_chunks": 158,
+      "n_files": 48
+    }
+  },
+  "M04": {
+    "ok": true,
+    "predictions": [
+      {
+        "id": "C01",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C02",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C03",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C04",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C05",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C06",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C07",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C08",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C09",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C10",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C11",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C12",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C13",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C14",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C15",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C16",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C17",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C18",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C19",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C20",
+        "changes": true,
+        "new_output": "SELECT 1e AS _5"
+      },
+      {
+        "id": "C21",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C22",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C23",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C24",
+        "changes": true,
+        "new_output": "SELECT 10e AS _5"
+      }
+    ],
+    "receipt": {
+      "label": "D_M04",
+      "attempt": 1,
+      "reasoning_effort": "low",
+      "request_id": "req_proxy_mxtfmjkt_54fswh",
+      "http_status": 200,
+      "prompt_tokens": 113897,
+      "cached_tokens": 0,
+      "completion_tokens": 6152,
+      "reasoning_tokens": 5794,
+      "ttfb_s": 3.229,
+      "ttft_s": 54.368,
+      "total_s": 55.793,
+      "done_seen": true,
+      "finish_reason": "stop",
+      "error": null,
+      "request_bytes": 419661
+    },
+    "ctx_meta": {
+      "chars": 400000,
+      "grep_hits": 2,
+      "bm25_chunks": 161,
+      "n_files": 38
+    }
+  },
+  "M05": {
+    "ok": true,
+    "predictions": [
+      {
+        "id": "C01",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C02",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C03",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C04",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C05",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C06",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C07",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C08",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C09",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C10",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C11",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C12",
+        "changes": true,
+        "new_output": "SELECT CAST(x AS DOUBLE)"
+      },
+      {
+        "id": "C13",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C14",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C15",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C16",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C17",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C18",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C19",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C20",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C21",
+        "changes": true,
+        "new_output": "SELECT CAST(FOO() AS VARCHAR)"
+      },
+      {
+        "id": "C22",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C23",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C24",
+        "changes": false,
+        "new_output": null
+      }
+    ],
+    "receipt": {
+      "label": "D_M05",
+      "attempt": 1,
+      "reasoning_effort": "low",
+      "request_id": "req_proxy_mxtfn6vu_r9ekxw",
+      "http_status": 200,
+      "prompt_tokens": 120471,
+      "cached_tokens": 0,
+      "completion_tokens": 8381,
+      "reasoning_tokens": 8024,
+      "ttfb_s": 3.111,
+      "ttft_s": 81.55,
+      "total_s": 82.722,
+      "done_seen": true,
+      "finish_reason": "stop",
+      "error": null,
+      "request_bytes": 419870
+    },
+    "ctx_meta": {
+      "chars": 400000,
+      "grep_hits": 9,
+      "bm25_chunks": 155,
+      "n_files": 55
+    }
+  },
+  "M06": {
+    "ok": true,
+    "predictions": [
+      {
+        "id": "C01",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C02",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C03",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C04",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C05",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C06",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C07",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C08",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C09",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C10",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C11",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C12",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C13",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C14",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C15",
+        "changes": true,
+        "new_output": "WITH t AS (SELECT 1 AS \"true\") SELECT t.TRUE FROM t"
+      },
+      {
+        "id": "C16",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C17",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C18",
+        "changes": true,
+        "new_output": "WITH t AS (SELECT 1 AS \"null\") SELECT t.NULL FROM t"
+      },
+      {
+        "id": "C19",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C20",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C21",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C22",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C23",
+        "changes": false,
+        "new_output": null
+      },
+      {
+        "id": "C24",
+        "changes": false,
+        "new_output": null
+      }
+    ],
+    "receipt": {
+      "label": "D_M06",
+      "attempt": 1,
+      "reasoning_effort": "low",
+      "request_id": "req_proxy_mxtfnqvz_e0tegs",
+      "http_status": 200,
+      "prompt_tokens": 112308,
+      "cached_tokens": 0,
+      "completion_tokens": 28452,
+      "reasoning_tokens": 28071,
+      "ttfb_s": 2.972,
+      "ttft_s": 312.292,
+      "total_s": 313.639,
+      "done_seen": true,
+      "finish_reason": "stop",
+      "error": null,
+      "request_bytes": 419774
+    },
+    "ctx_meta": {
+      "chars": 400000,
+      "grep_hits": 14,
+      "bm25_chunks": 152,
+      "n_files": 42
+    }
+  },
+  "M07": {
+    "ok": true,
+    "predictions": [
+      {
+        "changes": false,
+        "id": "C01",
+        "new_output": null
+      },
+      {
+        "changes": true,
+        "id": "C02",
+        "new_output": "WITH RECURSIVE search_graph(id, link, data, depth) AS (SELECT g.id, g.link, g.data, 1 FROM graph AS g UNION ALL SELECT g.id, g.link, g.data, sg.depth + 1 FROM graph AS g, search_graph AS sg WHERE g.id = sg.link) SEARCH CYCLE FIRST BY id SET is_cycle TO 'Y' DEFAULT 'N' USING path SELECT * FROM search_graph"
+      },
+      {
+        "changes": false,
+        "id": "C03",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C04",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C05",
+        "new_output": null
+      },
+      {
+        "changes": true,
+        "id": "C06",
+        "new_output": "WITH dup_hiredate(eid, emp_last, mgr_id, reportLevel, hire_date, job_id) AS (SELECT employee_id, last_name, manager_id, 0 AS reportLevel, hire_date, job_id FROM employees WHERE manager_id IS NULL UNION ALL SELECT e.employee_id, e.last_name, e.manager_id, r.reportLevel + 1 AS reportLevel, e.hire_date, e.job_id FROM dup_hiredate r, employees e WHERE r.eid = e.manager_id) SEARCH CYCLE FIRST BY hire_date SET is_cycle TO 'Y' DEFAULT 'N' SELECT LPAD(' ', 2 * reportLevel) || emp_last AS emp_name, eid, mgr_id, hire_date, job_id, is_cycle FROM dup_hiredate"
+      },
+      {
+        "changes": true,
+        "id": "C07",
+        "new_output": "WITH RECURSIVE search_tree(id, link, data) AS (SELECT t.id, t.link, t.data FROM tree AS t UNION ALL SELECT t.id, t.link, t.data FROM tree AS t, search_tree AS st WHERE t.id = st.link) DEPTH id SET ordercol SELECT * FROM search_tree ORDER BY ordercol"
+      },
+      {
+        "changes": true,
+        "id": "C08",
+        "new_output": "WITH RECURSIVE search_graph(id, link, data, depth) AS (SELECT g.id, g.link, g.data, 1 FROM graph AS g UNION ALL SELECT g.id, g.link, g.data, sg.depth + 1 FROM graph AS g, search_graph AS sg WHERE g.id = sg.link) DEPTH id SET ordercol SEARCH CYCLE FIRST BY id SET is_cycle USING path SELECT * FROM search_graph ORDER BY ordercol"
+      },
+      {
+        "changes": true,
+        "id": "C09",
+        "new_output": "WITH dup_hiredate(eid, emp_last, mgr_id, reportLevel, hire_date, job_id) AS (SELECT employee_id, last_name, manager_id, 0 AS reportLevel, hire_date, job_id FROM employees WHERE manager_id IS NULL UNION ALL SELECT e.employee_id, e.last_name, e.manager_id, r.reportLevel + 1 AS reportLevel, e.hire_date, e.job_id FROM dup_hiredate r, employees e WHERE r.eid = e.manager_id) DEPTH hire_date SET order1 SEARCH CYCLE FIRST BY hire_date SET is_cycle TO 'Y' DEFAULT 'N' SELECT LPAD(' ', 2 * reportLevel) || emp_last AS emp_name, eid, mgr_id, hire_date, job_id, is_cycle FROM dup_hiredate ORDER BY order1"
+      },
+      {
+        "changes": false,
+        "id": "C10",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C11",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C12",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C13",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C14",
+        "new_output": null
+      },
+      {
+        "changes": true,
+        "id": "C15",
+        "new_output": "WITH RECURSIVE search_tree(id, link, data) AS (SELECT t.id, t.link, t.data FROM tree AS t UNION ALL SELECT t.id, t.link, t.data FROM tree AS t, search_tree AS st WHERE t.id = st.link) BREADTH id SET ordercol SELECT * FROM search_tree ORDER BY ordercol"
+      },
+      {
+        "changes": true,
+        "id": "C16",
+        "new_output": "WITH dup_hiredate(eid, emp_last, mgr_id, reportLevel, hire_date, job_id) AS (SELECT employee_id, last_name, manager_id, 0 AS reportLevel, hire_date, job_id FROM employees WHERE manager_id IS NULL UNION ALL SELECT e.employee_id, e.last_name, e.manager_id, r.reportLevel + 1 AS reportLevel, e.hire_date, e.job_id FROM dup_hiredate r, employees e WHERE r.eid = e.manager_id) DEPTH hire_date SET order1 SELECT LPAD(' ', 2 * reportLevel) || emp_last AS emp_name, eid, mgr_id, hire_date, job_id FROM dup_hiredate ORDER BY order1"
+      },
+      {
+        "changes": false,
+        "id": "C17",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C18",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C19",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C20",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C21",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C22",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C23",
+        "new_output": null
+      },
+      {
+        "changes": true,
+        "id": "C24",
+        "new_output": "WITH RECURSIVE search_graph(id, link, data, depth) AS (SELECT g.id, g.link, g.data, 1 FROM graph AS g UNION ALL SELECT g.id, g.link, g.data, sg.depth + 1 FROM graph AS g, search_graph AS sg WHERE g.id = sg.link) SEARCH CYCLE FIRST BY id SET is_cycle USING path SELECT * FROM search_graph"
+      }
+    ],
+    "receipt": {
+      "label": "D_M07",
+      "attempt": 1,
+      "reasoning_effort": "low",
+      "request_id": "req_proxy_mxtfoz3d_eswpky",
+      "http_status": 200,
+      "prompt_tokens": 112648,
+      "cached_tokens": 0,
+      "completion_tokens": 5248,
+      "reasoning_tokens": 3985,
+      "ttfb_s": 4.523,
+      "ttft_s": 48.957,
+      "total_s": 61.347,
+      "done_seen": true,
+      "finish_reason": "stop",
+      "error": null,
+      "request_bytes": 425738
+    },
+    "ctx_meta": {
+      "chars": 400000,
+      "grep_hits": 1,
+      "bm25_chunks": 164,
+      "n_files": 39
+    }
+  },
+  "M08": {
+    "ok": true,
+    "predictions": [
+      {
+        "changes": false,
+        "id": "C01",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C02",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C03",
+        "new_output": null
+      },
+      {
+        "changes": true,
+        "id": "C04",
+        "new_output": "SELECT n, source, inter FROM (SELECT toFloat32(number % 10) AS n, 'original' AS source, number AS inter FROM numbers(10) WHERE number % 3 = 1) ORDER BY n WITH FILL FROM 0 TO 5.51 STEP 0.5"
+      },
+      {
+        "changes": true,
+        "id": "C05",
+        "new_output": "SELECT CAST(1730098800 AS DateTime64) AS DATETIME, 'test' AS interp ORDER BY DATETIME WITH FILL FROM toDateTime64(1730098800, 3) - INTERVAL '7' HOUR TO toDateTime64(1730185140, 3) - INTERVAL '7' HOUR STEP toIntervalSecond(900)"
+      },
+      {
+        "changes": false,
+        "id": "C06",
+        "new_output": null
+      },
+      {
+        "changes": true,
+        "id": "C07",
+        "new_output": "EXCEPTION: TypeError"
+      },
+      {
+        "changes": false,
+        "id": "C08",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C09",
+        "new_output": null
+      },
+      {
+        "changes": true,
+        "id": "C10",
+        "new_output": "EXCEPTION: TypeError"
+      },
+      {
+        "changes": false,
+        "id": "C11",
+        "new_output": null
+      },
+      {
+        "changes": true,
+        "id": "C12",
+        "new_output": "EXCEPTION: TypeError"
+      },
+      {
+        "changes": false,
+        "id": "C13",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C14",
+        "new_output": null
+      },
+      {
+        "changes": true,
+        "id": "C15",
+        "new_output": "EXCEPTION: TypeError"
+      },
+      {
+        "changes": false,
+        "id": "C16",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C17",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C18",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C19",
+        "new_output": null
+      },
+      {
+        "changes": true,
+        "id": "C20",
+        "new_output": "EXCEPTION: TypeError"
+      },
+      {
+        "changes": false,
+        "id": "C21",
+        "new_output": null
+      },
+      {
+        "changes": false,
+        "id": "C22",
+        "new_output": null
+      },
+      {
+        "changes": true,
+        "id": "C23",
+        "new_output": "EXCEPTION: TypeError"
+      },
+      {
+        "changes": false,
+        "id": "C24",
+        "new_output": null
+      }
+    ],
+    "receipt": {
+      "label": "D_M08",
+      "attempt": 1,
+      "reasoning_effort": "low",
+      "request_id": "req_proxy_mxtfqajh_svv12k",
+      "http_status": 200,
+      "prompt_tokens": 112476,
+      "cached_tokens": 0,
+      "completion_tokens": 27666,
+      "reasoning_tokens": 27056,
+      "ttfb_s": 4.625,
+      "ttft_s": 410.55,
+      "total_s": 415.58,
+      "done_seen": true,
+      "finish_reason": "stop",
+      "error": null,
+      "request_bytes": 420400
+    },
+    "ctx_meta": {
+      "chars": 400000,
+      "grep_hits": 1,
+      "bm25_chunks": 162,
+      "n_files": 46
+    }
+  }
+}

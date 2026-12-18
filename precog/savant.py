@@ -205,6 +205,11 @@ class SavantClient:
             rec = new_receipt(label, attempt, effort, len(data), self.session_id)
             text, tool_calls, retry_after = self._stream_once(data, rec)
             ok = rec["http_status"] == 200 and rec["done_seen"] and (text or tool_calls)
+            if rec["http_status"] == 200 and not (text or tool_calls) and not rec["error"]:
+                rec["error"] = (
+                    "finish_reason=length: reasoning used the whole max_tokens budget before any content"
+                    if rec["finish_reason"] == "length" else "empty content"
+                )
             if ok and schema is not None and text and not tool_calls:
                 try:
                     json.loads(text)

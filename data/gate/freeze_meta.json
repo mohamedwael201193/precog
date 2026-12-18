@@ -1,0 +1,9 @@
+{
+  "gate_private_sha256": "ac232d69cc26df745821edb6e86d24ffc5a20685ed59d83ee21e7c43f9826c13",
+  "gate_public_sha256": "f5385793fdacbd0cb4d5fac59b5a569be97e1428225def1526b7afa37f0c83bd",
+  "frozen_at": "2026-12-18T20:12:16Z",
+  "n_mutants": 8,
+  "total_candidates": 192,
+  "total_flips": 51,
+  "total_deep_flips": 43
+}
