@@ -1,0 +1,97 @@
+:root {
+  /* === Light Swiss-Technical Paper (/ and /live) === */
+  --pc-ground: #F8F9FB;
+  --pc-grid: rgba(15, 23, 42, 0.045);
+  --pc-surface: #FFFFFF;
+  --pc-sunken: #F1F5F9;
+  --pc-line: #E2E8F0;
+  --pc-line-strong: #CBD5E1;
+
+  /* === Ink === */
+  --pc-ink: #0F172A;
+  --pc-ink-secondary: #334155;
+  --pc-muted: #475569;
+
+  /* === Primary Brand Accent: Electric Cobalt === */
+  --pc-cobalt: #2563EB;
+  --pc-cobalt-ink: #1D4ED8;
+  --pc-cobalt-soft: #EFF6FF;
+  --pc-cobalt-line: #BFDBFE;
+  --pc-on-cobalt: #FFFFFF;
+
+  /* === Semantic Status Colours === */
+  --pc-emerald: #059669;
+  --pc-emerald-ink: #047857;
+  --pc-emerald-soft: #ECFDF5;
+  --pc-emerald-line: #A7F3D0;
+
+  --pc-vermilion: #DC2626;
+  --pc-vermilion-ink: #B91C1C;
+  --pc-vermilion-soft: #FEF2F2;
+  --pc-vermilion-line: #FECACA;
+
+  --pc-amber: #B45309;
+  --pc-amber-soft: #FFFBEB;
+  --pc-amber-line: #FDE68A;
+
+  --pc-blind: #94A3B8;
+  --pc-blind-ink: #475569;
+
+  /* === Thermal Receipt Printer === */
+  --pc-printer-body: #0F172A;
+  --pc-printer-slot: #020617;
+  --pc-receipt-paper: #FFFFFF;
+  --pc-receipt-ink: #0F172A;
+  --pc-receipt-rule: #CBD5E1;
+
+  /* === Radii & Shadows === */
+  --pc-r-card: 14px;
+  --pc-r-ctl: 8px;
+  --pc-r-stamp: 4px;
+  --pc-r-pill: 999px;
+  --pc-shadow-card: 0 1px 0 rgba(15, 23, 42, 0.04),
+                    0 2px 6px -1px rgba(15, 23, 42, 0.05),
+                    0 16px 36px -16px rgba(15, 23, 42, 0.14);
+  --pc-shadow-float: 0 24px 60px -20px rgba(15, 23, 42, 0.24);
+
+  /* === Motion Curves === */
+  --pc-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --pc-ease-shear: cubic-bezier(0.65, 0, 0.35, 1);
+  --pc-spring-stamp: cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+/* === Dark Precision Ledger (EXCLUSIVELY /judges and /docs) === */
+.pc-dark {
+  --pc-ground: #0B0F19;
+  --pc-grid: rgba(148, 163, 184, 0.055);
+  --pc-surface: #111827;
+  --pc-sunken: #070A12;
+  --pc-line: #1E293B;
+  --pc-line-strong: #334155;
+
+  --pc-ink: #F8FAFC;
+  --pc-ink-secondary: #CBD5E1;
+  --pc-muted: #94A3B8;
+
+  --pc-cobalt: #3B82F6;
+  --pc-cobalt-ink: #60A5FA;
+  --pc-cobalt-soft: rgba(59, 130, 246, 0.14);
+  --pc-cobalt-line: rgba(96, 165, 250, 0.35);
+
+  --pc-emerald: #10B981;
+  --pc-emerald-ink: #34D399;
+  --pc-emerald-soft: rgba(16, 185, 129, 0.14);
+  --pc-emerald-line: rgba(52, 211, 153, 0.35);
+
+  --pc-vermilion: #EF4444;
+  --pc-vermilion-ink: #F87171;
+  --pc-vermilion-soft: rgba(239, 68, 68, 0.14);
+  --pc-vermilion-line: rgba(248, 113, 113, 0.35);
+
+  --pc-amber: #F59E0B;
+  --pc-amber-soft: rgba(245, 158, 11, 0.14);
+  --pc-amber-line: rgba(245, 158, 11, 0.35);
+
+  --pc-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
+                    0 16px 40px -20px rgba(0, 0, 0, 0.65);
+}

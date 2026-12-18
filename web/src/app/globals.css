@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "../styles/tokens.css";
+
+html,
+body {
+  overflow-x: clip;
+  background-color: var(--pc-ground);
+  color: var(--pc-ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.pc-grid-bg {
+  background-color: var(--pc-ground);
+  background-image:
+    linear-gradient(to right, var(--pc-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pc-grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.pc-num,
+time,
+code,
+pre,
+.pc-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+.pc-card {
+  background: var(--pc-surface);
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-r-card);
+  box-shadow: var(--pc-shadow-card);
+}
+
+/* Subtle dash flow for causal arcs */
+@keyframes pc-dash-flow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+.pc-arc-flow {
+  animation: pc-dash-flow 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-arc-flow {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
