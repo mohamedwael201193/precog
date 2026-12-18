@@ -3,12 +3,13 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { PrecogMark } from "./PrecogMark";
 
 interface NavbarProps {
   dark?: boolean;
   oracleCases?: number;
+  floating?: boolean;
 }
 
 const NAV_LINKS = [
@@ -18,9 +19,13 @@ const NAV_LINKS = [
   { href: "/docs", label: "Docs" },
 ];
 
-export function Navbar({ dark = false, oracleCases = 18069 }: NavbarProps) {
+export function Navbar({
+  oracleCases = 18069,
+  floating = false,
+}: NavbarProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -30,32 +35,49 @@ export function Navbar({ dark = false, oracleCases = 18069 }: NavbarProps) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMenuOpen(false);
     };
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b backdrop-blur-md ${
-        dark
-          ? "border-[#1E293B] bg-[#0B0F19]/90 text-[#F8FAFC]"
-          : "border-[#E2E8F0] bg-[#F8F9FB]/90 text-[#0F172A]"
+      className={`${
+        floating ? "fixed inset-x-0 top-0" : "sticky top-0"
+      } z-50 transition-all duration-300 ${
+        scrolled
+          ? "py-2.5 bg-[#05070B]/80 backdrop-blur-xl border-b border-white/[0.08]"
+          : floating
+            ? "py-4 bg-transparent"
+            : "py-3 bg-[#05070B]/85 backdrop-blur-xl border-b border-white/[0.08]"
       }`}
     >
-      <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto flex max-w-[1360px] items-center justify-between px-4 sm:px-6 lg:px-10">
         {/* Brand lockup */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pc-cobalt)] rounded-md py-1"
+          className="flex items-center gap-2.5 rounded-full py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
         >
-          <PrecogMark size={24} />
-          <span className="font-sans text-[15px] font-bold tracking-[0.08em]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-[#0B101B]/80 shadow-[0_0_20px_rgba(59,130,246,0.28)]">
+            <PrecogMark size={19} />
+          </span>
+          <span className="font-sans text-[15px] font-bold tracking-[0.12em] text-white">
             PRECOG
           </span>
         </Link>
 
-        {/* Center nav links (desktop) */}
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-1">
+        {/* Centered Floating Frosted-Glass Pill */}
+        <nav
+          aria-label="Primary"
+          className="hidden md:flex items-center gap-1 rounded-full border border-white/[0.14] bg-[#0B101B]/65 p-1 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
+        >
           {NAV_LINKS.map((item) => {
             const active =
               item.href === "/"
@@ -66,14 +88,10 @@ export function Navbar({ dark = false, oracleCases = 18069 }: NavbarProps) {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                className={`rounded-full px-4 py-1.5 text-[13px] font-medium transition-all ${
                   active
-                    ? dark
-                      ? "bg-[#3B82F6]/15 text-[#60A5FA]"
-                      : "bg-[#EFF6FF] text-[#1D4ED8]"
-                    : dark
-                      ? "text-[#94A3B8] hover:text-[#F8FAFC]"
-                      : "text-[#475569] hover:text-[#0F172A]"
+                    ? "bg-white text-[#05070B] font-semibold shadow-sm"
+                    : "text-[#CBD5E1] hover:text-white hover:bg-white/[0.06]"
                 }`}
               >
                 {item.label}
@@ -82,48 +100,40 @@ export function Navbar({ dark = false, oracleCases = 18069 }: NavbarProps) {
           })}
         </nav>
 
-        {/* Right status + CTA */}
-        <div className="hidden md:flex items-center gap-3">
-          <div
-            className={`flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs pc-num ${
-              dark
-                ? "border-[#1E293B] bg-[#111827] text-[#CBD5E1]"
-                : "border-[#E2E8F0] bg-white text-[#334155]"
-            }`}
-          >
-            <span className="h-2 w-2 rounded-full bg-[var(--pc-emerald)]" />
-            <span>Oracle: {oracleCases.toLocaleString("en-US")} passing</span>
+        {/* Right live telemetry pill + glowing CTA */}
+        <div className="hidden md:flex items-center gap-2.5">
+          <div className="flex items-center gap-2 rounded-full border border-white/[0.12] bg-[#0B101B]/70 px-3 py-1.5 font-mono text-[11px] text-[#CBD5E1] backdrop-blur-xl pc-num">
+            <span className="relative flex h-2 w-2 text-[#10B981] pc-pulse-dot">
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#10B981]" />
+            </span>
+            <span>Oracle: {oracleCases.toLocaleString("en-US")} SQL</span>
+            <span className="text-white/25">·</span>
+            <span className="text-[#93C5FD] font-semibold">SubQ Savant 1.4</span>
           </div>
 
-          {dark ? (
-            <Link
-              href="/"
-              className="rounded-lg border border-[#334155] bg-[#111827] px-3.5 py-1.5 text-sm font-medium text-[#F8FAFC] hover:border-[#60A5FA] transition-colors"
-            >
-              Back to workbench
-            </Link>
-          ) : (
-            <Link
-              href="/live"
-              className="rounded-lg bg-[var(--pc-cobalt)] px-3.5 py-1.5 text-sm font-medium text-white hover:bg-[#1D4ED8] transition-colors"
-            >
-              Try Live
-            </Link>
-          )}
+          <Link
+            href="/live"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#3B82F6] px-4 py-1.5 text-[13px] font-semibold text-white shadow-[0_0_24px_rgba(59,130,246,0.55)] hover:bg-[#2563EB] transition-all"
+          >
+            <span>Run Live</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
 
         {/* Mobile menu trigger */}
         <div className="flex md:hidden items-center gap-2">
           <span
-            className="h-2 w-2 rounded-full bg-[var(--pc-emerald)]"
-            title={`Oracle: ${oracleCases.toLocaleString("en-US")} passing`}
-          />
+            className="relative flex h-2 w-2 text-[#10B981] pc-pulse-dot"
+            title={`Oracle: ${oracleCases.toLocaleString("en-US")} SQL`}
+          >
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#10B981]" />
+          </span>
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={menuOpen}
-            className="flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--pc-line)]"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#0B101B]/80 text-white backdrop-blur-md"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -132,13 +142,7 @@ export function Navbar({ dark = false, oracleCases = 18069 }: NavbarProps) {
 
       {/* Mobile drawer */}
       {menuOpen && (
-        <div
-          className={`md:hidden border-t px-4 py-4 space-y-2 ${
-            dark
-              ? "border-[#1E293B] bg-[#0B0F19]"
-              : "border-[#E2E8F0] bg-white"
-          }`}
-        >
+        <div className="md:hidden mt-2 mx-4 rounded-2xl border border-white/15 bg-[#0B101B]/95 backdrop-blur-xl px-4 py-4 space-y-2 shadow-2xl">
           {NAV_LINKS.map((item) => {
             const active =
               item.href === "/"
@@ -148,27 +152,23 @@ export function Navbar({ dark = false, oracleCases = 18069 }: NavbarProps) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium ${
+                className={`flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-medium ${
                   active
-                    ? dark
-                      ? "bg-[#3B82F6]/15 text-[#60A5FA]"
-                      : "bg-[#EFF6FF] text-[#1D4ED8]"
-                    : dark
-                      ? "text-[#CBD5E1]"
-                      : "text-[#334155]"
+                    ? "bg-[#3B82F6]/20 text-[#93C5FD] border border-[#3B82F6]/40"
+                    : "text-[#CBD5E1] hover:bg-white/5"
                 }`}
               >
                 {item.label}
               </Link>
             );
           })}
-          <div className="pt-2 border-t border-[var(--pc-line)] flex items-center justify-between text-xs font-mono text-[var(--pc-muted)]">
-            <span>Oracle: {oracleCases.toLocaleString("en-US")} passing</span>
+          <div className="pt-3 mt-1 border-t border-white/10 flex items-center justify-between text-xs font-mono text-[#94A3B8]">
+            <span>Oracle: {oracleCases.toLocaleString("en-US")} SQL</span>
             <Link
-              href={dark ? "/" : "/live"}
-              className="font-sans font-semibold text-[var(--pc-cobalt-ink)]"
+              href="/live"
+              className="rounded-full bg-[#3B82F6] px-3 py-1 font-sans text-xs font-semibold text-white"
             >
-              {dark ? "Workbench" : "Try Live"}
+              Run Live
             </Link>
           </div>
         </div>

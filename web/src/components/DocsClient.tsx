@@ -6,6 +6,7 @@ import { BenchmarkData } from "@/lib/types";
 import { fmtNum } from "@/lib/benchmark";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
+import { SpotlightCard } from "./KineticPrimitives";
 
 interface DocsClientProps {
   data: BenchmarkData;
@@ -28,7 +29,7 @@ export function DocsClient({ data }: DocsClientProps) {
   };
 
   return (
-    <div className="pc-dark min-h-screen pc-grid-bg text-[#F8FAFC]">
+    <div className="pc-dark min-h-screen bg-[#05070B] pc-grid-bg text-[#F8FAFC]">
       <Navbar dark oracleCases={data.corpus.oracle_cases} />
 
       <main className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 lg:px-10">
@@ -90,7 +91,7 @@ export function DocsClient({ data }: DocsClientProps) {
               </p>
 
               {/* Hairline SVG Pipeline Diagram */}
-              <div className="pc-card p-4 overflow-x-auto">
+              <SpotlightCard className="p-4 overflow-x-auto">
                 <svg
                   viewBox="0 0 720 112"
                   className="w-full min-w-[580px] h-auto font-mono"
@@ -146,7 +147,7 @@ export function DocsClient({ data }: DocsClientProps) {
                     </g>
                   ))}
                 </svg>
-              </div>
+              </SpotlightCard>
             </section>
 
             {/* 02 Corpus & Holdout */}
@@ -270,12 +271,13 @@ export function DocsClient({ data }: DocsClientProps) {
                 . All mutations are restricted to a server-validated AST
                 operator allowlist (zero arbitrary Python execution).
               </p>
-              <div className="pc-card divide-y divide-[#1E293B] font-mono text-xs">
+              <div className="pc-card divide-y divide-white/[0.08] font-mono text-xs">
                 {[
-                  ["GET", "/api/health", "Returns proxy readiness, corpus SHA-256, and prefix cache status."],
-                  ["GET", "/api/catalog", "Lists AST-validated safe operator swap sites across sqlglot."],
-                  ["POST", "/api/mutate", "Runs Savant 1.4 forward prediction + 4.9 s sandboxed oracle."],
-                  ["POST", "/api/backtrace", "Accepts failing SQL symptom pairs, localizes file:line, verifies patch."],
+                  ["GET", "/health", "Returns proxy readiness, corpus SHA-256, and live key status."],
+                  ["GET", "/api/mutation-sites", "Lists 48 AST-validated safe operator swap sites (S01–S48) across sqlglot."],
+                  ["POST", "/api/oracle/run", "Runs the 18,069-SQL deterministic oracle (~4.9 s) for any site_id and new_op."],
+                  ["POST", "/api/live/predict", "Runs Savant 1.4 forward prediction (Arm A or D) + parallel oracle grading."],
+                  ["POST", "/api/live/backtrace", "Accepts a masked case_id, localizes file:line, and verifies the patch."],
                 ].map(([method, path, desc]) => (
                   <div
                     key={path}

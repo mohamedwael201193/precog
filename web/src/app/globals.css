@@ -4,6 +4,11 @@
 
 @import "../styles/tokens.css";
 
+html {
+  scroll-behavior: smooth;
+  background-color: #05070B;
+}
+
 html,
 body {
   overflow-x: clip;
@@ -19,7 +24,7 @@ body {
   background-image:
     linear-gradient(to right, var(--pc-grid) 1px, transparent 1px),
     linear-gradient(to bottom, var(--pc-grid) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-size: 52px 52px;
 }
 
 .pc-num,
@@ -37,6 +42,13 @@ pre,
   box-shadow: var(--pc-shadow-card);
 }
 
+.pc-glass {
+  background: rgba(11, 16, 27, 0.72);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+}
+
 /* Subtle dash flow for causal arcs */
 @keyframes pc-dash-flow {
   to {
@@ -45,11 +57,99 @@ pre,
 }
 
 .pc-arc-flow {
-  animation: pc-dash-flow 1.4s linear infinite;
+  animation: pc-dash-flow 1.3s linear infinite;
+}
+
+/* ReactBits ShinyText cobalt shimmer */
+@keyframes pc-shimmer {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+.pc-shiny-text {
+  background: linear-gradient(
+    110deg,
+    #60A5FA 20%,
+    #DBEAFE 45%,
+    #FFFFFF 50%,
+    #93C5FD 58%,
+    #3B82F6 85%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: pc-shimmer 5.5s linear infinite;
+}
+
+/* Pulse ring for live status / oracle hit */
+@keyframes pc-pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.pc-pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: pc-pulse-ring 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Hairline architectural dash sweep */
+@keyframes pc-hairline-sweep {
+  from {
+    stroke-dashoffset: 180;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pc-hairline-anim {
+  stroke-dasharray: 6 6;
+  animation: pc-hairline-sweep 6s linear infinite;
+}
+
+/* Custom sleek dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(5, 7, 11, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(96, 165, 250, 0.45);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pc-arc-flow {
+  .pc-arc-flow,
+  .pc-shiny-text,
+  .pc-hairline-anim,
+  .pc-pulse-dot::after {
     animation: none;
   }
   *,

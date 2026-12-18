@@ -131,12 +131,11 @@ export function DialectWheel({
 
   // Compute causal arcs from mutated file wedge -> affected dialect sectors
   const causalArcs = useMemo(() => {
-    const origin = polar(164, mutMidDeg);
+    const origin = polar(166, mutMidDeg);
     return dialectSectors
       .filter((s) => s.status !== null)
       .map((s, idx) => {
         const target = polar(254, s.midDeg);
-        // Control point pulled gently toward an intermediate orbital radius
         const midAngleDiff = ((s.midDeg - mutMidDeg + 540) % 360) - 180;
         const ctrlDeg = normalizeDeg(mutMidDeg + midAngleDiff * 0.45);
         const ctrl = polar(204, ctrlDeg);
@@ -145,7 +144,6 @@ export function DialectWheel({
         const aFullHit = status.aHits === status.flips;
         const dMissed = status.dHits < status.flips;
 
-        // Midpoint along quadratic bezier for dispatch dot or shear break
         const t = 0.5;
         const midX =
           (1 - t) * (1 - t) * origin.x +
@@ -162,6 +160,8 @@ export function DialectWheel({
           path: `M ${origin.x.toFixed(1)} ${origin.y.toFixed(1)} Q ${ctrl.x.toFixed(1)} ${ctrl.y.toFixed(1)} ${target.x.toFixed(1)} ${target.y.toFixed(1)}`,
           midX,
           midY,
+          targetX: target.x,
+          targetY: target.y,
           status,
           aFullHit,
           dMissed,
@@ -194,7 +194,6 @@ export function DialectWheel({
   const gaugeCirc = 2 * Math.PI * gaugeRadius;
   const gaugeOffset = gaugeCirc * (1 - Math.max(0, Math.min(100, displayF1)) / 100);
 
-  // Active mutated file wedge (minimum 3.5 deg for crisp visibility)
   const mutStart = activeCase.file_angle.start_deg;
   const mutEnd = Math.max(activeCase.file_angle.end_deg, mutStart + 3.5);
 
@@ -206,29 +205,75 @@ export function DialectWheel({
     <div className="flex flex-col items-center w-full">
       <div
         className={`relative w-full ${
-          compact ? "max-w-[440px]" : "max-w-[540px]"
+          compact ? "max-w-[440px]" : "max-w-[560px]"
         } aspect-square`}
       >
+        {/* Subtle ambient radial astrolabe glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-6 rounded-full transition-all duration-700"
+          style={{
+            background: sheared
+              ? "radial-gradient(circle, rgba(239,68,68,0.14) 0%, rgba(11,16,27,0) 68%)"
+              : oracleStamped
+                ? "radial-gradient(circle, rgba(16,185,129,0.14) 0%, rgba(11,16,27,0) 68%)"
+                : "radial-gradient(circle, rgba(59,130,246,0.16) 0%, rgba(11,16,27,0) 68%)",
+          }}
+        />
+
         <svg
           viewBox="0 0 680 680"
-          className="w-full h-full select-none"
+          className="relative z-10 w-full h-full select-none"
           role="img"
-          aria-label={`Compiler Dialect Wheel showing 31 SQL dialects and 186 sqlglot files for ${activeCase.id}`}
+          aria-label={`Precision Compiler Astrolabe showing 31 SQL dialects and 186 sqlglot files for ${activeCase.id}`}
         >
-          {/* L0: Drafting Reticle (r=328) */}
+          <defs>
+            <filter id="pcGlowCobalt" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3.2" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <filter id="pcGlowEmerald" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3.6" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <filter id="pcGlowLaser" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          {/* L0: Precision Astrolabe Drafting Reticle (r=328) */}
           <g aria-hidden="true">
             <circle
               cx={CX}
               cy={CY}
               r={328}
               fill="none"
-              stroke="var(--pc-line)"
+              stroke="rgba(255,255,255,0.08)"
               strokeWidth="0.75"
+            />
+            <circle
+              cx={CX}
+              cy={CY}
+              r={312}
+              fill="none"
+              stroke="rgba(96,165,250,0.08)"
+              strokeWidth="0.6"
+              strokeDasharray="2 6"
             />
             {Array.from({ length: 72 }).map((_, i) => {
               const deg = i * 5;
               const isMajor = deg % 30 === 0;
-              const p1 = polar(isMajor ? 320 : 324, deg);
+              const p1 = polar(isMajor ? 319 : 324, deg);
               const p2 = polar(328, deg);
               return (
                 <line
@@ -237,21 +282,33 @@ export function DialectWheel({
                   y1={p1.y}
                   x2={p2.x}
                   y2={p2.y}
-                  stroke={isMajor ? "var(--pc-line-strong)" : "var(--pc-line)"}
+                  stroke={
+                    isMajor ? "rgba(148,163,184,0.4)" : "rgba(255,255,255,0.1)"
+                  }
                   strokeWidth={isMajor ? "1.1" : "0.75"}
                 />
               );
             })}
           </g>
 
-          {/* L2 Background Chamber */}
+          {/* L2 Background Obsidian Chamber */}
           <circle
             cx={CX}
             cy={CY}
             r={255}
-            fill="var(--pc-surface)"
-            stroke="var(--pc-line)"
+            fill="#070B14"
+            stroke="rgba(255,255,255,0.08)"
+            strokeWidth="0.9"
+          />
+          {/* Orbital guide rings inside chamber */}
+          <circle
+            cx={CX}
+            cy={CY}
+            r={208}
+            fill="none"
+            stroke="rgba(255,255,255,0.045)"
             strokeWidth="0.75"
+            strokeDasharray="3 5"
           />
 
           {/* L1: 31 SQL Dialect Sector Ring (r=256..304) */}
@@ -260,34 +317,34 @@ export function DialectWheel({
               const isTargeted = sector.status !== null;
               const isSelected = selectedDialect === sector.slug;
 
-              let fill = "#FFFFFF";
-              let stroke = "#E2E8F0";
-              let textColor = "#475569";
+              let fill = "#0B101B";
+              let stroke = "rgba(255,255,255,0.09)";
+              let textColor = "#64748B";
 
               if (isTargeted && sector.status) {
                 if (sheared && sector.status.dHits < sector.status.flips) {
-                  fill = "#F1F5F9";
-                  stroke = "#94A3B8";
-                  textColor = "#64748B";
+                  fill = "rgba(239,68,68,0.10)";
+                  stroke = "rgba(239,68,68,0.45)";
+                  textColor = "#FCA5A5";
                 } else if (oracleStamped) {
                   if (sector.status.aHits === sector.status.flips) {
-                    fill = "#ECFDF5";
-                    stroke = "#059669";
-                    textColor = "#047857";
+                    fill = "rgba(16,185,129,0.18)";
+                    stroke = "#10B981";
+                    textColor = "#6EE7B7";
                   } else {
-                    fill = "#FEF2F2";
-                    stroke = "#DC2626";
-                    textColor = "#B91C1C";
+                    fill = "rgba(239,68,68,0.18)";
+                    stroke = "#EF4444";
+                    textColor = "#FCA5A5";
                   }
                 } else {
-                  fill = "#EFF6FF";
-                  stroke = "#2563EB";
-                  textColor = "#1D4ED8";
+                  fill = "rgba(59,130,246,0.18)";
+                  stroke = "#3B82F6";
+                  textColor = "#93C5FD";
                 }
               }
 
               if (isSelected) {
-                stroke = "#0F172A";
+                stroke = "#FFFFFF";
               }
 
               const labelPos = polar(280, sector.midDeg);
@@ -299,7 +356,7 @@ export function DialectWheel({
               return (
                 <g
                   key={sector.slug}
-                  className="cursor-pointer transition-opacity"
+                  className="cursor-pointer transition-opacity hover:opacity-100"
                   onClick={() =>
                     onSelectDialect?.(
                       selectedDialect === sector.slug ? null : sector.slug
@@ -325,7 +382,7 @@ export function DialectWheel({
                     d={arcSectorPath(256, 304, sector.startDeg, sector.endDeg)}
                     fill={fill}
                     stroke={stroke}
-                    strokeWidth={isTargeted || isSelected ? 1.4 : 0.85}
+                    strokeWidth={isTargeted || isSelected ? 1.5 : 0.8}
                   />
                   <text
                     x={labelPos.x}
@@ -357,9 +414,9 @@ export function DialectWheel({
               const fill = sheared
                 ? inSlice
                   ? grp.color
-                  : "#E2E8F0"
+                  : "#1E293B"
                 : grp.color;
-              const opacity = sheared && !inSlice ? 0.42 : 0.92;
+              const opacity = sheared && !inSlice ? 0.28 : 0.88;
 
               return (
                 <path
@@ -372,8 +429,8 @@ export function DialectWheel({
                   )}
                   fill={fill}
                   opacity={opacity}
-                  stroke="#FFFFFF"
-                  strokeWidth="1.25"
+                  stroke="#070B14"
+                  strokeWidth="1.35"
                   className="cursor-pointer transition-all duration-500"
                   onMouseEnter={() =>
                     setHoveredReadout(
@@ -385,12 +442,13 @@ export function DialectWheel({
               );
             })}
 
-            {/* Active mutated file wedge popped outward +5px in cobalt */}
+            {/* Active mutated file wedge popped outward in glowing electric cobalt */}
             <path
-              d={arcSectorPath(120, 168, mutStart, mutEnd)}
-              fill="#2563EB"
-              stroke="#FFFFFF"
-              strokeWidth="1.75"
+              d={arcSectorPath(119, 169, mutStart, mutEnd)}
+              fill="#3B82F6"
+              stroke="#DBEAFE"
+              strokeWidth="1.5"
+              filter="url(#pcGlowCobalt)"
               className="cursor-pointer"
               onMouseEnter={() =>
                 setHoveredReadout(
@@ -401,52 +459,63 @@ export function DialectWheel({
             />
           </g>
 
-          {/* 128K Shear Blade Overlay */}
+          {/* 128K Shear Blade Overlay with Vermilion Laser Cut Lines */}
           {sheared && (
             <motion.g
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.45, ease: [0.65, 0, 0.35, 1] }}
             >
-              {/* Vermilion highlighted 53.2 deg 128K boundary arc */}
               <path
-                d={arcSectorPath(118, 166, shearStartDeg, shearEndDeg)}
-                fill="none"
-                stroke="#DC2626"
+                d={arcSectorPath(116, 168, shearStartDeg, shearEndDeg)}
+                fill="rgba(239,68,68,0.06)"
+                stroke="#EF4444"
                 strokeWidth="2.2"
-                strokeDasharray="4 3"
+                strokeDasharray="5 3"
+                filter="url(#pcGlowLaser)"
               />
-              {/* Radial shear blades at slice edges */}
               {[shearStartDeg, shearEndDeg].map((deg, idx) => {
-                const pIn = polar(114, deg);
-                const pOut = polar(176, deg);
+                const pIn = polar(110, deg);
+                const pOut = polar(252, deg);
                 return (
-                  <line
+                  <motion.line
                     key={idx}
                     x1={pIn.x}
                     y1={pIn.y}
                     x2={pOut.x}
                     y2={pOut.y}
-                    stroke="#DC2626"
-                    strokeWidth="2.4"
+                    stroke="#EF4444"
+                    strokeWidth="2.2"
                     strokeLinecap="round"
+                    filter="url(#pcGlowLaser)"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                   />
                 );
               })}
             </motion.g>
           )}
 
-          {/* L2: Taut Bezier Causal Arcs */}
+          {/* L2: Glowing Taut Bezier Causal Arcs */}
           <g>
             {causalArcs.map((arc) => {
               const isShearedSnap = sheared && arc.dMissed;
               const strokeColor = isShearedSnap
-                ? "#94A3B8"
+                ? "#475569"
                 : oracleStamped
                   ? arc.aFullHit
-                    ? "#059669"
-                    : "#DC2626"
-                  : "#2563EB";
+                    ? "#10B981"
+                    : "#EF4444"
+                  : "#3B82F6";
+
+              const filterUrl = isShearedSnap
+                ? undefined
+                : oracleStamped
+                  ? arc.aFullHit
+                    ? "url(#pcGlowEmerald)"
+                    : "url(#pcGlowLaser)"
+                  : "url(#pcGlowCobalt)";
 
               return (
                 <g key={`${activeCase.id}-${arc.slug}`}>
@@ -454,33 +523,52 @@ export function DialectWheel({
                     d={arc.path}
                     fill="none"
                     stroke={strokeColor}
-                    strokeWidth={isShearedSnap ? 1.5 : 2.1}
+                    strokeWidth={isShearedSnap ? 1.4 : 2.25}
                     strokeDasharray={
                       isShearedSnap ? "4 5" : oracleStamped ? "none" : "6 5"
                     }
-                    opacity={isShearedSnap ? 0.38 : 0.9}
+                    opacity={isShearedSnap ? 0.35 : 0.95}
+                    filter={filterUrl}
                     className={
                       !isShearedSnap && !oracleStamped ? "pc-arc-flow" : ""
                     }
                     initial={{ pathLength: 0 }}
                     animate={{ pathLength: 1 }}
                     transition={{
-                      duration: 0.5,
+                      duration: 0.55,
                       delay: arc.idx * 0.045,
                       ease: [0.16, 1, 0.3, 1],
                     }}
                   />
+
+                  {/* Oracle HIT pulse dot at dialect rim */}
+                  {!isShearedSnap && oracleStamped && arc.aFullHit && (
+                    <motion.circle
+                      cx={arc.targetX}
+                      cy={arc.targetY}
+                      r="5"
+                      fill="#10B981"
+                      initial={{ scale: 0.5, opacity: 0.9 }}
+                      animate={{ scale: [1, 1.8, 1], opacity: [0.9, 0.25, 0.9] }}
+                      transition={{ duration: 1.8, repeat: Infinity }}
+                    />
+                  )}
 
                   {/* Mid-arc dynamic dispatch dot OR vermilion shear break // */}
                   {isShearedSnap ? (
                     <g
                       transform={`translate(${arc.midX.toFixed(1)}, ${arc.midY.toFixed(1)})`}
                     >
-                      <circle r="8" fill="#FEF2F2" stroke="#FECACA" strokeWidth="1" />
+                      <circle
+                        r="8.5"
+                        fill="#1F0A0C"
+                        stroke="#EF4444"
+                        strokeWidth="1.2"
+                      />
                       <text
                         textAnchor="middle"
                         dominantBaseline="central"
-                        fill="#DC2626"
+                        fill="#F87171"
                         className="font-mono font-bold"
                         style={{ fontSize: "9px" }}
                       >
@@ -492,9 +580,9 @@ export function DialectWheel({
                       cx={arc.midX}
                       cy={arc.midY}
                       r="3.8"
-                      fill="#FFFFFF"
+                      fill="#05070B"
                       stroke={strokeColor}
-                      strokeWidth="1.75"
+                      strokeWidth="1.8"
                     />
                   )}
                 </g>
@@ -508,20 +596,18 @@ export function DialectWheel({
               cx={CX}
               cy={CY}
               r={108}
-              fill="#FFFFFF"
-              stroke="var(--pc-line)"
+              fill="#0B101B"
+              stroke="rgba(255,255,255,0.12)"
               strokeWidth="1.25"
             />
-            {/* Gauge Track */}
             <circle
               cx={CX}
               cy={CY}
               r={gaugeRadius}
               fill="none"
-              stroke="#F1F5F9"
-              strokeWidth="5"
+              stroke="rgba(255,255,255,0.08)"
+              strokeWidth="5.5"
             />
-            {/* Gauge Progress */}
             <motion.circle
               cx={CX}
               cy={CY}
@@ -529,37 +615,42 @@ export function DialectWheel({
               fill="none"
               stroke={
                 sheared
-                  ? "#DC2626"
+                  ? "#EF4444"
                   : oracleStamped
-                    ? "#059669"
-                    : "#2563EB"
+                    ? "#10B981"
+                    : "#3B82F6"
               }
-              strokeWidth="5"
+              strokeWidth="5.5"
               strokeLinecap="round"
               strokeDasharray={gaugeCirc}
               animate={{ strokeDashoffset: gaugeOffset }}
               transition={{ duration: 0.75, ease: [0.65, 0, 0.35, 1] }}
               transform={`rotate(-90 ${CX} ${CY})`}
+              filter={
+                sheared
+                  ? "url(#pcGlowLaser)"
+                  : oracleStamped
+                    ? "url(#pcGlowEmerald)"
+                    : "url(#pcGlowCobalt)"
+              }
             />
 
-            {/* Mode label */}
             <text
               x={CX}
               y={CY - 44}
               textAnchor="middle"
-              fill={sheared ? "#B91C1C" : "#1D4ED8"}
+              fill={sheared ? "#F87171" : "#60A5FA"}
               className="font-mono font-semibold"
-              style={{ fontSize: "10.5px", letterSpacing: "0.04em" }}
+              style={{ fontSize: "10.5px", letterSpacing: "0.05em" }}
             >
               {sheared ? "128K GREP (14.8%)" : "WHOLE 866K · 1 PASS"}
             </text>
 
-            {/* Big Tabular F1 Readout */}
             <text
               x={CX}
-              y={CY + 2}
+              y={CY + 3}
               textAnchor="middle"
-              fill="#0F172A"
+              fill="#F8FAFC"
               className="font-sans font-bold pc-num"
               style={{ fontSize: "40px", letterSpacing: "-0.03em" }}
             >
@@ -568,21 +659,20 @@ export function DialectWheel({
 
             <text
               x={CX}
-              y={CY + 24}
+              y={CY + 25}
               textAnchor="middle"
-              fill="#475569"
+              fill="#94A3B8"
               className="font-mono"
               style={{ fontSize: "10px" }}
             >
               {metricScope === "aggregate" ? "AGGREGATE F1" : `${activeCase.id} CASE F1`}
             </text>
 
-            {/* Case & Hit Summary */}
             <text
               x={CX}
-              y={CY + 46}
+              y={CY + 47}
               textAnchor="middle"
-              fill={sheared ? "#B91C1C" : "#047857"}
+              fill={sheared ? "#F87171" : "#34D399"}
               className="font-mono font-semibold pc-num"
               style={{ fontSize: "10.5px" }}
             >
@@ -592,14 +682,14 @@ export function DialectWheel({
         </svg>
       </div>
 
-      {/* Single-line pinned readout below wheel */}
-      <div className="mt-2 w-full rounded-lg border border-[var(--pc-line)] bg-[var(--pc-sunken)] px-3 py-2 font-mono text-xs text-[var(--pc-ink-secondary)] pc-num flex items-center justify-between gap-2 overflow-hidden">
+      {/* Single-line pinned telemetry readout below astrolabe */}
+      <div className="mt-2.5 w-full rounded-xl border border-white/10 bg-[#05070B]/90 px-3.5 py-2.5 font-mono text-xs text-[#CBD5E1] pc-num flex items-center justify-between gap-2 overflow-hidden">
         <span className="truncate">{hoveredReadout ?? defaultReadout}</span>
         {selectedDialect && (
           <button
             type="button"
             onClick={() => onSelectDialect?.(null)}
-            className="shrink-0 text-[var(--pc-cobalt-ink)] hover:underline"
+            className="shrink-0 text-[#60A5FA] hover:underline"
           >
             Clear filter
           </button>

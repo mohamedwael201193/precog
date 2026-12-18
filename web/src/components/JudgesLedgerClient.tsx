@@ -13,6 +13,7 @@ import { ArmStats, BenchmarkData, PrecogReceipt } from "@/lib/types";
 import { fmtNum, fmtPct, shortHash } from "@/lib/benchmark";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
+import { SpotlightCard } from "./KineticPrimitives";
 
 type CaseFilter = "all" | "a_wins" | "ties" | "misses";
 
@@ -142,12 +143,12 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
   );
 
   return (
-    <div className="pc-dark min-h-screen pc-grid-bg text-[#F8FAFC]">
+    <div className="pc-dark min-h-screen bg-[#05070B] pc-grid-bg text-[#F8FAFC]">
       <Navbar dark oracleCases={data.corpus.oracle_cases} />
 
       <main className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-10 space-y-12">
         {/* Header Strip */}
-        <section className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between pb-6 border-b border-[#1E293B]">
+        <section className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between pb-6 border-b border-white/[0.09]">
           <div>
             <div className="font-mono text-xs text-[#60A5FA]">
               3-STOP VERIFICATION LEDGER · {data.dataset_label.toUpperCase()}
@@ -312,7 +313,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
           {/* Paired Sign Test + SVG Charts Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Chart A: F1 & DEEP Recall SVG Bar Chart */}
-            <div className="pc-card p-5">
+            <SpotlightCard className="p-5">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-sans text-sm font-semibold text-[#F8FAFC]">
                   Overall F1 vs DEEP Recall by Arm
@@ -417,10 +418,10 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                   );
                 })}
               </svg>
-            </div>
+            </SpotlightCard>
 
             {/* Chart B: Latency & Cache Distribution SVG Chart */}
-            <div className="pc-card p-5">
+            <SpotlightCard className="p-5">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-sans text-sm font-semibold text-[#F8FAFC]">
                   Per-Mutant Latency: Arm A (99.8% Cached) vs Arm D (128K)
@@ -512,7 +513,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                 {pairedStats.total}). Arm D exhibits 313s–416s reasoning spikes
                 under missing context.
               </div>
-            </div>
+            </SpotlightCard>
           </div>
         </section>
 
