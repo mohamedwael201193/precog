@@ -242,7 +242,7 @@ export function McNemarAutopsySection({
           </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-2">
           {(["M13", "M10"] as const).map((cid) => {
             const c = autopsy.cases[cid];
             if (!c) return null;
@@ -253,69 +253,75 @@ export function McNemarAutopsySection({
             return (
               <div
                 key={cid}
-                className="rounded-[8px] border border-[#E5E5E5] bg-white p-5 shadow-subtle space-y-4"
+                className="flex min-w-0 flex-col justify-between rounded-[8px] border border-[#E5E5E5] bg-white p-5 shadow-subtle gap-4"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
-                  <div>
-                    <div className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#E42B0C]">
-                      <AlertTriangle className="h-3.5 w-3.5" />
-                      {cid} · {c.file}:{c.line} ({c.function})
-                    </div>
-                    <div className="mt-1 font-sans text-xs text-[#4A5565]">
-                      {isM13
-                        ? "Complete Arm A false-negative miss (0/9 flips detected; Arm D & E caught 2/9)."
-                        : "10/10 ParseError flips detected (1.0000 F1), but 0/10 exact string matches due to column-offset formatting; BACKTRACE timed out."}
-                    </div>
-                  </div>
-                  <span className="rounded-[6px] bg-[#F5F5F5] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#364153]">
-                    {c.n_flips} flips · {c.n_deep_flips} DEEP
-                  </span>
-                </div>
-
-                <pre className="overflow-x-auto rounded-[8px] bg-[#1F1F1F] p-3 font-mono text-[10.5px] leading-relaxed text-[#F5F5F5]">
-                  {c.diff}
-                </pre>
-
-                <div className="grid grid-cols-3 gap-2 font-mono text-[11px] pc-num">
-                  {[
-                    { label: "Arm A", m: armA },
-                    { label: "Arm D", m: armD },
-                    { label: "Arm E", m: armE },
-                  ].map((item) => (
-                    <div
-                      key={item.label}
-                      className="rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] p-2.5"
-                    >
-                      <div className="font-semibold text-[#101828]">
-                        {item.label}
+                <div className="min-w-0 space-y-4">
+                  <div className="flex items-start justify-between gap-2 border-b border-[#E5E5E5] pb-3 lg:min-h-[82px]">
+                    <div className="min-w-0">
+                      <div className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#E42B0C] break-all">
+                        <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+                        <span>
+                          {cid} · {c.file}:{c.line} ({c.function})
+                        </span>
                       </div>
-                      <div className="mt-1 text-[#4A5565]">
-                        F1: {item.m.f1.toFixed(4)}
-                      </div>
-                      <div className="text-[#4A5565]">
-                        TP/FN: {item.m.tp}/{item.m.fn}
-                      </div>
-                      <div className="text-[#4A5565]">
-                        Exact: {item.m.exact_hits}/{item.m.exact_total}
+                      <div className="mt-1 font-sans text-xs leading-relaxed text-[#4A5565]">
+                        {isM13
+                          ? "Complete Arm A false-negative miss (0/9 flips detected; Arm D & E caught 2/9)."
+                          : "10/10 ParseError flips detected (1.0000 F1), but 0/10 exact string matches due to column-offset formatting; BACKTRACE timed out."}
                       </div>
                     </div>
-                  ))}
-                </div>
-
-                {armA.receipt?.request_id && (
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E5E5] pt-3 font-mono text-[11px] text-[#4A5565] pc-num">
-                    <span>
-                      Arm A receipt:{" "}
-                      <strong className="text-[#101828]">
-                        {armA.receipt.request_id}
-                      </strong>
-                    </span>
-                    <span>
-                      {fmtNum(armA.receipt.prompt_tokens ?? 0)} tok ·{" "}
-                      {(armA.receipt.total_s ?? 0).toFixed(1)} s
+                    <span className="shrink-0 whitespace-nowrap rounded-[6px] bg-[#F5F5F5] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#364153]">
+                      {c.n_flips} flips · {c.n_deep_flips} DEEP
                     </span>
                   </div>
-                )}
+
+                  <pre className="max-w-full min-w-0 overflow-x-auto whitespace-pre-wrap break-words rounded-[8px] bg-[#1F1F1F] p-3 font-mono text-[10.5px] leading-relaxed text-[#F5F5F5]">
+                    {c.diff}
+                  </pre>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="grid grid-cols-3 gap-2 font-mono text-[11px] pc-num">
+                    {[
+                      { label: "Arm A", m: armA },
+                      { label: "Arm D", m: armD },
+                      { label: "Arm E", m: armE },
+                    ].map((item) => (
+                      <div
+                        key={item.label}
+                        className="rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] p-2.5"
+                      >
+                        <div className="font-semibold text-[#101828]">
+                          {item.label}
+                        </div>
+                        <div className="mt-1 text-[#4A5565]">
+                          F1: {item.m.f1.toFixed(4)}
+                        </div>
+                        <div className="text-[#4A5565]">
+                          TP/FN: {item.m.tp}/{item.m.fn}
+                        </div>
+                        <div className="text-[#4A5565]">
+                          Exact: {item.m.exact_hits}/{item.m.exact_total}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {armA.receipt?.request_id && (
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E5E5] pt-3 font-mono text-[11px] text-[#4A5565] pc-num">
+                      <span className="truncate">
+                        Arm A receipt:{" "}
+                        <strong className="text-[#101828]">
+                          {armA.receipt.request_id}
+                        </strong>
+                      </span>
+                      <span className="shrink-0">
+                        {fmtNum(armA.receipt.prompt_tokens ?? 0)} tok ·{" "}
+                        {(armA.receipt.total_s ?? 0).toFixed(1)} s
+                      </span>
+                    </div>
+                  )}
+                </div>
               </div>
             );
           })}

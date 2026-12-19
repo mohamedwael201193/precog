@@ -162,8 +162,8 @@ export function Footer({ corpusSha256 = DEFAULT_SHA }: FooterProps) {
               </h3>
               <ul className="mt-4 space-y-2.5 text-[14px] text-[#364153]">
                 <li>
-                  <Link href="/judges#receipts" className="hover:text-[#000000] transition-colors">
-                    57 API Receipts
+                  <Link href="/judges?tab=receipts" className="hover:text-[#000000] transition-colors">
+                    67 API Receipts
                   </Link>
                 </li>
                 <li>

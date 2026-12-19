@@ -348,6 +348,23 @@ function replacePythonOperator(
 
 const DEFAULT_API_URL = "https://precog-api-rhx4.onrender.com";
 
+function cleanDialects(dialects: string[]): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const raw of dialects) {
+    const cleaned = raw
+      .replace(/,?\s*version=[^,\s]+/gi, "")
+      .trim()
+      .replace(/,+$/, "")
+      .trim();
+    if (cleaned && !seen.has(cleaned.toLowerCase())) {
+      seen.add(cleaned.toLowerCase());
+      out.push(cleaned);
+    }
+  }
+  return out;
+}
+
 interface LiveLabClientProps {
   data: BenchmarkData;
 }
@@ -398,12 +415,14 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
   const forwardStages = useMemo(
     () => [
       "1. Validate AST swap",
-      "2. Hit cached 866K prefix",
+      arm === "D"
+        ? "2. Retrieve 128K BM25 slice"
+        : "2. Hit cached 866K prefix",
       "3. Stream Savant 1.4",
       `4. Run ${oracleLabel} SQL oracle`,
       "5. Grade & stamp receipt",
     ],
-    [oracleLabel]
+    [oracleLabel, arm]
   );
 
   const oracleOnlyStages = useMemo(
@@ -910,9 +929,10 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                   </p>
                 </div>
 
-                <div className="divide-y divide-slate-200 rounded-[8px] border border-slate-200 bg-[#FAFAFA]">
+                <div className="max-h-[420px] overflow-y-auto divide-y divide-slate-200 rounded-[8px] border border-slate-200 bg-[#FAFAFA]">
                   {symptomBundles.map((b) => {
                     const active = b.id === selectedSymptom?.id;
+                    const dialects = cleanDialects(b.affected_dialects);
                     return (
                       <button
                         key={b.id}
@@ -938,7 +958,7 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                           </span>
                         </div>
                         <div className="mt-0.5 font-mono text-[10.5px] text-[#71717A]">
-                          Dialects: {b.affected_dialects.slice(0, 4).join(", ")}
+                          Dialects: {dialects.slice(0, 4).join(", ")}
                         </div>
                       </button>
                     );
@@ -1215,21 +1235,62 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E42B0C] opacity-70" />
                             <span className="relative inline-flex h-2 w-2 rounded-full bg-[#E42B0C]" />
                           </span>
-                          CHAMBER STANDBY · 865,882 TOK PREFIX READY
+                          {mode === "forward" && arm === "D"
+                            ? "CHAMBER STANDBY · 128K BM25 RETRIEVAL READY"
+                            : mode === "backtrace" && selectedSymptom
+                              ? `BACKTRACE STANDBY · #${selectedSymptom.id} · 865,882 TOK PREFIX READY`
+                              : "CHAMBER STANDBY · 865,882 TOK PREFIX READY"}
                         </div>
                       </div>
                       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E5E5] bg-white px-4 py-3 font-mono text-[11px] text-[#4A5565] pc-num">
-                        <span>
-                          Isolated sandbox dispatches all 186 compiler files in
-                          one SubQ Savant 1.4 pass &amp; grades{" "}
-                          <strong className="font-semibold text-[#101828]">
-                            {oracleLabel}
-                          </strong>{" "}
-                          SQL behaviors.
-                        </span>
-                        <span className="text-[#E42B0C] font-semibold">
-                          Select a site &amp; click Run →
-                        </span>
+                        {mode === "backtrace" && selectedSymptom ? (
+                          <>
+                            <span>
+                              Bundle{" "}
+                              <strong className="font-semibold text-[#101828]">
+                                #{selectedSymptom.id}
+                              </strong>{" "}
+                              ({selectedSymptom.n_flips} failing SQL across{" "}
+                              {cleanDialects(selectedSymptom.affected_dialects).join(", ")})
+                              queued for whole-compiler localization &amp;{" "}
+                              <strong className="font-semibold text-[#101828]">
+                                {oracleLabel}
+                              </strong>{" "}
+                              SQL verification.
+                            </span>
+                            <span className="text-[#E42B0C] font-semibold">
+                              Click Localize &amp; Patch Live →
+                            </span>
+                          </>
+                        ) : mode === "forward" && arm === "D" ? (
+                          <>
+                            <span>
+                              Arm D retrieves a 128K BM25 + grep slice from the
+                              186-file repo &amp; grades{" "}
+                              <strong className="font-semibold text-[#101828]">
+                                {oracleLabel}
+                              </strong>{" "}
+                              SQL behaviors.
+                            </span>
+                            <span className="text-[#E42B0C] font-semibold">
+                              Select a site &amp; click Run →
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <span>
+                              Isolated sandbox dispatches all 186 compiler files in
+                              one SubQ Savant 1.4 pass &amp; grades{" "}
+                              <strong className="font-semibold text-[#101828]">
+                                {oracleLabel}
+                              </strong>{" "}
+                              SQL behaviors.
+                            </span>
+                            <span className="text-[#E42B0C] font-semibold">
+                              Select a site &amp; click Run →
+                            </span>
+                          </>
+                        )}
                       </div>
                     </motion.div>
                   )}

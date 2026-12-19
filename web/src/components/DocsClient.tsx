@@ -101,42 +101,42 @@ export function DocsClient({ data }: DocsClientProps) {
               {/* Hairline SVG Pipeline Diagram (Monochrome + #FA4616 + #047857) */}
               <div className="overflow-x-auto rounded-[8px] border border-[#E5E5E5] bg-[#FFFFFF] p-5 shadow-subtle">
                 <svg
-                  viewBox="0 0 720 112"
-                  className="h-auto w-full min-w-[580px] font-mono"
+                  viewBox="0 0 800 112"
+                  className="h-auto w-full min-w-[640px] font-mono"
                   role="img"
                   aria-label="PRECOG architecture pipeline from 186 sqlglot files to hashed deterministic oracle receipt"
                 >
                   {[
                     {
-                      x: 10,
+                      x: 8,
                       title: "sqlglot Corpus",
                       sub: "186 files · 3.43M chars",
                       accent: "#1A1A1A",
                       fill: "#F5F5F5",
                     },
                     {
-                      x: 152,
+                      x: 168,
                       title: "Static Prefix",
                       sub: "866K tok · 0 tests/",
                       accent: "#FA4616",
                       fill: "#FFF4F1",
                     },
                     {
-                      x: 294,
+                      x: 328,
                       title: "Savant 1.4",
                       sub: "99.8% cached · 1 pass",
                       accent: "#FA4616",
                       fill: "#FFF4F1",
                     },
                     {
-                      x: 436,
+                      x: 488,
                       title: "json_schema",
                       sub: "changes + new_output",
                       accent: "#1A1A1A",
                       fill: "#F5F5F5",
                     },
                     {
-                      x: 578,
+                      x: 648,
                       title: "SQL Oracle",
                       sub: `${fmtNum(data.corpus.oracle_cases)} SQL · ${data.corpus.oracle_runtime_s} s`,
                       accent: "#047857",
@@ -147,7 +147,7 @@ export function DocsClient({ data }: DocsClientProps) {
                       <rect
                         x={box.x}
                         y={22}
-                        width={126}
+                        width={144}
                         height={68}
                         rx={8}
                         fill={box.fill}
@@ -155,7 +155,7 @@ export function DocsClient({ data }: DocsClientProps) {
                         strokeWidth="1.4"
                       />
                       <text
-                        x={box.x + 63}
+                        x={box.x + 72}
                         y={50}
                         textAnchor="middle"
                         fill="#101828"
@@ -164,17 +164,17 @@ export function DocsClient({ data }: DocsClientProps) {
                         {box.title}
                       </text>
                       <text
-                        x={box.x + 63}
+                        x={box.x + 72}
                         y={70}
                         textAnchor="middle"
                         fill="#4A5565"
-                        style={{ fontSize: "9.5px" }}
+                        style={{ fontSize: "8.8px" }}
                       >
                         {box.sub}
                       </text>
                       {idx < 4 && (
                         <path
-                          d={`M ${box.x + 126} 56 L ${box.x + 148} 56 M ${box.x + 143} 51 L ${box.x + 149} 56 L ${box.x + 143} 61`}
+                          d={`M ${box.x + 144} 56 L ${box.x + 164} 56 M ${box.x + 159} 51 L ${box.x + 165} 56 L ${box.x + 159} 61`}
                           fill="none"
                           stroke="#FA4616"
                           strokeWidth="1.5"
@@ -308,8 +308,8 @@ export function DocsClient({ data }: DocsClientProps) {
                   {VERIFY_CMD}
                 </pre>
                 <div className="mt-3 border-t border-white/10 pt-2.5 text-[11px] text-[#34D399]">
-                  Expected: 13/13 [PASS] · Corpus SHA-256, 57 receipts, Arm A
-                  95.58% F1, Arm D 83.93% F1
+                  Expected: 24/24 [PASS] · Corpus SHA-256, 67 receipts (57 bench
+                  + 6 ecosystem + 4 PRs), Arm A 95.58% F1, Arm D 83.93% F1
                 </div>
               </div>
               <p className="text-xs leading-relaxed text-[#676767]">
@@ -321,7 +321,7 @@ export function DocsClient({ data }: DocsClientProps) {
                   bash scripts/fetch_sqlglot.sh
                 </code>
                 ), run{" "}
-                <code className="font-mono font-semibold text-[#FA4616]">
+                <code className="whitespace-nowrap font-mono font-semibold text-[#FA4616]">
                   python3 -m precog verify --oracle
                 </code>
                 .

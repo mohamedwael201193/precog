@@ -26,12 +26,12 @@ const PROOF_BADGES = [
     detail: "88.3% Whole Compiler vs 61.0% BM25 + Grep",
   },
   {
-    metric: "57",
-    title: "Cryptographic API Receipts",
-    detail: "HTTP 200 · [DONE] · SHA-256 corpus pinned",
+    metric: "67",
+    title: "Verified API Receipts",
+    detail: "57 bench + 6 ecosystem + 4 PRs · HTTP 200 [DONE]",
   },
   {
-    metric: "13 / 13",
+    metric: "24 / 24",
     title: "Offline Verifier Checks",
     detail: "Reproducible zero-key via python3 -m precog verify",
   },

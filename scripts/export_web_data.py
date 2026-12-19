@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Transform raw benchmark.json into the web schema expected by the Next.js frontend."""
 import json
-import sys
 import os
+import re
+import sys
 from collections import defaultdict
 
 RAW = os.path.join(os.path.dirname(__file__), "..", "data", "benchmark.json")
@@ -292,19 +293,20 @@ def main():
                     })
             break  # Just use first candidate's hops as representative
 
-        # Affected dialects from candidates (real dialect slugs, not candidate IDs)
-        affected_dialects = set()
+        # Affected dialects from candidates (real dialect slugs, deduplicated, version params stripped)
+        affected_dialects_list = []
+        seen_dialects = set()
         for cand in c.get("candidates", []):
             truth = cand.get("truth", {})
             if truth.get("changes"):
                 priv = private_lookup.get((case_id, cand["id"]))
                 if priv:
-                    src = priv.get("src", "")
-                    dst = priv.get("dst", "")
-                    if src:
-                        affected_dialects.add(src)
-                    if dst and dst != src:
-                        affected_dialects.add(dst)
+                    for raw_d in (priv.get("src", ""), priv.get("dst", "")):
+                        clean_d = re.sub(r",?\s*version=[^,\s]+", "", raw_d).strip().rstrip(",").strip()
+                        if clean_d and clean_d.lower() not in seen_dialects:
+                            seen_dialects.add(clean_d.lower())
+                            affected_dialects_list.append(clean_d)
+        affected_dialects = sorted(affected_dialects_list)
 
         # Build candidates
         candidates = []

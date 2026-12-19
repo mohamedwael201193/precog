@@ -252,7 +252,8 @@ export function InteractiveWorkbenchSection({
               INTERACTIVE 19-CASE WORKBENCH · 456 REAL SQL QUERIES
             </p>
             <h2 className="mt-2 font-display text-[34px] font-normal leading-[1.1] tracking-[-0.025em] text-[#101828] sm:text-[44px]">
-              Inspect every mutation, hop, and byte-equal SQL diff.
+              Inspect every mutation, hop, and{" "}
+              <span className="whitespace-nowrap">byte-equal</span> SQL diff.
             </h2>
           </div>
 

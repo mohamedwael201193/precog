@@ -23,6 +23,24 @@ function stripAnsi(s: string | null | undefined): string {
   return s.replace(ANSI_ESCAPE_RE, "");
 }
 
+function renderInlineCode(text: string | null | undefined): React.ReactNode {
+  const clean = stripAnsi(text);
+  if (!clean || !clean.includes("`")) return clean;
+  const parts = clean.split(/`([^`]+)`/g);
+  return parts.map((part, idx) =>
+    idx % 2 === 1 ? (
+      <code
+        key={idx}
+        className="px-1.5 py-0.5 rounded bg-neutral-100 border border-neutral-200 font-mono text-[0.85em] text-neutral-900"
+      >
+        {part}
+      </code>
+    ) : (
+      <React.Fragment key={idx}>{part}</React.Fragment>
+    )
+  );
+}
+
 const CLI_SNIPPET = `# Run whole-repo behavioral regression check on any git diff
 SUBQ_API_KEY=... python3 -m precog check \\
   --repo ./my-repo \\
@@ -169,17 +187,17 @@ export function RealPRsSection({
                   </div>
 
                   <h3 className="mt-2 font-sans text-[15px] font-semibold text-[#101828]">
-                    {stripAnsi(pr.title)}
+                    {renderInlineCode(pr.title)}
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-[#4A5565]">
-                    {stripAnsi(pr.savant_prediction.summary)}
+                    {renderInlineCode(pr.savant_prediction.summary)}
                   </p>
 
                   {/* First verified probe */}
                   {pr.verified_behavior.probes[0] && (
                     <div className="mt-3 rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] p-2.5 font-mono text-[10.5px] text-[#364153]">
                       <div className="font-semibold text-[#101828]">
-                        Probe: {stripAnsi(pr.verified_behavior.probes[0].label)}{" "}
+                        Probe: {renderInlineCode(pr.verified_behavior.probes[0].label)}{" "}
                         (
                         {pr.verified_behavior.probes[0].changed
                           ? "changed"
@@ -220,7 +238,7 @@ export function RealPRsSection({
           <strong className="text-[#101828]">
             Transparent Citation Verification Note:
           </strong>{" "}
-          {realPrs.summary.citation_verification_note}
+          {renderInlineCode(realPrs.summary.citation_verification_note)}
         </div>
 
         {/* Copyable CLI & GitHub Action Snippets */}

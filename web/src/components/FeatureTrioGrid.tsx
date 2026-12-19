@@ -559,10 +559,10 @@ export function FeatureTrioGrid({ data }: FeatureTrioGridProps) {
                 , cached token count, exact cost, and SHA-256 corpus hash.
               </p>
               <Link
-                href="/judges#receipts"
+                href="/judges?tab=receipts"
                 className="mt-4 inline-flex items-center gap-1.5 font-display text-[14px] font-medium text-[#364153] hover:text-[#FA4616] transition-colors"
               >
-                <span>Verify all 57 receipts</span>
+                <span>Verify all 67 receipts</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
