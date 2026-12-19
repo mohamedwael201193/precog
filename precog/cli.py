@@ -3,6 +3,7 @@
   precog pack        pack the pinned compiler into one prompt and verify its SHA-256
   precog oracle      list swap sites, or run the deterministic oracle for one swap
   precog run         run a prediction arm on a live swap site (needs SUBQ_API_KEY)
+  precog check       predict behavioral regressions across any git repo from a diff
   precog backtrace   reverse-causality localization + oracle-verified patch (needs SUBQ_API_KEY)
   precog verify      zero-key offline verification of the frozen benchmark and receipts
   precog export      rebuild data/benchmark.json from the frozen gate artifacts
@@ -59,6 +60,19 @@ def cmd_run(a) -> int:
     if a.json:
         _print(res)
     return 0 if res["ok"] else 1
+
+
+def cmd_check(a) -> int:
+    from . import check
+
+    argv = ["--repo", a.repo, "--diff", a.diff]
+    if a.out_test:
+        argv.extend(["--out-test", a.out_test])
+    if a.as_json:
+        argv.append("--json")
+    if a.no_fail:
+        argv.append("--no-fail")
+    return check.main(argv)
 
 
 def cmd_backtrace(a) -> int:
@@ -121,6 +135,14 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--arm", default="A", choices=["A", "D", "E", "blind"])
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_run)
+
+    s = sub.add_parser("check", help="predict behavioral regressions across a full repository")
+    s.add_argument("--repo", required=True, help="Path to git repository root.")
+    s.add_argument("--diff", required=True, help="Path to unified diff file or git ref/range (e.g. HEAD~1..HEAD).")
+    s.add_argument("--out-test", default=None, help="Optional output path for generated pytest regression file.")
+    s.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+    s.add_argument("--no-fail", action="store_true", help="Always exit 0 even when high-severity regressions are found.")
+    s.set_defaults(fn=cmd_check)
 
     s = sub.add_parser("backtrace", help="reverse causality from symptoms to file:line + verified patch")
     s.add_argument("case", help="benchmark case id (M01..M13, R01..R06) or site id (S01..)")

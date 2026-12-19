@@ -1,0 +1,79 @@
+name: "Precog PR Behavioral Gate"
+description: "Run whole-repository behavioral regression prediction with deterministic citation verification on a pull request diff."
+author: "Precog"
+
+inputs:
+  subq-api-key:
+    description: "SubQ API key used to call Savant 1.4."
+    required: true
+  repo-path:
+    description: "Path to the repository checkout."
+    required: false
+    default: "."
+  diff-ref:
+    description: "Git diff range or path to a unified diff file."
+    required: false
+    default: "origin/main...HEAD"
+  out-test:
+    description: "Optional output path for the generated pytest regression file."
+    required: false
+    default: "precog-generated-tests/test_precog_regression.py"
+  fail-on-high:
+    description: "Fail the workflow step when high-severity regressions are predicted."
+    required: false
+    default: "true"
+  python-version:
+    description: "Python version to use."
+    required: false
+    default: "3.11"
+
+outputs:
+  json-report:
+    description: "Path to the JSON report emitted by precog check."
+    value: ${{ steps.run-check.outputs.report_path }}
+  has-behavioral-change:
+    description: "Whether Precog predicted a runtime behavioral change (true/false)."
+    value: ${{ steps.run-check.outputs.has_change }}
+  verified-citations:
+    description: "Number of deterministically verified file/line/symbol citations."
+    value: ${{ steps.run-check.outputs.verified_citations }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Run precog check
+      id: run-check
+      shell: bash
+      env:
+        SUBQ_API_KEY: ${{ inputs.subq-api-key }}
+      run: |
+        set -euo pipefail
+        REPORT_PATH="${RUNNER_TEMP}/precog-check-report.json"
+        EXTRA_ARGS=()
+        if [ "${{ inputs.fail-on-high }}" != "true" ]; then
+          EXTRA_ARGS+=(--no-fail)
+        fi
+        set +e
+        python3 "${{ github.action_path }}/check.py" \
+          --repo "${{ inputs.repo-path }}" \
+          --diff "${{ inputs.diff-ref }}" \
+          --out-test "${{ inputs.out-test }}" \
+          --json "${EXTRA_ARGS[@]}" > "${REPORT_PATH}"
+        EXIT_CODE=$?
+        set -e
+
+        echo "report_path=${REPORT_PATH}" >> "${GITHUB_OUTPUT}"
+        python3 - "${REPORT_PATH}" >> "${GITHUB_OUTPUT}" <<'PY'
+        import json, sys
+        data = json.loads(open(sys.argv[1], encoding="utf-8").read())
+        print(f"has_change={str(bool(data.get('has_behavioral_change'))).lower()}")
+        ver = data.get("verification") or {}
+        print(f"verified_citations={ver.get('verified_citations', 0)}")
+        PY
+
+        exit "${EXIT_CODE}"

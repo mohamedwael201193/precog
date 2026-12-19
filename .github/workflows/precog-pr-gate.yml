@@ -1,0 +1,41 @@
+name: Precog PR Gate
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  precog-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate PR diff
+        run: git diff "${{ github.event.pull_request.base.sha }}...${{ github.sha }}" > /tmp/pr.diff
+
+      - name: Run Precog behavioral regression check
+        id: precog
+        uses: ./
+        with:
+          subq-api-key: ${{ secrets.SUBQ_API_KEY }}
+          repo-path: .
+          diff-ref: /tmp/pr.diff
+          out-test: precog-generated-tests/test_precog_regression.py
+          fail-on-high: "true"
+
+      - name: Upload Precog report and generated pytest file
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: precog-pr-report
+          path: |
+            ${{ steps.precog.outputs.json-report }}
+            precog-generated-tests/test_precog_regression.py
+          if-no-files-found: ignore

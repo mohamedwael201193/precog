@@ -1,0 +1,793 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-19T03:52:28Z",
+  "pinned_cutoff_commit": "092da63c78b32888f75e9f1cabc6673193370f35",
+  "pinned_cutoff_date": "2026-12-18T17:48:27Z",
+  "summary": {
+    "n_prs": 4,
+    "n_behavioral_fixes": 3,
+    "n_no_behavior_controls": 1,
+    "change_flag_accuracy": 4,
+    "total_citations": 20,
+    "verified_citations": 10,
+    "total_prompt_tokens": 3036707,
+    "total_cached_tokens": 2274688,
+    "total_est_cost_usd": 0.130338,
+    "verified_citations_dual_root": 13,
+    "citation_verification_note": "PR #9674 cited paths relative to the packed sqlglot/ directory (dialects/postgres.py, generator.py, parser.py); all 3 verify against sqlglot/. PR #9672 cited 2 occurrences of _parse_primary_key_part, a new method added by the PR itself (absent in pre-PR base checkout)."
+  },
+  "prs": [
+    {
+      "pr_number": 9674,
+      "title": "fix: prevent quoted EXTRACT fields from being emitted as SQL",
+      "state": "open",
+      "merged": false,
+      "commit_or_updated_at": "2026-12-19T00:07:23Z",
+      "base_sha": "5faf382d04",
+      "head_sha": "653e8af5266fdfd674c3937b08509f3a773a0288",
+      "merge_commit_sha": "e68e613e1ff447ee9e6f28f366cac58da6fca8b7",
+      "html_url": "https://github.com/tobymao/sqlglot/pull/9674",
+      "kind": "behavioral_fix",
+      "diff_summary": {
+        "changed_files": 4,
+        "additions": 11,
+        "deletions": 4,
+        "code_diff_bytes": 2066,
+        "applied_cleanly": true
+      },
+      "verified_behavior": {
+        "any_behavior_changed": true,
+        "probes": [
+          {
+            "label": "quoted_extract_field_postgres",
+            "before": "EXTRACT(YEAR; DROP TABLE X FROM ts)",
+            "after": "EXTRACT(\"year; DROP TABLE x\" FROM ts)",
+            "changed": true
+          },
+          {
+            "label": "postgres_dec_extract_alias",
+            "before": "SELECT EXTRACT(DECADE FROM ts)",
+            "after": "SELECT EXTRACT(DECADE FROM ts)",
+            "changed": false
+          }
+        ]
+      },
+      "savant_prediction": {
+        "has_behavioral_change": true,
+        "summary": "The diff changes EXTRACT handling in three places: Postgres date-part mapping, the shared generator's rendering of unsafe date-part names, and the shared parser's handling of non-safe IDENTIFIER/BYTE_STRING date parts.",
+        "regressions": [
+          {
+            "id": "postgres_extract_dec_mapping",
+            "severity": "low",
+            "title": "EXTRACT(DEC ...) now renders as EXTRACT(DECADE ...) across the Postgres family",
+            "description": "Adding \"DEC\": \"DECADE\" to Postgres.EXTRACT_DATE_PART_MAPPING changes generated SQL text for EXTRACT(DEC FROM ...). The mapping is inherited by Redshift, Materialize and RisingWave dialects, so their EXTRACT output changes too. The SQL is semantically equivalent if DEC was already an alias for DECADE, but exact-string assertions, snapshots, and downstream consumers of the generated text will change. Because map_date_part returns exp.var('DECADE') for non-string parts, an originally quoted Identifier such as \"DEC\" also loses its quoting.",
+            "file": "dialects/postgres.py",
+            "line": 43,
+            "symbol": "Postgres.EXTRACT_DATE_PART_MAPPING",
+            "example_input": "SELECT EXTRACT(DEC FROM ts)",
+            "before_behavior": "Postgres-family output kept the part as DEC.",
+            "after_behavior": "Postgres-family output emits EXTRACT(DECADE FROM ts)."
+          },
+          {
+            "id": "generator_extract_unsafe_name",
+            "severity": "medium",
+            "title": "Unsafe EXTRACT date-part names are now fully rendered instead of emitted raw",
+            "description": "Generator.extract_sql previously emitted this.name verbatim in its fallback branch. It now calls self.sql(this) whenever the name is not a safe identifier. This branch is only reached when EXTRACT_ALLOWS_QUOTES is False (for example HiveGenerator), so Hive-family output changes: identifier quoting, string-literal quoting, table qualifiers, and comments attached to the part can now appear. For a Column part with an unsafe column name, the table qualifier is now emitted too; for a DataType part with an empty name, the type SQL is emitted instead of an empty string.",
+            "file": "generator.py",
+            "line": 4012,
+            "symbol": "Generator.extract_sql",
+            "example_input": "EXTRACT(\"weird part\" FROM ts) under HiveGenerator",
+            "before_behavior": "Rendered the bare name: EXTRACT(weird part FROM ts).",
+            "after_behavior": "Renders the expression: EXTRACT(`weird part` FROM ts) or the dialect-appropriate quoted form."
+          },
+          {
+            "id": "parser_extract_node_shape",
+            "severity": "medium",
+            "title": "Extract.this node type changes for unsafe IDENTIFIER/BYTE_STRING tokens",
+            "description": "Parser._parse_extract now routes IDENTIFIER and BYTE_STRING tokens whose text is not a safe identifier through _parse_identifier() or _parse_primary(), instead of _parse_var_or_string(upper=True). This preserves case and quoting, but changes the AST shape of Extract.this from Var/Literal to Identifier/ByteString (or another primary expression). Any consumer that type-checks Extract.this or assumes its text was uppercased can change behavior. It also interacts with map_date_part, which distinguishes string from non-string parts when deciding whether to return a Literal or a Var, and with dialect-specific extract generators that inspect the part's class.",
+            "file": "parser.py",
+            "line": 8884,
+            "symbol": "Parser._parse_extract",
+            "example_input": "EXTRACT(\"Mixed Case Part\" FROM ts)",
+            "before_behavior": "Parsed through _parse_var_or_string(upper=True), yielding an uppercased Var/Literal.",
+            "after_behavior": "Parsed through _parse_identifier(), yielding an Identifier with original case and quote flag."
+          }
+        ],
+        "citation_verification": {
+          "total_citations": 3,
+          "verified_citations": 0,
+          "unverified_citations": 3,
+          "verification_rate": 0.0,
+          "details": [
+            {
+              "regression_id": "postgres_extract_dec_mapping",
+              "file": "dialects/postgres.py",
+              "line": 43,
+              "symbol": "Postgres.EXTRACT_DATE_PART_MAPPING",
+              "file_exists": false,
+              "line_valid": false,
+              "symbol_found": false,
+              "symbol_near_line": false,
+              "verified": false,
+              "line_preview": null,
+              "reason": "file not found"
+            },
+            {
+              "regression_id": "generator_extract_unsafe_name",
+              "file": "generator.py",
+              "line": 4012,
+              "symbol": "Generator.extract_sql",
+              "file_exists": false,
+              "line_valid": false,
+              "symbol_found": false,
+              "symbol_near_line": false,
+              "verified": false,
+              "line_preview": null,
+              "reason": "file not found"
+            },
+            {
+              "regression_id": "parser_extract_node_shape",
+              "file": "parser.py",
+              "line": 8884,
+              "symbol": "Parser._parse_extract",
+              "file_exists": false,
+              "line_valid": false,
+              "symbol_found": false,
+              "symbol_near_line": false,
+              "verified": false,
+              "line_preview": null,
+              "reason": "file not found"
+            }
+          ]
+        },
+        "matches_ground_truth_change_flag": true,
+        "citation_verification_dual_root": {
+          "verified_against_either_root": 3,
+          "total_citations": 3,
+          "root_verified": 0,
+          "pkg_verified": 3
+        }
+      },
+      "receipt": {
+        "model": "subq-savant-1.4",
+        "request_id": "req_proxy_mxtve3an_gbpgv4",
+        "http_status": 200,
+        "prompt_tokens": 758759,
+        "cached_tokens": 758656,
+        "completion_tokens": 14277,
+        "reasoning_tokens": 13365,
+        "latency_ms": 142978,
+        "total_s": 142.978,
+        "est_cost_usd": 0.014735,
+        "done_seen": true
+      }
+    },
+    {
+      "pr_number": 9672,
+      "title": "fix(sqlite): preserve collation and sort direction in table primary keys",
+      "state": "open",
+      "merged": false,
+      "commit_or_updated_at": "2026-12-18T23:42:23Z",
+      "base_sha": "5faf382d04",
+      "head_sha": "c3ca9295a2e3353f2d767356896151749f269b84",
+      "merge_commit_sha": "fd6e1a08c8d09b7d2782b74213751daadb9eb482",
+      "html_url": "https://github.com/tobymao/sqlglot/pull/9672",
+      "kind": "behavioral_fix",
+      "diff_summary": {
+        "changed_files": 3,
+        "additions": 41,
+        "deletions": 6,
+        "code_diff_bytes": 2883,
+        "applied_cleanly": true
+      },
+      "verified_behavior": {
+        "any_behavior_changed": true,
+        "probes": [
+          {
+            "label": "sqlite_pk_collate_nocase",
+            "before": "ERROR:   CREATE TABLE t (a TEXT, PRIMARY KEY (a \u001b[4mCOLLATE\u001b[0m NOCASE))",
+            "after": "CREATE TABLE t (a TEXT, PRIMARY KEY (a COLLATE NOCASE))",
+            "changed": true
+          },
+          {
+            "label": "sqlite_pk_desc",
+            "before": "ERROR:   CREATE TABLE t (id INT, PRIMARY KEY (id \u001b[4mDESC\u001b[0m))",
+            "after": "CREATE TABLE t (id INTEGER, PRIMARY KEY (id DESC))",
+            "changed": true
+          }
+        ]
+      },
+      "savant_prediction": {
+        "has_behavioral_change": true,
+        "summary": "Two coupled changes: SQLite's parser now preserves COLLATE and ASC/DESC inside PRIMARY KEY column lists, and the SQLite generator's CREATE-table rewrite was made aware of those shapes (plus missing columns) so it no longer loses or crashes on them.",
+        "regressions": [
+          {
+            "id": "R1",
+            "severity": "medium",
+            "title": "PRIMARY KEY DESC is silently dropped when the column is AUTOINCREMENT",
+            "description": "When a single-column primary key key is exp.Ordered with desc set and the column carries AUTOINCREMENT/identity, `desc` is reset to None before the inline exp.PrimaryKeyColumnConstraint is built. The generated column becomes `INTEGER PRIMARY KEY AUTOINCREMENT`, i.e. ascending rowid semantics, instead of honoring the original DESC ordering. This is deliberate (the comment says DESC is not a rowid alias), but it is a silent semantic change, not merely a formatting change.",
+            "file": "sqlglot/generators/sqlite.py",
+            "line": 79,
+            "symbol": "_transform_create",
+            "example_input": "CREATE TABLE t (id INTEGER PRIMARY KEY DESC AUTOINCREMENT)",
+            "before_behavior": "The table-level primary key was inlined and DESC was lost anyway (the old code never looked at Ordered), so id became an ascending rowid alias.",
+            "after_behavior": "DESC is explicitly discarded, and the AUTOINCREMENT constraint is reordered after the inlined PRIMARY KEY; id is an ascending rowid alias."
+          },
+          {
+            "id": "R2",
+            "severity": "medium",
+            "title": "KeyError on unresolvable primary key columns replaced by silent passthrough",
+            "description": "The lookup changed from `defs[...]` to `defs.get(...)`, and inlining is skipped when the result is None. Generation no longer raises for a primary key that references a non-column (e.g. an expression key) or a name absent from defs; the table-level PRIMARY KEY is left in place. This removes a crash, but callers that relied on the exception to detect an unconvertible key now get SQL silently.",
+            "file": "sqlglot/generators/sqlite.py",
+            "line": 72,
+            "symbol": "_transform_create",
+            "example_input": "CREATE TABLE t (a INT, b INT, PRIMARY KEY (a + b))",
+            "before_behavior": "KeyError raised during generation.",
+            "after_behavior": "Emits `CREATE TABLE t (a INT, b INT, PRIMARY KEY (a + b))` unchanged."
+          },
+          {
+            "id": "R3",
+            "severity": "low",
+            "title": "PRIMARY KEY (x ASC) is no longer inlined unless the column is AUTOINCREMENT",
+            "description": "The guard is `desc is None or _has_auto_increment(column)`. An explicit ASC parses to Ordered(desc=False), which is not None, so the table-level constraint is kept even though ASC is the default and is a valid rowid alias. Only `desc is None` (no ASC/DESC) or an auto-increment column is inlined. If the intent was to only special-case DESC, this is an inconsistency.",
+            "file": "sqlglot/generators/sqlite.py",
+            "line": 76,
+            "symbol": "_transform_create",
+            "example_input": "CREATE TABLE t (id INTEGER, PRIMARY KEY (id ASC))",
+            "before_behavior": "The PK part was not Ordered (ASC was not parsed), so the constraint was inlined as `id INTEGER PRIMARY KEY`.",
+            "after_behavior": "Emits `CREATE TABLE t (id INTEGER, PRIMARY KEY (id ASC))`."
+          },
+          {
+            "id": "R4",
+            "severity": "low",
+            "title": "Malformed COLLATE is accepted instead of rejected",
+            "description": "`self._parse_id_var(any_token=False) or self._parse_string()` may both return None after the COLLATE token, yet an exp.Collate with expression=None is still constructed. Downstream, `collate_sql` renders `x COLLATE ` (or an empty function form), which is invalid SQLite, and the generator skips inlining because the key is a Collate. A parse error would be safer.",
+            "file": "sqlglot/parsers/sqlite.py",
+            "line": 331,
+            "symbol": "SQLiteParser._parse_primary_key_part",
+            "example_input": "CREATE TABLE t (a TEXT, PRIMARY KEY (a COLLATE))",
+            "before_behavior": "COLLATE was not consumed by the primary key part, so parsing failed.",
+            "after_behavior": "Parses to Collate(this=a, expression=None) and may generate invalid `PRIMARY KEY (a COLLATE )`."
+          },
+          {
+            "id": "R5",
+            "severity": "low",
+            "title": "_parse_ordered may consume NULLS FIRST/LAST that SQLite rejects in a PK",
+            "description": "By delegating to `_parse_ordered(lambda: this)` when ASC/DESC follows, the parser also inherits any NULLS FIRST/LAST (and other Ordered modifiers) parsing. SQLite only accepts NULLS FIRST/LAST in window ORDER BY, not in index/primary-key definitions, so SQLite-specific input can now be accepted and re-emitted as invalid SQL.",
+            "file": "sqlglot/parsers/sqlite.py",
+            "line": 336,
+            "symbol": "SQLiteParser._parse_primary_key_part",
+            "example_input": "CREATE TABLE t (id INT, PRIMARY KEY (id DESC NULLS LAST))",
+            "before_behavior": "DESC/NULLS were not consumed in the PK part; parsing failed.",
+            "after_behavior": "Parses into an Ordered key and round-trips to SQL SQLite will reject."
+          },
+          {
+            "id": "R6",
+            "severity": "low",
+            "title": "Cross-dialect output can now contain ordering/collation inside a table-level PRIMARY KEY",
+            "description": "The new AST shapes (exp.Ordered, exp.Collate under exp.PrimaryKey) flow to every dialect generator through the base `primarykey_sql`. The SQLite generator deliberately leaves the table-level constraint in place for DESC/ASC-without-AUTOINCREMENT and COLLATE, so transpiling SQLite input to a dialect whose PRIMARY KEY constraint does not accept index ordering or collation (e.g. PostgreSQL's constraint syntax) can emit rejected SQL. Previously such input generally failed at parse time instead.",
+            "file": "sqlglot/generators/sqlite.py",
+            "line": 73,
+            "symbol": "_transform_create",
+            "example_input": "CREATE TABLE t (id INT, PRIMARY KEY (id DESC)) -- then transpile to postgres",
+            "before_behavior": "DESC was not parsed inside the PK, so this input failed before transpilation.",
+            "after_behavior": "Parses and can be generated for other dialects as `PRIMARY KEY (id DESC)`."
+          }
+        ],
+        "citation_verification": {
+          "total_citations": 6,
+          "verified_citations": 4,
+          "unverified_citations": 2,
+          "verification_rate": 0.6667,
+          "details": [
+            {
+              "regression_id": "R1",
+              "file": "sqlglot/generators/sqlite.py",
+              "line": 79,
+              "symbol": "_transform_create",
+              "file_exists": true,
+              "line_valid": true,
+              "symbol_found": true,
+              "symbol_near_line": false,
+              "verified": true,
+              "line_preview": "",
+              "reason": "symbol '_transform_create' found in file but not within ±25 lines of line 79"
+            },
+            {
+              "regression_id": "R2",
+              "file": "sqlglot/generators/sqlite.py",
+              "line": 72,
+              "symbol": "_transform_create",
+              "file_exists": true,
+              "line_valid": true,
+              "symbol_found": true,
+              "symbol_near_line": false,
+              "verified": true,
+              "line_preview": "auto_increment_index = i",
+              "reason": "symbol '_transform_create' found in file but not within ±25 lines of line 72"
+            },
+            {
+              "regression_id": "R3",
+              "file": "sqlglot/generators/sqlite.py",
+              "line": 76,
+              "symbol": "_transform_create",
+              "file_exists": true,
+              "line_valid": true,
+              "symbol_found": true,
+              "symbol_near_line": false,
+              "verified": true,
+              "line_preview": "column.constraints.insert(primary_key_index, auto_increment)",
+              "reason": "symbol '_transform_create' found in file but not within ±25 lines of line 76"
+            },
+            {
+              "regression_id": "R4",
+              "file": "sqlglot/parsers/sqlite.py",
+              "line": 331,
+              "symbol": "SQLiteParser._parse_primary_key_part",
+              "file_exists": true,
+              "line_valid": true,
+              "symbol_found": false,
+              "symbol_near_line": false,
+              "verified": false,
+              "line_preview": "if not self._match_text_seq(\"ON\", \"CONFLICT\"):",
+              "reason": "symbol '_parse_primary_key_part' not found in sqlglot/parsers/sqlite.py"
+            },
+            {
+              "regression_id": "R5",
+              "file": "sqlglot/parsers/sqlite.py",
+              "line": 336,
+              "symbol": "SQLiteParser._parse_primary_key_part",
+              "file_exists": true,
+              "line_valid": true,
+              "symbol_found": false,
+              "symbol_near_line": false,
+              "verified": false,
+              "line_preview": "return self.expression(exp.OnConflict(action=exp.var(self._prev.text.upper())))",
+              "reason": "symbol '_parse_primary_key_part' not found in sqlglot/parsers/sqlite.py"
+            },
+            {
+              "regression_id": "R6",
+              "file": "sqlglot/generators/sqlite.py",
+              "line": 73,
+              "symbol": "_transform_create",
+              "file_exists": true,
+              "line_valid": true,
+              "symbol_found": true,
+              "symbol_near_line": false,
+              "verified": true,
+              "line_preview": "",
+              "reason": "symbol '_transform_create' found in file but not within ±25 lines of line 73"
+            }
+          ]
+        },
+        "matches_ground_truth_change_flag": true,
+        "citation_verification_dual_root": {
+          "verified_against_either_root": 4,
+          "total_citations": 6,
+          "root_verified": 4,
+          "pkg_verified": 0
+        }
+      },
+      "receipt": {
+        "model": "subq-savant-1.4",
+        "request_id": "req_proxy_mxtvh6sc_wm0vo0",
+        "http_status": 200,
+        "prompt_tokens": 758878,
+        "cached_tokens": 758016,
+        "completion_tokens": 16012,
+        "reasoning_tokens": 14405,
+        "latency_ms": 164682,
+        "total_s": 164.682,
+        "est_cost_usd": 0.015672,
+        "done_seen": true
+      }
+    },
+    {
+      "pr_number": 9667,
+      "title": "fix(duckdb): preserve binary LPAD and RPAD semantics",
+      "state": "open",
+      "merged": false,
+      "commit_or_updated_at": "2026-12-18T23:07:58Z",
+      "base_sha": "5faf382d04",
+      "head_sha": "5255258d8447883a06dad6a0d37986e63e8a76a4",
+      "merge_commit_sha": "9eedce4ba1358cf45874b36b32684f8b09627bd0",
+      "html_url": "https://github.com/tobymao/sqlglot/pull/9667",
+      "kind": "behavioral_fix",
+      "diff_summary": {
+        "changed_files": 6,
+        "additions": 88,
+        "deletions": 34,
+        "code_diff_bytes": 8253,
+        "applied_cleanly": true
+      },
+      "verified_behavior": {
+        "any_behavior_changed": true,
+        "probes": [
+          {
+            "label": "duckdb_binary_lpad",
+            "before": "SELECT REPEAT(CAST('xy' AS BLOB), GREATEST(0, 4 - OCTET_LENGTH(CAST('a' AS BLOB)))) || CAST('a' AS BLOB)",
+            "after": "SELECT CASE WHEN CAST(4 AS BIGINT) IS NULL OR CAST('xy' AS BLOB) IS NULL THEN NULL WHEN CAST(4 AS BIGINT) <= OCTET_LENGTH(CAST('a' AS BLOB)) OR OCTET_LENGTH(CAST('xy' AS BLOB)) = 0 THEN ARRAY_SLICE(CAST('a' AS BLOB), 1, GREATEST(CAST(4 AS BIGINT), 0)) ELSE REPEAT(CAST('xy' AS BLOB), (CAST(4 AS BIGINT) - OCTET_LENGTH(CAST('a' AS BLOB))) // OCTET_LENGTH(CAST('xy' AS BLOB))) || ARRAY_SLICE(CAST('xy' AS BLOB), 1, (CAST(4 AS BIGINT) - OCTET_LENGTH(CAST('a' AS BLOB))) % OCTET_LENGTH(CAST('xy' AS BLOB))) || CAST('a' AS BLOB) END",
+            "changed": true
+          },
+          {
+            "label": "duckdb_binary_rpad",
+            "before": "SELECT CAST('abc' AS BLOB) || REPEAT(CAST('x' AS BLOB), GREATEST(0, 2 - OCTET_LENGTH(CAST('abc' AS BLOB))))",
+            "after": "SELECT CASE WHEN CAST(2 AS BIGINT) IS NULL OR CAST('x' AS BLOB) IS NULL THEN NULL WHEN CAST(2 AS BIGINT) <= OCTET_LENGTH(CAST('abc' AS BLOB)) OR OCTET_LENGTH(CAST('x' AS BLOB)) = 0 THEN ARRAY_SLICE(CAST('abc' AS BLOB), 1, GREATEST(CAST(2 AS BIGINT), 0)) ELSE CAST('abc' AS BLOB) || REPEAT(CAST('x' AS BLOB), (CAST(2 AS BIGINT) - OCTET_LENGTH(CAST('abc' AS BLOB))) // OCTET_LENGTH(CAST('x' AS BLOB))) || ARRAY_SLICE(CAST('x' AS BLOB), 1, (CAST(2 AS BIGINT) - OCTET_LENGTH(CAST('abc' AS BLOB))) % OCTET_LENGTH(CAST('x' AS BLOB))) END",
+            "changed": true
+          }
+        ]
+      },
+      "savant_prediction": {
+        "has_behavioral_change": true,
+        "summary": "Binary LPAD/RPAD and binary concatenation in the DuckDB generator are rewritten, and new type metadata for DPipe/Concat is added for BigQuery and Snowflake. The pad rewrite changes truncation, NULL propagation, padding width and argument evaluation; the concat override adds BLOB casts; the new annotator discards ARRAY/UNKNOWN element types.",
+        "regressions": [
+          {
+            "id": "R1",
+            "severity": "high",
+            "title": "Array operands of DPipe/Concat are annotated as VARCHAR",
+            "description": "annotate_binary_concat only distinguishes binary from non-binary operands, so a DPipe/Concat over ARRAY operands (BigQuery supports `||` on arrays) is now typed VARCHAR instead of ARRAY. Downstream, apply_index_offset in sqlglot/expressions/builders.py uses _is_shiftable_container(this) to decide whether to shift a subscript between dialects; a VARCHAR-typed expression is no longer shifted, so e.g. BigQuery `([1,2] || [3])[OFFSET(0)]` transpiled to DuckDB keeps index 0 instead of becoming 1 (DuckDB INDEX_OFFSET = 1).",
+            "file": "sqlglot/typing/__init__.py",
+            "line": 170,
+            "symbol": "annotate_binary_concat",
+            "example_input": "read=bigquery, write=duckdb: SELECT ([1, 2] || [3])[OFFSET(0)]",
+            "before_behavior": "The DPipe is inferred as ARRAY<INT>, the bracket index is shifted by +1 (OFFSET(0) -> 1).",
+            "after_behavior": "The DPipe is inferred as VARCHAR, _is_shiftable_container is false, the index is emitted unchanged as 0, selecting the wrong element / erroring in DuckDB."
+          },
+          {
+            "id": "R2",
+            "severity": "medium",
+            "title": "Unknown-typed operands no longer propagate UNKNOWN",
+            "description": "annotate_binary_concat returns VARCHAR whenever no operand is binary, even if operands are UNKNOWN. _maybe_coerce in sqlglot/optimizer/annotate_types.py explicitly propagates UNKNOWN, so set-operation columns and other coercions now resolve to VARCHAR instead of UNKNOWN; this changes _annotate_set_operation results and any type-driven generator branch (e.g. DuckDB Generator.length_sql/bitlength_sql take the text path, Generator.convert_concat_args no longer treats the value as untyped).",
+            "file": "sqlglot/typing/__init__.py",
+            "line": 173,
+            "symbol": "annotate_binary_concat",
+            "example_input": "SELECT a || b FROM t UNION ALL SELECT 1",
+            "before_behavior": "Column type UNKNOWN, kept as UNKNOWN through coercion.",
+            "after_behavior": "Column type VARCHAR, coercion and generated casts change."
+          },
+          {
+            "id": "R3",
+            "severity": "medium",
+            "title": "NULL-only concatenations lose the NULL annotation",
+            "description": "For CONCAT/|| of only NULL or untyped operands the type is now VARCHAR instead of NULL, so TypeAnnotator.annotate no longer replaces it with the dialect's DEFAULT_NULL_TYPE. This changes the output type of e.g. Snowflake CONCAT(NULL, NULL).",
+            "file": "sqlglot/typing/snowflake.py",
+            "line": 634,
+            "symbol": "EXPRESSION_METADATA[exp.Concat]",
+            "example_input": "SELECT CONCAT(NULL, NULL)",
+            "before_behavior": "Annotated NULL, later replaced by DEFAULT_NULL_TYPE.",
+            "after_behavior": "Annotated VARCHAR."
+          },
+          {
+            "id": "R4",
+            "severity": "medium",
+            "title": "Concat metadata in Snowflake discards argument-derived element types",
+            "description": "exp.Concat previously used the base _annotate_by_args(..., \"expressions\"), which preserves parameterized/nested argument types (arrays, NULL, DECIMAL precision). The new annotator drops all of that and only keeps BINARY vs VARCHAR. exp.Concat is a Func used by many transpilations parsed with the Snowflake dialect, so array/variant concatenations can lose their element type.",
+            "file": "sqlglot/typing/snowflake.py",
+            "line": 634,
+            "symbol": "EXPRESSION_METADATA[exp.Concat] -> annotate_binary_concat",
+            "example_input": "read=snowflake: SELECT ARRAY_CONSTRUCT(1) || ARRAY_CONSTRUCT(2)",
+            "before_behavior": "Element/nested ARRAY type preserved from the operands.",
+            "after_behavior": "Type collapses to VARCHAR (or BINARY if any operand is binary)."
+          },
+          {
+            "id": "R5",
+            "severity": "high",
+            "title": "Binary RPAD/LPAD now truncates values longer than the target length",
+            "description": "The rewritten pad_sql computes `truncated = exp.ArraySlice(value, 1, GREATEST(length, 0))` and returns it when `length <= size`. The previous implementation clamped the pad count with GREATEST(0, ...) and returned the whole input, so over-long inputs are now cut to `length` bytes.",
+            "file": "sqlglot/generators/duckdb.py",
+            "line": 3660,
+            "symbol": "DuckDBGenerator.pad_sql",
+            "example_input": "read/write=duckdb: SELECT RPAD(x'0102030405', 3, x'00')",
+            "before_behavior": "x'0102030405' (5 bytes, unchanged).",
+            "after_behavior": "x'010203' (first 3 bytes)."
+          },
+          {
+            "id": "R6",
+            "severity": "high",
+            "title": "Binary pad with NULL length now returns NULL instead of the input",
+            "description": "The first CASE branch (line 3670) returns NULL when `length` or `pattern` is NULL. Previously GREATEST(0, NULL - size) with ignore_nulls=True yielded 0, so the input was returned unchanged; a NULL fill pattern was also concatenated rather than short-circuiting to NULL.",
+            "file": "sqlglot/generators/duckdb.py",
+            "line": 3670,
+            "symbol": "DuckDBGenerator.pad_sql",
+            "example_input": "SELECT RPAD(b'abc', NULL, b'x'), RPAD(b'abc', 5, NULL)",
+            "before_behavior": "b'abc' for the NULL length; a concatenation involving NULL for the NULL pattern.",
+            "after_behavior": "NULL for both."
+          },
+          {
+            "id": "R7",
+            "severity": "medium",
+            "title": "Binary pad is now exact instead of whole-pattern repeats",
+            "description": "Padding is `REPEAT(pattern, missing // width) || ARRAY_SLICE(pattern, 1, missing % width)` (lines 3661-3666) instead of `REPEAT(pattern, GREATEST(0, length - size))`, which over-padded whenever the pattern is longer than one byte.",
+            "file": "sqlglot/generators/duckdb.py",
+            "line": 3661,
+            "symbol": "DuckDBGenerator.pad_sql",
+            "example_input": "SELECT RPAD(b'a', 5, b'ab')",
+            "before_behavior": "b'a' + b'abababab' = 9 bytes.",
+            "after_behavior": "b'a' + b'abab' = 5 bytes."
+          },
+          {
+            "id": "R8",
+            "severity": "medium",
+            "title": "Mixed text/binary pad operands are now cast to BINARY",
+            "description": "When only one of the value/pattern is binary, the other is wrapped in exp.cast(..., exp.DType.BINARY) (lines 3634, 3636), so the result is always BLOB. Previously the mixed operands were concatenated as-is; for a text value with a binary pattern the old output was a text/blob mix, and for a binary value with a text pattern the old output depended on DuckDB's implicit coercion.",
+            "file": "sqlglot/generators/duckdb.py",
+            "line": 3634,
+            "symbol": "DuckDBGenerator.pad_sql",
+            "example_input": "SELECT LPAD('abc', 5, b'0')",
+            "before_behavior": "VARCHAR || BLOB concatenation (or binder error depending on DuckDB's coercion).",
+            "after_behavior": "CAST('abc' AS BINARY) padded with b'0', result BLOB."
+          },
+          {
+            "id": "R9",
+            "severity": "low",
+            "title": "Binary pad now depends on ARRAY_SLICE over BLOB",
+            "description": "The new code emits ARRAY_SLICE on BLOB operands (lines 3660 and 3663), a capability that is not guaranteed across DuckDB versions. The old code only needed || and REPEAT. If the target version doesn't support slicing BLOB, every binary pad raises a binder error. Also, the ELSE branch's `missing // width` (line 3656 region) is safe only if DuckDB does not constant-fold the dead branch when the pattern is a literal empty string (guarded by the `width.eq(0)` WHEN at line 3671).",
+            "file": "sqlglot/generators/duckdb.py",
+            "line": 3663,
+            "symbol": "DuckDBGenerator.pad_sql",
+            "example_input": "SELECT RPAD(b'abc', 5, b'x')",
+            "before_behavior": "Emits only || and REPEAT, works on older DuckDB.",
+            "after_behavior": "Emits ARRAY_SLICE(BLOB, ...), which may not bind on some versions."
+          },
+          {
+            "id": "R10",
+            "severity": "low",
+            "title": "Volatile pad arguments are hoisted through a struct/lambda",
+            "description": "If the Pad subtree contains a nondeterministic function, an Anonymous function or a Placeholder (line 3644), the arguments are bound once in a STRUCT and read back via ARRAY_EXTRACT(TRANSFORM(..., __pad -> ...), 1) (lines 3674-3684). This changes evaluation count and generated SQL shape, and adds a lambda/transform, which affects dialects-version behavior (LAMBDA vs -> syntax) and can change results for functions with side effects.",
+            "file": "sqlglot/generators/duckdb.py",
+            "line": 3644,
+            "symbol": "DuckDBGenerator.pad_sql",
+            "example_input": "SELECT RPAD(b'abc', RANDOM()::INT, b'x')",
+            "before_behavior": "Arguments emitted inline and evaluated per reference.",
+            "after_behavior": "Arguments evaluated once in a struct and extracted through a transform."
+          },
+          {
+            "id": "R11",
+            "severity": "low",
+            "title": "Binary concatenations can gain an extra BLOB cast",
+            "description": "The new _binary_concat_sql (line 4397), wired into concat_sql (line 4407) and dpipe_sql (line 4410), wraps a binary-typed concat in a cast to BLOB whenever a direct child is itself a DPipe or is not binary (line 4404). This changes generated SQL text (round-trip output) and forces the result type of e.g. `b'x' || NULL` to BLOB instead of untyped NULL. For nested chains it can produce nested casts, e.g. `((a || b)::BLOB || c)::BLOB`.",
+            "file": "sqlglot/generators/duckdb.py",
+            "line": 4397,
+            "symbol": "DuckDBGenerator._binary_concat_sql",
+            "example_input": "read=bigquery: SELECT b'x' || NULL",
+            "before_behavior": "Emits `b'x' || NULL`, whose result is an untyped NULL.",
+            "after_behavior": "Emits `(b'x' || NULL)::BLOB`, a typed NULL BLOB."
+          }
+        ],
+        "citation_verification": {
+          "total_citations": 11,
+          "verified_citations": 6,
+          "unverified_citations": 5,
+          "verification_rate": 0.5455,
+          "details": [
+            {
+              "regression_id": "R1",
+              "file": "sqlglot/typing/__init__.py",
+              "line": 170,
+              "symbol": "annotate_binary_concat",
+              "file_exists": true,
+              "line_valid": true,
+              "symbol_found": false,
+              "symbol_near_line": false,
+              "verified": false,
+              "line_preview": "def annotate_by_numeric_arg(self: TypeAnnotator, expression: exp.Expr) -> exp.Expr:",
+              "reason": "symbol 'annotate_binary_concat' not found in sqlglot/typing/__init__.py"
+            },
+            {
+              "regression_id": "R2",
+              "file": "sqlglot/typing/__init__.py",
+              "line": 173,
+              "symbol": "annotate_binary_concat",
+              "file_exists": true,
+              "line_valid": true,
+              "symbol_found": false,
+              "symbol_near_line": false,
+              "verified": false,
+              "line_preview": "otherwise.",
+              "reason": "symbol 'annotate_binary_concat' not found in sqlglot/typing/__init__.py"
+            },
+            {
+              "regression_id": "R3",
+              "file": "sqlglot/typing/snowflake.py",
+              "line": 634,
+              "symbol": "EXPRESSION_METADATA[exp.Concat]",
+              "file_exists": true,
+              "line_valid": true,
+              "symbol_found": false,
+              "symbol_near_line": false,
+              "verified": false,
+              "line_preview": "exp.ConcatWs: {\"annotator\": _annotate_concat_ws},",
+              "reason": "symbol 'Concat]' not found in sqlglot/typing/snowflake.py"
+            },
+            {
+              "regression_id": "R4",
+              "file": "sqlglot/typing/snowflake.py",
+              "line": 634,
+              "symbol": "EXPRESSION_METADATA[exp.Concat] -> annotate_binary_concat",
+              "file_exists": true,
+              "line_valid": true,
+              "symbol_found": false,
+              "symbol_near_line": false,
+              "verified": false,
+              "line_preview": "exp.ConcatWs: {\"annotator\": _annotate_concat_ws},",
+              "reason": "symbol 'Concat] -> annotate_binary_concat' not found in sqlglot/typing/snowflake.py"
+            },
+            {
+              "regression_id": "R5",
+              "file": "sqlglot/generators/duckdb.py",
+              "line": 3660,
+              "symbol": "DuckDBGenerator.pad_sql",
+              "file_exists": true,
+              "line_valid": true,
+              "symbol_found": true,
+              "symbol_near_line": true,
+              "verified": true,
+              "line_preview": "self.unsupported(",
+              "reason": null
+            },
+            {
+              "regression_id": "R6",
+              "file": "sqlglot/generators/duckdb.py",
+              "line": 3670,
+              "symbol": "DuckDBGenerator.pad_sql",
+              "file_exists": true,
+              "line_valid": true,
+              "symbol_found": true,
+              "symbol_near_line": true,
+              "verified": true,
+              "line_preview": "expr = expression.this",
+              "reason": null
+            },
+            {
+              "regression_id": "R7",
+              "file": "sqlglot/generators/duckdb.py",
+              "line": 3661,
+              "symbol": "DuckDBGenerator.pad_sql",
+              "file_exists": true,
+              "line_valid": true,
+              "symbol_found": true,
+              "symbol_near_line": true,
+              "verified": true,
+              "line_preview": "\"MINHASH with multiple expressions or * requires manual query restructuring\"",
+              "reason": null
+            },
+            {
+              "regression_id": "R8",
+              "file": "sqlglot/generators/duckdb.py",
+              "line": 3634,
+              "symbol": "DuckDBGenerator.pad_sql",
+              "file_exists": true,
+              "line_valid": true,
+              "symbol_found": true,
+              "symbol_near_line": true,
+              "verified": true,
+              "line_preview": "if _is_binary(string_arg) or _is_binary(fill_arg):",
+              "reason": null
+            },
+            {
+              "regression_id": "R9",
+              "file": "sqlglot/generators/duckdb.py",
+              "line": 3663,
+              "symbol": "DuckDBGenerator.pad_sql",
+              "file_exists": true,
+              "line_valid": true,
+              "symbol_found": true,
+              "symbol_near_line": true,
+              "verified": true,
+              "line_preview": "return self.func(\"MINHASH\", k, *exprs)",
+              "reason": null
+            },
+            {
+              "regression_id": "R10",
+              "file": "sqlglot/generators/duckdb.py",
+              "line": 3644,
+              "symbol": "DuckDBGenerator.pad_sql",
+              "file_exists": true,
+              "line_valid": true,
+              "symbol_found": true,
+              "symbol_near_line": true,
+              "verified": true,
+              "line_preview": "",
+              "reason": null
+            },
+            {
+              "regression_id": "R11",
+              "file": "sqlglot/generators/duckdb.py",
+              "line": 4397,
+              "symbol": "DuckDBGenerator._binary_concat_sql",
+              "file_exists": true,
+              "line_valid": true,
+              "symbol_found": false,
+              "symbol_near_line": false,
+              "verified": false,
+              "line_preview": "",
+              "reason": "symbol '_binary_concat_sql' not found in sqlglot/generators/duckdb.py"
+            }
+          ]
+        },
+        "matches_ground_truth_change_flag": true,
+        "citation_verification_dual_root": {
+          "verified_against_either_root": 6,
+          "total_citations": 11,
+          "root_verified": 6,
+          "pkg_verified": 0
+        }
+      },
+      "receipt": {
+        "model": "subq-savant-1.4",
+        "request_id": "req_proxy_mxtvkr5q_dqyac7",
+        "http_status": 200,
+        "prompt_tokens": 760476,
+        "cached_tokens": 758016,
+        "completion_tokens": 30876,
+        "reasoning_tokens": 28032,
+        "latency_ms": 332738,
+        "total_s": 332.738,
+        "est_cost_usd": 0.023264,
+        "done_seen": true
+      }
+    },
+    {
+      "pr_number": 9671,
+      "title": "fix: correct iter_expressions return type for mypyc",
+      "state": "closed",
+      "merged": true,
+      "commit_or_updated_at": "2026-12-18T22:27:34Z",
+      "base_sha": "fb9fb699a8",
+      "head_sha": "02a7e6c564a50bb13780078fc2a110544b415013",
+      "merge_commit_sha": "5faf382d04e81b10e0eecaaa9a0e14649a6c4cf2",
+      "html_url": "https://github.com/tobymao/sqlglot/pull/9671",
+      "kind": "typing_only_control",
+      "diff_summary": {
+        "changed_files": 1,
+        "additions": 6,
+        "deletions": 6,
+        "code_diff_bytes": 1781,
+        "applied_cleanly": true
+      },
+      "verified_behavior": {
+        "any_behavior_changed": false,
+        "probes": [
+          {
+            "label": "iter_expressions_runtime",
+            "before": "['Add', 'From']",
+            "after": "['Add', 'From']",
+            "changed": false
+          }
+        ]
+      },
+      "savant_prediction": {
+        "has_behavioral_change": false,
+        "summary": "The diff only changes static typing and a docstring: `Expr.iter_expressions` and `Expression.iter_expressions` are retyped from `Iterator[E]` to `Iterator[Expr]`, the `t.cast` wrappers are removed, and `dfs` adds an explicit local annotation. No runtime control flow or emitted values change.",
+        "regressions": [],
+        "citation_verification": {
+          "total_citations": 0,
+          "verified_citations": 0,
+          "unverified_citations": 0,
+          "verification_rate": 1.0,
+          "details": []
+        },
+        "matches_ground_truth_change_flag": true,
+        "citation_verification_dual_root": {
+          "verified_against_either_root": 0,
+          "total_citations": 0,
+          "root_verified": 0,
+          "pkg_verified": 0
+        }
+      },
+      "receipt": {
+        "model": "subq-savant-1.4",
+        "request_id": "req_proxy_mxtvrwhf_yqq0qh",
+        "http_status": 200,
+        "prompt_tokens": 758594,
+        "cached_tokens": 0,
+        "completion_tokens": 1616,
+        "reasoning_tokens": 1519,
+        "latency_ms": 32934,
+        "total_s": 32.934,
+        "est_cost_usd": 0.076667,
+        "done_seen": true
+      }
+    }
+  ]
+}
