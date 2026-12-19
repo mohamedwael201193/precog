@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, ExternalLink } from "lucide-react";
 import { PrecogMark } from "./PrecogMark";
 import { shortHash } from "@/lib/benchmark";
 
@@ -29,23 +29,31 @@ export function Footer({
   };
 
   return (
-    <footer className="border-t border-white/[0.08] bg-[#04060A] text-[#94A3B8]">
-      <div className="mx-auto flex max-w-[1360px] flex-col gap-4 px-4 py-9 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
-          <div className="flex items-center gap-2 text-white">
-            <PrecogMark size={18} />
-            <span className="font-sans font-bold tracking-[0.1em]">PRECOG</span>
+    <footer className="border-t border-white/[0.08] bg-[#09090B] text-[#A1A1AA]">
+      <div className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 lg:px-10">
+        {/* Row 1: Brand + Corpus Pin + SHA-256 Badge */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <Link href="/" className="flex items-center gap-2.5 text-white">
+              <PrecogMark size={22} />
+              <span className="font-sans text-[15px] font-bold tracking-[0.1em]">
+                PRECOG
+              </span>
+            </Link>
+            <span className="text-white/20">·</span>
+            <span className="font-mono text-xs text-[#A1A1AA] pc-num">
+              tobymao/sqlglot @ {commit.slice(0, 8)} (MIT)
+            </span>
           </div>
-          <span className="font-mono pc-num text-[#94A3B8]">
-            tobymao/sqlglot @ {commit.slice(0, 8)} (MIT)
-          </span>
+
           <button
             type="button"
             onClick={handleCopySha}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[11px] text-[#CBD5E1] hover:border-[#3B82F6]/60 transition-colors"
+            className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 font-mono text-[11px] text-[#E4E4E7] hover:border-white/30 hover:text-white transition-colors pc-num"
             title="Copy full corpus SHA-256"
           >
-            <span>SHA-256: {shortHash(corpusSha, 8, 6)}</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-[#047857]" />
+            <span>Corpus SHA-256: {shortHash(corpusSha, 8, 6)}</span>
             {copied ? (
               <Check className="h-3 w-3 text-[#34D399]" />
             ) : (
@@ -54,7 +62,8 @@ export function Footer({
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-5 text-xs font-medium">
+        {/* Row 2: Navigation & Source Links */}
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#A1A1AA]">
           <Link href="/" className="hover:text-white transition-colors">
             Workbench
           </Link>
@@ -67,6 +76,29 @@ export function Footer({
           <Link href="/docs" className="hover:text-white transition-colors">
             Docs &amp; Reproducibility
           </Link>
+          <a
+            href="https://github.com/mohamedwael201193/precog"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 hover:text-white transition-colors"
+          >
+            <span>GitHub</span>
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+          <span className="sm:ml-auto rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[11px] text-[#D4D4D8]">
+            SubQ Savant 1.4
+          </span>
+        </div>
+
+        {/* Row 3: Closing Statement & License */}
+        <div className="mt-6 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[#71717A]">
+          <p>
+            18,069 executable SQL behaviors verified deterministically. Built on
+            sqlglot (MIT). Powered by SubQ Savant 1.4.
+          </p>
+          <span className="shrink-0 font-mono">
+            MIT License · Contextmaxxing Hackathon 2026
+          </span>
         </div>
       </div>
     </footer>

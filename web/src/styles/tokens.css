@@ -1,60 +1,86 @@
 :root {
-  /* === Flagship Dark Obsidian Precision System (#05070B) === */
-  --pc-ground: #05070B;
-  --pc-grid: rgba(148, 163, 184, 0.045);
-  --pc-surface: #0B101B;
-  --pc-surface-2: #0F1624;
-  --pc-sunken: #030508;
-  --pc-line: rgba(255, 255, 255, 0.09);
-  --pc-line-strong: rgba(255, 255, 255, 0.16);
+  /* === Page Canvas (Bright Editorial Alabaster System) === */
+  --pc-ground: #FAF9F6;          /* warm alabaster page surface */
+  --pc-ground-subtle: #F5F3EE;   /* slightly deeper for alternating sections */
+  --pc-grid: rgba(9, 9, 11, 0.035);
+  --pc-surface: #FFFFFF;         /* white card/panel surface */
+  --pc-surface-raised: #FFFFFF;  /* lifted card with paper shadow */
+  --pc-sunken: #F0EEEA;          /* inset wells, code blocks */
+
+  /* === Borders === */
+  --pc-line: #E4E4E7;            /* 1px hairline card borders */
+  --pc-line-strong: #D4D4D8;     /* emphasized borders */
+  --pc-line-subtle: #F0F0F3;     /* faint section dividers */
 
   /* === Ink === */
-  --pc-ink: #F8FAFC;
-  --pc-ink-secondary: #CBD5E1;
-  --pc-muted: #94A3B8;
+  --pc-ink: #09090B;             /* primary obsidian ink */
+  --pc-ink-secondary: #3F3F46;   /* secondary text */
+  --pc-muted: #71717A;           /* tertiary/caption text */
+  --pc-faint: #A1A1AA;           /* placeholder, disabled */
 
-  /* === Primary Brand Accent: Electric Cobalt === */
-  --pc-cobalt: #3B82F6;
-  --pc-cobalt-bright: #60A5FA;
-  --pc-cobalt-ink: #60A5FA;
-  --pc-cobalt-soft: rgba(59, 130, 246, 0.14);
-  --pc-cobalt-line: rgba(96, 165, 250, 0.35);
-  --pc-on-cobalt: #FFFFFF;
+  /* === Primary Brand Accent: Disciplined Cobalt === */
+  --pc-cobalt: #1D4ED8;          /* primary accent — links, active states, CTA bg */
+  --pc-cobalt-hover: #1E40AF;    /* hover darken */
+  --pc-cobalt-ink: #1D4ED8;      /* cobalt used as text (>= 4.5:1 on white) */
+  --pc-cobalt-soft: #EFF6FF;     /* light cobalt wash for active tab bg */
+  --pc-cobalt-line: #BFDBFE;     /* cobalt-tinted borders */
+  --pc-on-cobalt: #FFFFFF;       /* text on cobalt bg */
 
-  /* === Semantic Status Colours === */
-  --pc-emerald: #10B981;
-  --pc-emerald-ink: #34D399;
-  --pc-emerald-soft: rgba(16, 185, 129, 0.14);
-  --pc-emerald-line: rgba(52, 211, 153, 0.35);
+  /* === Semantic Status (ONLY for real verdicts) === */
+  --pc-pass: #047857;            /* PASS/HIT/EXACT text */
+  --pc-pass-bg: #ECFDF5;         /* PASS background wash */
+  --pc-pass-line: #A7F3D0;       /* PASS border */
 
-  --pc-vermilion: #EF4444;
-  --pc-vermilion-ink: #F87171;
-  --pc-vermilion-soft: rgba(239, 68, 68, 0.14);
-  --pc-vermilion-line: rgba(248, 113, 113, 0.35);
+  --pc-fail: #B91C1C;            /* FAIL/MISS text */
+  --pc-fail-bg: #FEF2F2;         /* FAIL background wash */
+  --pc-fail-line: #FECACA;       /* FAIL border */
 
-  --pc-amber: #F59E0B;
-  --pc-amber-soft: rgba(245, 158, 11, 0.14);
-  --pc-amber-line: rgba(245, 158, 11, 0.35);
+  --pc-warn: #A16207;            /* warning text */
+  --pc-warn-bg: #FFFBEB;         /* warning wash */
 
-  --pc-blind: #64748B;
-  --pc-blind-ink: #94A3B8;
+  --pc-neutral: #71717A;         /* NO CHANGE / DECOY text */
+  --pc-neutral-bg: #F4F4F5;      /* neutral wash */
 
-  /* === Thermal Receipt Printer === */
+  /* === Legacy Tailwind Alias Mapping === */
+  --pc-emerald: #047857;
+  --pc-emerald-ink: #047857;
+  --pc-emerald-soft: #ECFDF5;
+  --pc-emerald-line: #A7F3D0;
+  --pc-vermilion: #B91C1C;
+  --pc-vermilion-ink: #B91C1C;
+  --pc-vermilion-soft: #FEF2F2;
+  --pc-vermilion-line: #FECACA;
+  --pc-amber: #A16207;
+  --pc-amber-soft: #FFFBEB;
+  --pc-amber-line: #FDE68A;
+  --pc-blind: #71717A;
+  --pc-blind-ink: #71717A;
+
+  /* === Dark Hero Zone (scoped strictly to .pc-hero) === */
+  --pc-hero-ground: #05070B;
+  --pc-hero-surface: #0B101B;
+  --pc-hero-ink: #F8FAFC;
+  --pc-hero-muted: #94A3B8;
+  --pc-hero-cobalt: #3B82F6;
+  --pc-hero-cobalt-bright: #60A5FA;
+
+  /* === Thermal Receipt Printer (True Object) === */
   --pc-printer-body: #090D16;
   --pc-printer-slot: #020408;
   --pc-receipt-paper: #FAFBFD;
   --pc-receipt-ink: #0F172A;
   --pc-receipt-rule: #CBD5E1;
 
-  /* === Radii & Shadows === */
-  --pc-r-card: 16px;
-  --pc-r-ctl: 10px;
-  --pc-r-stamp: 5px;
+  /* === Radii (editorial crispness) === */
+  --pc-r-card: 12px;
+  --pc-r-ctl: 8px;
+  --pc-r-stamp: 4px;
   --pc-r-pill: 999px;
-  --pc-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.05) inset,
-                    0 20px 50px -24px rgba(0, 0, 0, 0.85);
-  --pc-shadow-float: 0 28px 80px -20px rgba(0, 0, 0, 0.9),
-                     0 0 80px -20px rgba(59, 130, 246, 0.22);
+
+  /* === Shadows (subtle paper-stack depth — zero color bleed) === */
+  --pc-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --pc-shadow-float: 0 20px 50px -12px rgba(0, 0, 0, 0.14);
+  --pc-shadow-panel: 0 4px 16px rgba(0, 0, 0, 0.06);
 
   /* === Motion Curves === */
   --pc-ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -62,11 +88,8 @@
   --pc-spring-stamp: cubic-bezier(0.22, 1.4, 0.36, 1);
 }
 
-/* Explicit dark alias for compatibility */
-.pc-dark {
-  --pc-ground: #05070B;
-  --pc-surface: #0B101B;
-  --pc-sunken: #030508;
-  --pc-line: rgba(255, 255, 255, 0.09);
-  --pc-line-strong: rgba(255, 255, 255, 0.16);
+/* Scoped dark surface strictly for the atmospheric hero section */
+.pc-hero {
+  background-color: var(--pc-hero-ground);
+  color: var(--pc-hero-ink);
 }

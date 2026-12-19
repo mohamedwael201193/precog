@@ -298,8 +298,15 @@ def build_arm_d_context(case: dict, char_budget: int = ARM_D_CHAR_BUDGET) -> tup
 
     for rel, s, e, tag in idx.class_and_fn_spans(case["rel"], case["line"]):
         add_span(rel, s, e, tag)
+    # Multi-hunk real reverts: give D the same per-hunk treatment (extra_sites is absent on single-site cases).
+    fn_names = [case["fn"]]
+    for site in case.get("extra_sites") or []:
+        for rel, s, e, tag in idx.class_and_fn_spans(site["rel"], site["line"]):
+            add_span(rel, s, e, tag)
+        fn_names.append(site["fn"])
+    fn_names = [f for f in dict.fromkeys(fn_names) if f and f != "<module>"]
 
-    fn_re = re.compile(r"\b" + re.escape(case["fn"]) + r"\b")
+    fn_re = re.compile(r"\b(?:" + "|".join(re.escape(f) for f in fn_names) + r")\b") if fn_names else re.compile(r"(?!x)x")
     by_file: dict = defaultdict(list)
     grep_count = 0
     for rel, lines in idx.lines.items():

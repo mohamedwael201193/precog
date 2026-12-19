@@ -1,0 +1,315 @@
+{
+ "ok": true,
+ "predictions": [
+  {
+   "id": "C01",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C02",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C03",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C04",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C05",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C06",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C07",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C08",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C09",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C10",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C11",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C12",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C13",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C14",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C15",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C16",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C17",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C18",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C19",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C20",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C21",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C22",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C23",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C24",
+   "changes": false,
+   "new_output": null
+  }
+ ],
+ "receipt": {
+  "prompt_tokens": 21215,
+  "cached_tokens": 13056,
+  "completion_tokens": 27168,
+  "reasoning_tokens": 26115,
+  "label": "E_M12",
+  "rounds": 4,
+  "request_ids": [
+   "req_proxy_mxtnl8t0_qoa352",
+   "req_proxy_mxtnlc61_tpqt7v",
+   "req_proxy_mxtnlhw3_j4kw5r",
+   "req_proxy_mxtnlmrx_3biwls"
+  ],
+  "request_id": "req_proxy_mxtnlmrx_3biwls",
+  "total_s": 290.759,
+  "ttft_s": 3.298,
+  "est_cost_usd": 0.01453,
+  "done_seen": true,
+  "http_status": 200,
+  "finish_reason": "stop"
+ },
+ "receipts": [
+  {
+   "label": "E_M12_r0",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-M12",
+   "request_id": "req_proxy_mxtnl8t0_qoa352",
+   "http_status": 200,
+   "prompt_tokens": 2722,
+   "cached_tokens": 0,
+   "completion_tokens": 252,
+   "reasoning_tokens": 140,
+   "ttfb_s": 1.167,
+   "ttft_s": 3.298,
+   "total_s": 4.256,
+   "est_cost_usd": 0.000398,
+   "done_seen": true,
+   "finish_reason": "tool_calls",
+   "error": null,
+   "request_bytes": 7398,
+   "started_at": "2026-12-19T00:02:48Z"
+  },
+  {
+   "label": "E_M12_r1",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-M12",
+   "request_id": "req_proxy_mxtnlc61_tpqt7v",
+   "http_status": 200,
+   "prompt_tokens": 3950,
+   "cached_tokens": 2688,
+   "completion_tokens": 645,
+   "reasoning_tokens": 341,
+   "ttfb_s": 1.115,
+   "ttft_s": 3.837,
+   "total_s": 7.459,
+   "est_cost_usd": 0.000476,
+   "done_seen": true,
+   "finish_reason": "tool_calls",
+   "error": null,
+   "request_bytes": 11437,
+   "started_at": "2026-12-19T00:02:52Z"
+  },
+  {
+   "label": "E_M12_r2",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-M12",
+   "request_id": "req_proxy_mxtnlhw3_j4kw5r",
+   "http_status": 200,
+   "prompt_tokens": 6563,
+   "cached_tokens": 3840,
+   "completion_tokens": 537,
+   "reasoning_tokens": 244,
+   "ttfb_s": 0.99,
+   "ttft_s": 3.134,
+   "total_s": 6.31,
+   "est_cost_usd": 0.000579,
+   "done_seen": true,
+   "finish_reason": "tool_calls",
+   "error": null,
+   "request_bytes": 20947,
+   "started_at": "2026-12-19T00:03:00Z"
+  },
+  {
+   "label": "E_M12_final",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-M12",
+   "request_id": "req_proxy_mxtnlmrx_3biwls",
+   "http_status": 200,
+   "prompt_tokens": 7980,
+   "cached_tokens": 6528,
+   "completion_tokens": 25734,
+   "reasoning_tokens": 25390,
+   "ttfb_s": 1.26,
+   "ttft_s": 271.52,
+   "total_s": 272.734,
+   "est_cost_usd": 0.013077,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 26699,
+   "started_at": "2026-12-19T00:03:06Z"
+  }
+ ],
+ "ctx_meta": {
+  "tool_calls": 8,
+  "tool_context_tokens": 3844,
+  "trace": [
+   {
+    "tool": "grep_repo",
+    "args": {
+     "pattern": "_annotate_by_args",
+     "max_results": 20
+    },
+    "out_chars": 2146
+   },
+   {
+    "tool": "grep_repo",
+    "args": {
+     "pattern": "annotate_types\\(",
+     "max_results": 40
+    },
+    "out_chars": 1227
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "path": "sqlglot/generators/duckdb.py",
+     "start_line": 3330,
+     "end_line": 3380
+    },
+    "out_chars": 2599
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "path": "sqlglot/dialects/dialect.py",
+     "start_line": 2340,
+     "end_line": 2380
+    },
+    "out_chars": 1838
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "path": "sqlglot/dialects/dialect.py",
+     "start_line": 3170,
+     "end_line": 3200
+    },
+    "out_chars": 1332
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "path": "sqlglot/optimizer/annotate_types.py",
+     "start_line": 990,
+     "end_line": 1045
+    },
+    "out_chars": 2344
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "end_line": 4045,
+     "path": "sqlglot/generator.py",
+     "start_line": 4010
+    },
+    "out_chars": 1601
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "end_line": 660,
+     "path": "sqlglot/parsers/bigquery.py",
+     "start_line": 610
+    },
+    "out_chars": 2190
+   }
+  ]
+ },
+ "source": "bench_run",
+ "wall_s": 290.78,
+ "finished_at": "2026-12-19T00:07:39Z"
+}

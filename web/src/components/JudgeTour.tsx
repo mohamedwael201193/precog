@@ -73,7 +73,7 @@ export function JudgeTour({
   const [pastHero, setPastHero] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setPastHero(window.scrollY > 760);
+    const onScroll = () => setPastHero(window.scrollY > 560);
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
@@ -94,9 +94,9 @@ export function JudgeTour({
       <button
         type="button"
         onClick={() => onOpenChange(true)}
-        className="hidden lg:inline-flex fixed bottom-5 right-5 z-40 min-h-[40px] items-center gap-2 rounded-full border border-white/15 bg-[#0B101B]/90 backdrop-blur-xl px-3.5 py-2 text-xs font-semibold text-white shadow-[0_12px_40px_rgba(0,0,0,0.7)] hover:border-[#3B82F6]/60 transition-all"
+        className="hidden lg:inline-flex fixed bottom-5 right-5 z-40 min-h-[40px] items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-4 py-2 text-xs font-semibold text-[#09090B] shadow-[0_8px_24px_rgba(0,0,0,0.12)] hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition-all"
       >
-        <Compass className="h-3.5 w-3.5 text-[#60A5FA]" />
+        <Compass className="h-3.5 w-3.5 text-[#1D4ED8]" />
         <span>Judge Tour</span>
       </button>
     );
@@ -105,14 +105,14 @@ export function JudgeTour({
   return (
     <aside
       aria-label="6-Step Guided Judge Tour"
-      className="fixed bottom-4 right-4 z-40 w-[calc(100vw-2rem)] max-w-[368px] rounded-2xl border border-white/15 bg-[#0B101B]/95 backdrop-blur-2xl p-4 shadow-[0_24px_70px_rgba(0,0,0,0.85)]"
+      className="fixed bottom-4 right-4 z-40 w-[calc(100vw-2rem)] max-w-[368px] rounded-2xl border border-[#E4E4E7] bg-white p-4 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.18)]"
     >
-      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#E4E4E7]">
         <div className="flex items-center gap-2">
-          <span className="rounded-md bg-[#3B82F6]/20 border border-[#3B82F6]/40 px-2 py-0.5 font-mono text-[11px] font-bold text-[#93C5FD] pc-num">
+          <span className="rounded-md bg-[#EFF6FF] border border-[#BFDBFE] px-2 py-0.5 font-mono text-[11px] font-bold text-[#1D4ED8] pc-num">
             {step.id} / {TOUR_STEPS.length}
           </span>
-          <span className="font-sans text-sm font-semibold text-white">
+          <span className="font-sans text-sm font-semibold text-[#09090B]">
             {step.title}
           </span>
         </div>
@@ -120,13 +120,13 @@ export function JudgeTour({
           type="button"
           onClick={() => onOpenChange(false)}
           aria-label="Close Judge Tour"
-          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#94A3B8] hover:bg-white/10 hover:text-white transition-colors"
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#71717A] hover:bg-[#F4F4F5] hover:text-[#09090B] transition-colors"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
 
-      <p className="mt-2.5 text-xs leading-relaxed text-[#CBD5E1]">
+      <p className="mt-2.5 text-xs leading-relaxed text-[#3F3F46]">
         {step.body}
       </p>
 
@@ -140,10 +140,10 @@ export function JudgeTour({
             aria-label={`Go to step ${s.id}: ${s.title}`}
             className={`h-1.5 flex-1 rounded-full transition-colors ${
               idx === stepIndex
-                ? "bg-[#3B82F6]"
+                ? "bg-[#1D4ED8]"
                 : idx < stepIndex
-                  ? "bg-[#60A5FA]/50"
-                  : "bg-white/10"
+                  ? "bg-[#BFDBFE]"
+                  : "bg-[#E4E4E7]"
             }`}
           />
         ))}
@@ -154,7 +154,7 @@ export function JudgeTour({
           type="button"
           disabled={stepIndex === 0}
           onClick={() => onStepChange(Math.max(0, stepIndex - 1))}
-          className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-[#CBD5E1] disabled:opacity-35 hover:border-white/25"
+          className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[#E4E4E7] bg-white px-2.5 py-1.5 text-xs font-medium text-[#3F3F46] disabled:opacity-35 hover:border-[#D4D4D8] hover:text-[#09090B]"
         >
           <ChevronLeft className="h-3.5 w-3.5" />
           Back
@@ -164,7 +164,7 @@ export function JudgeTour({
           <button
             type="button"
             onClick={() => onStepChange(stepIndex + 1)}
-            className="inline-flex min-h-[36px] items-center gap-1 rounded-lg bg-[#3B82F6] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#2563EB]"
+            className="inline-flex min-h-[36px] items-center gap-1 rounded-lg bg-[#1D4ED8] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1E40AF]"
           >
             Next step
             <ChevronRight className="h-3.5 w-3.5" />
@@ -173,13 +173,13 @@ export function JudgeTour({
           <div className="flex items-center gap-1.5">
             <Link
               href="/judges"
-              className="inline-flex min-h-[36px] items-center rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs font-semibold text-white hover:border-[#3B82F6]"
+              className="inline-flex min-h-[36px] items-center rounded-lg border border-[#E4E4E7] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#09090B] hover:border-[#1D4ED8]"
             >
               Judges
             </Link>
             <Link
               href="/live"
-              className="inline-flex min-h-[36px] items-center rounded-lg bg-[#3B82F6] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#2563EB]"
+              className="inline-flex min-h-[36px] items-center rounded-lg bg-[#1D4ED8] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1E40AF]"
             >
               Open Live Lab
             </Link>

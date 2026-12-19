@@ -1,0 +1,338 @@
+{
+ "ok": true,
+ "predictions": [
+  {
+   "id": "C01",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C02",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C03",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C04",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C05",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C06",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C07",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C08",
+   "changes": true,
+   "new_output": "EXCEPTION: TokenError"
+  },
+  {
+   "id": "C09",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C10",
+   "changes": true,
+   "new_output": "EXCEPTION: TokenError"
+  },
+  {
+   "id": "C11",
+   "changes": true,
+   "new_output": "EXCEPTION: TokenError"
+  },
+  {
+   "id": "C12",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C13",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C14",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C15",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C16",
+   "changes": true,
+   "new_output": "EXCEPTION: TokenError"
+  },
+  {
+   "id": "C17",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C18",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C19",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C20",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C21",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C22",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C23",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C24",
+   "changes": false,
+   "new_output": null
+  }
+ ],
+ "receipt": {
+  "prompt_tokens": 42942,
+  "cached_tokens": 28800,
+  "completion_tokens": 20938,
+  "reasoning_tokens": 19916,
+  "label": "E_R06",
+  "rounds": 5,
+  "request_ids": [
+   "req_proxy_mxtnyup7_fb2no5",
+   "req_proxy_mxtnyzmv_gjo91v",
+   "req_proxy_mxto06if_122ec0",
+   "req_proxy_mxto0ty2_p8lk3e",
+   "req_proxy_mxtplw5p_anaz2d"
+  ],
+  "request_id": "req_proxy_mxtplw5p_anaz2d",
+  "total_s": 2874.539,
+  "ttft_s": 3.195,
+  "est_cost_usd": 0.012171,
+  "done_seen": false,
+  "http_status": 200,
+  "finish_reason": "stop"
+ },
+ "receipts": [
+  {
+   "label": "E_R06_r0",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-R06",
+   "request_id": "req_proxy_mxtnyup7_fb2no5",
+   "http_status": 200,
+   "prompt_tokens": 3668,
+   "cached_tokens": 0,
+   "completion_tokens": 481,
+   "reasoning_tokens": 193,
+   "ttfb_s": 1.305,
+   "ttft_s": 3.195,
+   "total_s": 6.469,
+   "est_cost_usd": 0.000607,
+   "done_seen": true,
+   "finish_reason": "tool_calls",
+   "error": null,
+   "request_bytes": 12309,
+   "started_at": "2026-12-19T00:13:23Z"
+  },
+  {
+   "label": "E_R06_r1",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-R06",
+   "request_id": "req_proxy_mxtnyzmv_gjo91v",
+   "http_status": 200,
+   "prompt_tokens": 10805,
+   "cached_tokens": 3584,
+   "completion_tokens": 4918,
+   "reasoning_tokens": 4695,
+   "ttfb_s": 1.138,
+   "ttft_s": 52.813,
+   "total_s": 55.576,
+   "est_cost_usd": 0.003217,
+   "done_seen": true,
+   "finish_reason": "tool_calls",
+   "error": null,
+   "request_bytes": 36969,
+   "started_at": "2026-12-19T00:13:29Z"
+  },
+  {
+   "label": "E_R06_r2",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-R06",
+   "request_id": "req_proxy_mxto06if_122ec0",
+   "http_status": 200,
+   "prompt_tokens": 13953,
+   "cached_tokens": 10752,
+   "completion_tokens": 2805,
+   "reasoning_tokens": 2662,
+   "ttfb_s": 1.203,
+   "ttft_s": 28.831,
+   "total_s": 30.352,
+   "est_cost_usd": 0.00183,
+   "done_seen": true,
+   "finish_reason": "tool_calls",
+   "error": null,
+   "request_bytes": 48986,
+   "started_at": "2026-12-19T00:14:25Z"
+  },
+  {
+   "label": "E_R06_final",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-R06",
+   "request_id": "req_proxy_mxto0ty2_p8lk3e",
+   "http_status": 200,
+   "prompt_tokens": null,
+   "cached_tokens": null,
+   "completion_tokens": null,
+   "reasoning_tokens": null,
+   "ttfb_s": 1.529,
+   "ttft_s": null,
+   "total_s": 2652.213,
+   "est_cost_usd": null,
+   "done_seen": false,
+   "finish_reason": null,
+   "error": "TimeoutError: The read operation timed out",
+   "request_bytes": 51304,
+   "started_at": "2026-12-19T00:14:55Z"
+  },
+  {
+   "label": "E_R06_final",
+   "attempt": 2,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-R06",
+   "request_id": "req_proxy_mxtplw5p_anaz2d",
+   "http_status": 200,
+   "prompt_tokens": 14516,
+   "cached_tokens": 14464,
+   "completion_tokens": 12734,
+   "reasoning_tokens": 12366,
+   "ttfb_s": 1.563,
+   "ttft_s": 128.558,
+   "total_s": 129.929,
+   "est_cost_usd": 0.006517,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 51304,
+   "started_at": "2026-12-19T00:59:17Z"
+  }
+ ],
+ "ctx_meta": {
+  "tool_calls": 8,
+  "tool_context_tokens": 8644,
+  "trace": [
+   {
+    "tool": "grep_repo",
+    "args": {
+     "pattern": "HEREDOC_TAG|heredoc|_extract_string|_scan_string",
+     "max_results": 80
+    },
+    "out_chars": 2830
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "path": "sqlglot/tokenizer_core.py",
+     "start_line": 1160,
+     "end_line": 1260
+    },
+    "out_chars": 4627
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "path": "sqlglot/tokenizer_core.py",
+     "start_line": 1400,
+     "end_line": 1570
+    },
+    "out_chars": 7271
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "path": "sqlglot/dialects/postgres.py",
+     "start_line": 1,
+     "end_line": 240
+    },
+    "out_chars": 7842
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "path": "sqlglot/tokenizer_core.py",
+     "start_line": 700,
+     "end_line": 900
+    },
+    "out_chars": 8217
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "path": "sqlglot/dialects/materialize.py",
+     "start_line": 1,
+     "end_line": 60
+    },
+    "out_chars": 1166
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "path": "sqlglot/dialects/duckdb.py",
+     "start_line": 130,
+     "end_line": 160
+    },
+    "out_chars": 1339
+   },
+   {
+    "tool": "grep_repo",
+    "args": {
+     "pattern": "format_strings|HEREDOC_STRINGS|self.quotes",
+     "max_results": 40
+    },
+    "out_chars": 1068
+   }
+  ]
+ },
+ "source": "bench_run",
+ "wall_s": 2884.59,
+ "finished_at": "2026-12-19T01:01:27Z"
+}

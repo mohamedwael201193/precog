@@ -168,7 +168,7 @@ def test_benchmark_schema_basics():
     assert len(bm["corpus"]["file_ribbon"]) == 186
     assert bm["oracle"]["behaviors"] == 18069
     assert set(bm["arms"]) == {"A", "D", "E", "blind", "coverage"}
-    assert len(bm["cases"]) == 8 and all(len(c["candidates"]) == 24 for c in bm["cases"])
+    assert len(bm["cases"]) >= 8 and all(len(c["candidates"]) == 24 for c in bm["cases"])
     assert bm["honest_losses"]
     for r in bm["receipts"]:
         assert r["request_id"] and r["done_seen"]
@@ -201,7 +201,7 @@ def test_api_benchmark_and_cases(client):
     bm = client.get("/api/benchmark").json()
     assert bm["schema_version"]
     cs = client.get("/api/cases").json()
-    assert cs["count"] == 8
+    assert cs["count"] >= 8
     d = client.get("/api/cases/M01").json()
     assert d["id"] == "M01" and len(d["candidates"]) == 24
     assert {"A", "D", "blind", "coverage"} <= set(d["candidates"][0]["predictions"])

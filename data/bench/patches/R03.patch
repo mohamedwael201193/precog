@@ -1,0 +1,50 @@
+diff --git a/sqlglot/generators/postgres.py b/sqlglot/generators/postgres.py
+index be37c6e9c..21c80c9f1 100644
+--- a/sqlglot/generators/postgres.py
++++ b/sqlglot/generators/postgres.py
+@@ -676,6 +676,17 @@ class PostgresGenerator(generator.Generator):
+ 
+         return f"{func_name}{inline_array_sql(self, expression)}"
+ 
++    def struct_sql(self, expression: exp.Struct) -> str:
++        fields = expression.expressions
++
++        if any(isinstance(e, (exp.PropertyEQ, exp.Alias)) for e in fields):
++            self.unsupported("PostgreSQL does not support named structs")
++
++        return self.func(
++            "ROW",
++            *[e.expression if isinstance(e, exp.PropertyEQ) else e.unalias() for e in fields],
++        )
++
+     def computedcolumnconstraint_sql(self, expression: exp.ComputedColumnConstraint) -> str:
+         return f"GENERATED ALWAYS AS ({self.sql(expression, 'this')}) STORED"
+ 
+diff --git a/sqlglot/generators/redshift.py b/sqlglot/generators/redshift.py
+index dad732316..80a50e059 100644
+--- a/sqlglot/generators/redshift.py
++++ b/sqlglot/generators/redshift.py
+@@ -395,6 +395,10 @@ class RedshiftGenerator(PostgresGenerator):
+ 
+         return rename_func("ARRAY")(self, expression)
+ 
++    def struct_sql(self, expression: exp.Struct) -> str:
++        self.unsupported("Redshift does not support row constructors")
++        return super().struct_sql(expression)
++
+     def ignorenulls_sql(self, expression: exp.IgnoreNulls) -> str:
+         return Generator.ignorenulls_sql(self, expression)
+ 
+diff --git a/sqlglot/parsers/postgres.py b/sqlglot/parsers/postgres.py
+index 931bc473a..9e94cee77 100644
+--- a/sqlglot/parsers/postgres.py
++++ b/sqlglot/parsers/postgres.py
+@@ -138,7 +138,7 @@ class PostgresParser(parser.Parser):
+     }
+ 
+     FUNCTIONS = {
+-        **parser.Parser.FUNCTIONS,
++        **{k: v for k, v in parser.Parser.FUNCTIONS.items() if k != "STRUCT"},
+         "ARRAY_AGG": lambda args: exp.ArrayAgg(this=seq_get(args, 0), null_on_empty=True),
+         "ARRAY_PREPEND": lambda args: exp.ArrayPrepend(
+             this=seq_get(args, 1), expression=seq_get(args, 0)

@@ -1,0 +1,314 @@
+{
+ "ok": true,
+ "predictions": [
+  {
+   "id": "C01",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C02",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C03",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C04",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C05",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C06",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C07",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C08",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C09",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C10",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C11",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C12",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C13",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C14",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C15",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C16",
+   "changes": true,
+   "new_output": "SELECT CAST('2022-01-01' AS DATETIME)"
+  },
+  {
+   "id": "C17",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C18",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C19",
+   "changes": true,
+   "new_output": "SELECT CAST('2022-01-01 01:02:03.123456' AS DATETIME)"
+  },
+  {
+   "id": "C20",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C21",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C22",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C23",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C24",
+   "changes": false,
+   "new_output": null
+  }
+ ],
+ "receipt": {
+  "prompt_tokens": 21642,
+  "cached_tokens": 6528,
+  "completion_tokens": 2880,
+  "reasoning_tokens": 1950,
+  "label": "E_R01",
+  "rounds": 4,
+  "request_ids": [
+   "req_proxy_mxtnvt1r_llnirf",
+   "req_proxy_mxtnvwux_5skexi",
+   "req_proxy_mxtnw2e5_3xstte",
+   "req_proxy_mxtnwinr_qra8xe"
+  ],
+  "request_id": "req_proxy_mxtnwinr_qra8xe",
+  "total_s": 51.451,
+  "ttft_s": 3.906,
+  "est_cost_usd": 0.003017,
+  "done_seen": true,
+  "http_status": 200,
+  "finish_reason": "stop"
+ },
+ "receipts": [
+  {
+   "label": "E_R01_r0",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-R01",
+   "request_id": "req_proxy_mxtnvt1r_llnirf",
+   "http_status": 200,
+   "prompt_tokens": 3015,
+   "cached_tokens": 0,
+   "completion_tokens": 350,
+   "reasoning_tokens": 227,
+   "ttfb_s": 0.744,
+   "ttft_s": 3.906,
+   "total_s": 4.95,
+   "est_cost_usd": 0.000477,
+   "done_seen": true,
+   "finish_reason": "tool_calls",
+   "error": null,
+   "request_bytes": 8536,
+   "started_at": "2026-12-19T00:11:00Z"
+  },
+  {
+   "label": "E_R01_r1",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-R01",
+   "request_id": "req_proxy_mxtnvwux_5skexi",
+   "http_status": 200,
+   "prompt_tokens": 3756,
+   "cached_tokens": 640,
+   "completion_tokens": 391,
+   "reasoning_tokens": 103,
+   "ttfb_s": 0.715,
+   "ttft_s": 3.141,
+   "total_s": 7.256,
+   "est_cost_usd": 0.000514,
+   "done_seen": true,
+   "finish_reason": "tool_calls",
+   "error": null,
+   "request_bytes": 10827,
+   "started_at": "2026-12-19T00:11:05Z"
+  },
+  {
+   "label": "E_R01_r2",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-R01",
+   "request_id": "req_proxy_mxtnw2e5_3xstte",
+   "http_status": 200,
+   "prompt_tokens": 5902,
+   "cached_tokens": 0,
+   "completion_tokens": 1006,
+   "reasoning_tokens": 868,
+   "ttfb_s": 0.636,
+   "ttft_s": 18.835,
+   "total_s": 20.908,
+   "est_cost_usd": 0.001093,
+   "done_seen": true,
+   "finish_reason": "tool_calls",
+   "error": null,
+   "request_bytes": 18571,
+   "started_at": "2026-12-19T00:11:13Z"
+  },
+  {
+   "label": "E_R01_final",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-R01",
+   "request_id": "req_proxy_mxtnwinr_qra8xe",
+   "http_status": 200,
+   "prompt_tokens": 8969,
+   "cached_tokens": 5888,
+   "completion_tokens": 1133,
+   "reasoning_tokens": 752,
+   "ttfb_s": 0.774,
+   "ttft_s": 12.682,
+   "total_s": 18.337,
+   "est_cost_usd": 0.000933,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 28958,
+   "started_at": "2026-12-19T00:11:34Z"
+  }
+ ],
+ "ctx_meta": {
+  "tool_calls": 8,
+  "tool_context_tokens": 4297,
+  "trace": [
+   {
+    "tool": "grep_repo",
+    "args": {
+     "pattern": "TYPE_LITERAL_PARSERS",
+     "max_results": 40
+    },
+    "out_chars": 466
+   },
+   {
+    "tool": "grep_repo",
+    "args": {
+     "pattern": "tsordstodatetime|TsOrDsToDatetime",
+     "max_results": 40
+    },
+    "out_chars": 1221
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "path": "sqlglot/parser.py",
+     "start_line": 1730,
+     "end_line": 1760
+    },
+    "out_chars": 1468
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "path": "sqlglot/parser.py",
+     "start_line": 7150,
+     "end_line": 7185
+    },
+    "out_chars": 2238
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "path": "sqlglot/generator.py",
+     "start_line": 5760,
+     "end_line": 5785
+    },
+    "out_chars": 1375
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "path": "sqlglot/generators/doris.py",
+     "start_line": 875,
+     "end_line": 899
+    },
+    "out_chars": 1315
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "path": "sqlglot/parsers/doris.py",
+     "start_line": 80,
+     "end_line": 150
+    },
+    "out_chars": 3775
+   },
+   {
+    "tool": "grep_repo",
+    "args": {
+     "pattern": "TYPE_CONVERTERS|TIMESTAMP|DATETIME",
+     "max_results": 60
+    },
+    "out_chars": 5225
+   }
+  ]
+ },
+ "source": "bench_run",
+ "wall_s": 51.51,
+ "finished_at": "2026-12-19T00:11:52Z"
+}

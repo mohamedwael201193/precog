@@ -1,0 +1,333 @@
+{
+ "ok": true,
+ "predictions": [
+  {
+   "id": "C01",
+   "changes": true,
+   "new_output": "EXTRACT('month' FROM DATE('2024-03-05'))"
+  },
+  {
+   "id": "C02",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C03",
+   "changes": true,
+   "new_output": "EXTRACT(DAYOFYEAR FROM DATE('2024-03-31'))"
+  },
+  {
+   "id": "C04",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C05",
+   "changes": true,
+   "new_output": "EXTRACT(YEAR FROM DATE('2024-03-05'))"
+  },
+  {
+   "id": "C06",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C07",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C08",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C09",
+   "changes": true,
+   "new_output": "EXTRACT(MONTH FROM DATE('2024-03-05'))"
+  },
+  {
+   "id": "C10",
+   "changes": true,
+   "new_output": "EXTRACT(DAY FROM DATE('2024-03-05'))"
+  },
+  {
+   "id": "C11",
+   "changes": true,
+   "new_output": "EXTRACT('year' FROM DATE('2024-03-05'))"
+  },
+  {
+   "id": "C12",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C13",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C14",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C15",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C16",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C17",
+   "changes": true,
+   "new_output": "EXTRACT(DOY FROM DATE('2024-03-31'))"
+  },
+  {
+   "id": "C18",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C19",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C20",
+   "changes": true,
+   "new_output": "EXTRACT('day' FROM DATE('2024-03-05'))"
+  },
+  {
+   "id": "C21",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C22",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C23",
+   "changes": true,
+   "new_output": "EXTRACT(QUARTER FROM DATE('2024-04-01'))"
+  },
+  {
+   "id": "C24",
+   "changes": true,
+   "new_output": "EXTRACT(YEAR FROM CAST(d AS DATE))"
+  }
+ ],
+ "receipt": {
+  "prompt_tokens": 32298,
+  "cached_tokens": 22144,
+  "completion_tokens": 2029,
+  "reasoning_tokens": 1026,
+  "label": "E_R04",
+  "rounds": 5,
+  "request_ids": [
+   "req_proxy_mxtny91w_pyze1y",
+   "req_proxy_mxtnycac_uiwel7",
+   "req_proxy_mxtnyfl4_jskuyv",
+   "req_proxy_mxtnyl3l_s3mt0v",
+   "req_proxy_mxtnyoxx_xhuwd8"
+  ],
+  "request_id": "req_proxy_mxtnyoxx_xhuwd8",
+  "total_s": 27.898,
+  "ttft_s": 3.115,
+  "est_cost_usd": 0.002252,
+  "done_seen": true,
+  "http_status": 200,
+  "finish_reason": "stop"
+ },
+ "receipts": [
+  {
+   "label": "E_R04_r0",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-R04",
+   "request_id": "req_proxy_mxtny91w_pyze1y",
+   "http_status": 200,
+   "prompt_tokens": 2401,
+   "cached_tokens": 0,
+   "completion_tokens": 218,
+   "reasoning_tokens": 121,
+   "ttfb_s": 1.529,
+   "ttft_s": 3.115,
+   "total_s": 4.245,
+   "est_cost_usd": 0.000349,
+   "done_seen": true,
+   "finish_reason": "tool_calls",
+   "error": null,
+   "request_bytes": 7515,
+   "started_at": "2026-12-19T00:12:54Z"
+  },
+  {
+   "label": "E_R04_r1",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-R04",
+   "request_id": "req_proxy_mxtnycac_uiwel7",
+   "http_status": 200,
+   "prompt_tokens": 5154,
+   "cached_tokens": 2304,
+   "completion_tokens": 220,
+   "reasoning_tokens": 69,
+   "ttfb_s": 1.864,
+   "ttft_s": 2.313,
+   "total_s": 4.222,
+   "est_cost_usd": 0.000418,
+   "done_seen": true,
+   "finish_reason": "tool_calls",
+   "error": null,
+   "request_bytes": 16167,
+   "started_at": "2026-12-19T00:12:59Z"
+  },
+  {
+   "label": "E_R04_r2",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-R04",
+   "request_id": "req_proxy_mxtnyfl4_jskuyv",
+   "http_status": 200,
+   "prompt_tokens": 6470,
+   "cached_tokens": 5120,
+   "completion_tokens": 469,
+   "reasoning_tokens": 329,
+   "ttfb_s": 1.604,
+   "ttft_s": 5.715,
+   "total_s": 7.07,
+   "est_cost_usd": 0.000421,
+   "done_seen": true,
+   "finish_reason": "tool_calls",
+   "error": null,
+   "request_bytes": 20658,
+   "started_at": "2026-12-19T00:13:03Z"
+  },
+  {
+   "label": "E_R04_r3",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-R04",
+   "request_id": "req_proxy_mxtnyl3l_s3mt0v",
+   "http_status": 200,
+   "prompt_tokens": 8445,
+   "cached_tokens": 6400,
+   "completion_tokens": 340,
+   "reasoning_tokens": 215,
+   "ttfb_s": 1.114,
+   "ttft_s": 3.714,
+   "total_s": 5.019,
+   "est_cost_usd": 0.000439,
+   "done_seen": true,
+   "finish_reason": "tool_calls",
+   "error": null,
+   "request_bytes": 26398,
+   "started_at": "2026-12-19T00:13:10Z"
+  },
+  {
+   "label": "E_R04_final",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-R04",
+   "request_id": "req_proxy_mxtnyoxx_xhuwd8",
+   "http_status": 200,
+   "prompt_tokens": 9828,
+   "cached_tokens": 8320,
+   "completion_tokens": 782,
+   "reasoning_tokens": 292,
+   "ttfb_s": 2.143,
+   "ttft_s": 4.675,
+   "total_s": 7.342,
+   "est_cost_usd": 0.000625,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 31466,
+   "started_at": "2026-12-19T00:13:15Z"
+  }
+ ],
+ "ctx_meta": {
+  "tool_calls": 8,
+  "tool_context_tokens": 5166,
+  "trace": [
+   {
+    "tool": "grep_repo",
+    "args": {
+     "pattern": "def extract_sql"
+    },
+    "out_chars": 724
+   },
+   {
+    "tool": "grep_repo",
+    "args": {
+     "pattern": "EXTRACT|extract_sql",
+     "max_results": 80
+    },
+    "out_chars": 7203
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "path": "sqlglot/generator.py",
+     "start_line": 3985,
+     "end_line": 4020
+    },
+    "out_chars": 1803
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "path": "sqlglot/generators/sqlite.py",
+     "start_line": 1,
+     "end_line": 60
+    },
+    "out_chars": 1943
+   },
+   {
+    "tool": "grep_repo",
+    "args": {
+     "pattern": "EXTRACT_ALLOWS_QUOTES|DATE_PART_MAPPING|NORMALIZE_EXTRACT_DATE_PARTS",
+     "max_results": 40
+    },
+    "out_chars": 1910
+   },
+   {
+    "tool": "grep_repo",
+    "args": {
+     "pattern": "def cast_sql|DType.DATE|DataType.DATE",
+     "max_results": 40
+    },
+    "out_chars": 3091
+   },
+   {
+    "tool": "grep_repo",
+    "args": {
+     "pattern": "def _parse_extract|Extract\\(",
+     "max_results": 40
+    },
+    "out_chars": 2963
+   },
+   {
+    "tool": "grep_repo",
+    "args": {
+     "pattern": "EXTRACT_ALLOWS_QUOTES|def extract_sql",
+     "max_results": 40
+    },
+    "out_chars": 900
+   }
+  ]
+ },
+ "source": "bench_run",
+ "wall_s": 28.04,
+ "finished_at": "2026-12-19T00:13:23Z"
+}

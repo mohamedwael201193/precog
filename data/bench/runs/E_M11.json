@@ -1,0 +1,256 @@
+{
+ "ok": true,
+ "predictions": [
+  {
+   "id": "C01",
+   "changes": true,
+   "new_output": "WITH t1 AS (SELECT 1 AS c1), t2 AS (SELECT 2 AS c2) SELECT *, 3 FROM t1, t2"
+  },
+  {
+   "id": "C02",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C03",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C04",
+   "changes": true,
+   "new_output": "SELECT *, 7 FROM (SELECT 1 AS x) AS s CROSS JOIN (SELECT 2 AS y) AS q"
+  },
+  {
+   "id": "C05",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C06",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C07",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C08",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C09",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C10",
+   "changes": true,
+   "new_output": "SELECT *, 1 FROM TEST"
+  },
+  {
+   "id": "C11",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C12",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C13",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C14",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C15",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C16",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C17",
+   "changes": true,
+   "new_output": "SELECT *, 3 FROM \"A\" JOIN \"B\" ON 1 = 1"
+  },
+  {
+   "id": "C18",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C19",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C20",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C21",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C22",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C23",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C24",
+   "changes": false,
+   "new_output": null
+  }
+ ],
+ "receipt": {
+  "prompt_tokens": 10755,
+  "cached_tokens": 3584,
+  "completion_tokens": 2774,
+  "reasoning_tokens": 2080,
+  "label": "E_M11",
+  "rounds": 3,
+  "request_ids": [
+   "req_proxy_mxtnk9ef_io7bpx",
+   "req_proxy_mxtnkdnl_fj1c2b",
+   "req_proxy_mxtnkia7_4n4z5l"
+  ],
+  "request_id": "req_proxy_mxtnkia7_4n4z5l",
+  "total_s": 45.933,
+  "ttft_s": 3.337,
+  "est_cost_usd": 0.00214,
+  "done_seen": true,
+  "http_status": 200,
+  "finish_reason": "stop"
+ },
+ "receipts": [
+  {
+   "label": "E_M11_r0",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-M11",
+   "request_id": "req_proxy_mxtnk9ef_io7bpx",
+   "http_status": 200,
+   "prompt_tokens": 2124,
+   "cached_tokens": 0,
+   "completion_tokens": 255,
+   "reasoning_tokens": 140,
+   "ttfb_s": 0.744,
+   "ttft_s": 3.337,
+   "total_s": 5.59,
+   "est_cost_usd": 0.00034,
+   "done_seen": true,
+   "finish_reason": "tool_calls",
+   "error": null,
+   "request_bytes": 6138,
+   "started_at": "2026-12-19T00:02:02Z"
+  },
+  {
+   "label": "E_M11_r1",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-M11",
+   "request_id": "req_proxy_mxtnkdnl_fj1c2b",
+   "http_status": 200,
+   "prompt_tokens": 3622,
+   "cached_tokens": 0,
+   "completion_tokens": 318,
+   "reasoning_tokens": 166,
+   "ttfb_s": 0.62,
+   "ttft_s": 3.167,
+   "total_s": 5.823,
+   "est_cost_usd": 0.000521,
+   "done_seen": true,
+   "finish_reason": "tool_calls",
+   "error": null,
+   "request_bytes": 11248,
+   "started_at": "2026-12-19T00:02:07Z"
+  },
+  {
+   "label": "E_M11_r2",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-M11",
+   "request_id": "req_proxy_mxtnkia7_4n4z5l",
+   "http_status": 200,
+   "prompt_tokens": 5009,
+   "cached_tokens": 3584,
+   "completion_tokens": 2201,
+   "reasoning_tokens": 1774,
+   "ttfb_s": 0.804,
+   "ttft_s": 27.89,
+   "total_s": 34.52,
+   "est_cost_usd": 0.001279,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 16667,
+   "started_at": "2026-12-19T00:02:13Z"
+  }
+ ],
+ "ctx_meta": {
+  "tool_calls": 4,
+  "tool_context_tokens": 2309,
+  "trace": [
+   {
+    "tool": "grep_repo",
+    "args": {
+     "pattern": "selected_sources",
+     "max_results": 40
+    },
+    "out_chars": 3815
+   },
+   {
+    "tool": "grep_repo",
+    "args": {
+     "pattern": "_semi_anti_join_tables",
+     "max_results": 40
+    },
+    "out_chars": 682
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "path": "sqlglot/generators/exasol.py",
+     "start_line": 160,
+     "end_line": 215
+    },
+    "out_chars": 2187
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "path": "sqlglot/optimizer/scope.py",
+     "start_line": 450,
+     "end_line": 500
+    },
+    "out_chars": 2491
+   }
+  ]
+ },
+ "source": "bench_run",
+ "wall_s": 45.96,
+ "finished_at": "2026-12-19T00:02:48Z"
+}

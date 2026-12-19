@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/hero-observatory.jpg",
+        url: "/images/hero-prism.jpg",
         width: 1200,
         height: 630,
         alt: "PRECOG — Whole-compiler mental execution for sqlglot powered by SubQ Savant 1.4",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     title: "PRECOG — Compile nothing. Predict everything.",
     description:
       "99.0% F1 predicting 18,069 SQL outputs across 31 dialects in one 866K-token SubQ Savant 1.4 pass (+30.2 pts DEEP recall vs 128K Grep).",
-    images: ["/images/hero-observatory.jpg"],
+    images: ["/images/hero-prism.jpg"],
   },
 };
 
@@ -75,7 +75,7 @@ export default function RootLayout({
       lang="en"
       className={`${instrumentSerif.variable} ${interTight.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen antialiased">{children}</body>
+      <body className="min-h-screen antialiased bg-[#FAF9F6] text-[#09090B]">{children}</body>
     </html>
   );
 }

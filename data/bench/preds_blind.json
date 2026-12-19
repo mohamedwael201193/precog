@@ -1,0 +1,3099 @@
+{
+ "M01": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": "EXCEPTION: AttributeError"
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": "EXCEPTION: AttributeError"
+   },
+   {
+    "id": "C04",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": "EXCEPTION: AttributeError"
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": "EXCEPTION: AttributeError"
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": "EXCEPTION: AttributeError"
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": "EXCEPTION: AttributeError"
+   },
+   {
+    "id": "C10",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": "EXCEPTION: AttributeError"
+   },
+   {
+    "id": "C12",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": true,
+    "new_output": "EXCEPTION: AttributeError"
+   },
+   {
+    "id": "C14",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": "EXCEPTION: AttributeError"
+   },
+   {
+    "id": "C18",
+    "changes": true,
+    "new_output": "EXCEPTION: AttributeError"
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": "EXCEPTION: AttributeError"
+   },
+   {
+    "id": "C20",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": "EXCEPTION: AttributeError"
+   },
+   {
+    "id": "C23",
+    "changes": true,
+    "new_output": "EXCEPTION: AttributeError"
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": "EXCEPTION: AttributeError"
+   }
+  ],
+  "receipt": {
+   "label": "blind_M01",
+   "attempt": 1,
+   "reasoning_effort": "low",
+   "request_id": "req_proxy_mxtfd26w_x7fbts",
+   "http_status": 200,
+   "prompt_tokens": 1454,
+   "cached_tokens": 0,
+   "completion_tokens": 11907,
+   "reasoning_tokens": 11479,
+   "ttfb_s": 0.847,
+   "ttft_s": 116.794,
+   "total_s": 120.994,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 5106
+  },
+  "source": "phase_1.5b_gate_frozen"
+ },
+ "M02": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": false,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "blind_M02",
+   "attempt": 1,
+   "reasoning_effort": "low",
+   "request_id": "req_proxy_mxtfd25y_lnsv3s",
+   "http_status": 200,
+   "prompt_tokens": 1600,
+   "cached_tokens": 0,
+   "completion_tokens": 603,
+   "reasoning_tokens": 259,
+   "ttfb_s": 2.749,
+   "ttft_s": 8.074,
+   "total_s": 10.045,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 5276
+  },
+  "source": "phase_1.5b_gate_frozen"
+ },
+ "M03": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": false,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "blind_M03",
+   "attempt": 2,
+   "reasoning_effort": "low",
+   "request_id": "req_proxy_mxtfjssx_ujw7yy",
+   "http_status": 200,
+   "prompt_tokens": 1247,
+   "cached_tokens": 1152,
+   "completion_tokens": 9806,
+   "reasoning_tokens": 9462,
+   "ttfb_s": 0.964,
+   "ttft_s": 87.354,
+   "total_s": 90.292,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 4538
+  },
+  "source": "phase_1.5b_gate_frozen"
+ },
+ "M04": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": "EXCEPTION: ParseError"
+   },
+   {
+    "id": "C02",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": "EXCEPTION: ParseError"
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": "SELECT 1.2 AS e3_4"
+   },
+   {
+    "id": "C09",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": false,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "blind_M04",
+   "attempt": 1,
+   "reasoning_effort": "low",
+   "request_id": "req_proxy_mxtfd9ss_eb87ga",
+   "http_status": 200,
+   "prompt_tokens": 1979,
+   "cached_tokens": 0,
+   "completion_tokens": 21943,
+   "reasoning_tokens": 21577,
+   "ttfb_s": 1.057,
+   "ttft_s": 242.768,
+   "total_s": 244.588,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 6062
+  },
+  "source": "phase_1.5b_gate_frozen"
+ },
+ "M05": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": "TRUNC(TRY_CAST('2024-05-15' AS DATE), 'CC')"
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": "ROUND(CAST(TRY_CAST(x AS DOUBLE PRECISION) AS DECIMAL), 4)"
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": "TRY_CAST(x AS some_udt)"
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": "SELECT TRY_CAST(1 AS DOUBLE), TRY_CAST(1 AS DOUBLE)"
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": "TRUNC(TRY_CAST('2024-05-15' AS DATE), 'CC')"
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": "SELECT TRY_CAST(val AS JSON(col1.nested String, SKIP col2.nested))"
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": "CAST(DATE_TRUNC('MONTH', TRY_CAST('2024-05-09' AS DATE)) AS DATE)"
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": "TRY_CAST(pow(2, 32) AS UInt16)"
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": "TRY_CAST(123 AS VARCHAR)"
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": "TRY_CAST(1 AS INT)"
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": "TRY_CAST(x AS some_udt)"
+   },
+   {
+    "id": "C12",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": true,
+    "new_output": "DATE_TRUNC('WEEK', TRY_CAST('2024-05-15' AS DATE))"
+   },
+   {
+    "id": "C14",
+    "changes": true,
+    "new_output": "TRY_CAST(x AS DOUBLE)"
+   },
+   {
+    "id": "C15",
+    "changes": true,
+    "new_output": "TRY_CAST(x AS TIMETZ)"
+   },
+   {
+    "id": "C16",
+    "changes": true,
+    "new_output": "SELECT DATE_TRUNC('MONTH', TRY_CAST('2024-05-15' AS DATE))"
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": "TRY_CAST(TO_CHAR(x, 'Q') AS INT)"
+   },
+   {
+    "id": "C18",
+    "changes": true,
+    "new_output": "TRY_CAST(x AS DATETIME2(6))"
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": "TRY_CAST(x AS IMAGE)"
+   },
+   {
+    "id": "C20",
+    "changes": true,
+    "new_output": "DATETRUNC(MINUTE, TRY_CAST(x AS DATETIME2))"
+   },
+   {
+    "id": "C21",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": "DATE_TRUNC('YEAR', TRY_CAST(x AS DATE))"
+   },
+   {
+    "id": "C23",
+    "changes": true,
+    "new_output": "SAFE_CAST(x AS NUMERIC)"
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": "TRUNC(TRY_CAST('2024-05-15' AS DATE), 'IW')"
+   }
+  ],
+  "receipt": {
+   "label": "blind_M05",
+   "attempt": 1,
+   "reasoning_effort": "low",
+   "request_id": "req_proxy_mxtffnhl_9089rv",
+   "http_status": 200,
+   "prompt_tokens": 1334,
+   "cached_tokens": 0,
+   "completion_tokens": 26271,
+   "reasoning_tokens": 25600,
+   "ttfb_s": 15.586,
+   "ttft_s": 239.807,
+   "total_s": 243.019,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 4717
+  },
+  "source": "phase_1.5b_gate_frozen"
+ },
+ "M06": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": "EXCEPTION: TypeError"
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": "EXCEPTION: TypeError"
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": "EXCEPTION: TypeError"
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": "EXCEPTION: TypeError"
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": "EXCEPTION: TypeError"
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": "EXCEPTION: TypeError"
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": "EXCEPTION: TypeError"
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": "EXCEPTION: TypeError"
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": "EXCEPTION: TypeError"
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": "EXCEPTION: TypeError"
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": "EXCEPTION: TypeError"
+   },
+   {
+    "id": "C12",
+    "changes": true,
+    "new_output": "EXCEPTION: TypeError"
+   },
+   {
+    "id": "C13",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": true,
+    "new_output": "EXCEPTION: TypeError"
+   },
+   {
+    "id": "C15",
+    "changes": true,
+    "new_output": "EXCEPTION: TypeError"
+   },
+   {
+    "id": "C16",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": "EXCEPTION: TypeError"
+   },
+   {
+    "id": "C18",
+    "changes": true,
+    "new_output": "EXCEPTION: TypeError"
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": "EXCEPTION: TypeError"
+   },
+   {
+    "id": "C20",
+    "changes": true,
+    "new_output": "EXCEPTION: TypeError"
+   },
+   {
+    "id": "C21",
+    "changes": true,
+    "new_output": "EXCEPTION: TypeError"
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": "EXCEPTION: TypeError"
+   },
+   {
+    "id": "C23",
+    "changes": true,
+    "new_output": "EXCEPTION: TypeError"
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": "EXCEPTION: TypeError"
+   }
+  ],
+  "receipt": {
+   "label": "blind_M06",
+   "attempt": 2,
+   "reasoning_effort": "low",
+   "request_id": "req_proxy_mxtfoj5f_eyftol",
+   "http_status": 200,
+   "prompt_tokens": 1991,
+   "cached_tokens": 256,
+   "completion_tokens": 22859,
+   "reasoning_tokens": 22405,
+   "ttfb_s": 0.814,
+   "ttft_s": 200.471,
+   "total_s": 203.749,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 6485
+  },
+  "source": "phase_1.5b_gate_frozen"
+ },
+ "M07": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": "WITH RECURSIVE search_graph(id, link, data, depth) AS (SELECT g.id, g.link, g.data, 1 FROM graph AS g UNION ALL SELECT g.id, g.link, g.data, sg.depth + 1 FROM graph AS g, search_graph AS sg WHERE g.id = sg.link) SEARCH CYCLE FIRST BY id SET is_cycle TO 'Y' DEFAULT 'N' USING path SELECT * FROM search_graph"
+   },
+   {
+    "id": "C03",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": "WITH dup_hiredate(eid, emp_last, mgr_id, reportLevel, hire_date, job_id) AS (SELECT employee_id, last_name, manager_id, 0 AS reportLevel, hire_date, job_id FROM employees WHERE manager_id IS NULL UNION ALL SELECT e.employee_id, e.last_name, e.manager_id, r.reportLevel + 1 AS reportLevel, e.hire_date, e.job_id FROM dup_hiredate r, employees e WHERE r.eid = e.manager_id) SEARCH CYCLE FIRST BY hire_date SET is_cycle TO 'Y' DEFAULT 'N' SELECT LPAD(' ', 2 * reportLevel) || emp_last AS emp_name, eid, mgr_id, hire_date, job_id, is_cycle FROM dup_hiredate"
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": "WITH RECURSIVE search_tree(id, link, data) AS (SELECT t.id, t.link, t.data FROM tree AS t UNION ALL SELECT t.id, t.link, t.data FROM tree AS t, search_tree AS st WHERE t.id = st.link) DEPTH id SET ordercol SELECT * FROM search_tree ORDER BY ordercol"
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": "WITH RECURSIVE search_graph(id, link, data, depth) AS (SELECT g.id, g.link, g.data, 1 FROM graph AS g UNION ALL SELECT g.id, g.link, g.data, sg.depth + 1 FROM graph AS g, search_graph AS sg WHERE g.id = sg.link) DEPTH id SET ordercol SEARCH CYCLE FIRST BY id SET is_cycle USING path SELECT * FROM search_graph ORDER BY ordercol"
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": "WITH dup_hiredate(eid, emp_last, mgr_id, reportLevel, hire_date, job_id) AS (SELECT employee_id, last_name, manager_id, 0 AS reportLevel, hire_date, job_id FROM employees WHERE manager_id IS NULL UNION ALL SELECT e.employee_id, e.last_name, e.manager_id, r.reportLevel + 1 AS reportLevel, e.hire_date, e.job_id FROM dup_hiredate r, employees e WHERE r.eid = e.manager_id) DEPTH hire_date SET order1 SEARCH CYCLE FIRST BY hire_date SET is_cycle TO 'Y' DEFAULT 'N' SELECT LPAD(' ', 2 * reportLevel) || emp_last AS emp_name, eid, mgr_id, hire_date, job_id, is_cycle FROM dup_hiredate ORDER BY order1"
+   },
+   {
+    "id": "C10",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": true,
+    "new_output": "WITH RECURSIVE search_tree(id, link, data) AS (SELECT t.id, t.link, t.data FROM tree AS t UNION ALL SELECT t.id, t.link, t.data FROM tree AS t, search_tree AS st WHERE t.id = st.link) BREADTH id SET ordercol SELECT * FROM search_tree ORDER BY ordercol"
+   },
+   {
+    "id": "C16",
+    "changes": true,
+    "new_output": "WITH dup_hiredate(eid, emp_last, mgr_id, reportLevel, hire_date, job_id) AS (SELECT employee_id, last_name, manager_id, 0 AS reportLevel, hire_date, job_id FROM employees WHERE manager_id IS NULL UNION ALL SELECT e.employee_id, e.last_name, e.manager_id, r.reportLevel + 1 AS reportLevel, e.hire_date, e.job_id FROM dup_hiredate r, employees e WHERE r.eid = e.manager_id) DEPTH hire_date SET order1 SELECT LPAD(' ', 2 * reportLevel) || emp_last AS emp_name, eid, mgr_id, hire_date, job_id FROM dup_hiredate ORDER BY order1"
+   },
+   {
+    "id": "C17",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": "WITH RECURSIVE search_graph(id, link, data, depth) AS (SELECT g.id, g.link, g.data, 1 FROM graph AS g UNION ALL SELECT g.id, g.link, g.data, sg.depth + 1 FROM graph AS g, search_graph AS sg WHERE g.id = sg.link) SEARCH CYCLE FIRST BY id SET is_cycle USING path SELECT * FROM search_graph"
+   }
+  ],
+  "receipt": {
+   "label": "blind_M07",
+   "attempt": 1,
+   "reasoning_effort": "low",
+   "request_id": "req_proxy_mxtfkv1n_1v7n1w",
+   "http_status": 200,
+   "prompt_tokens": 3290,
+   "cached_tokens": 0,
+   "completion_tokens": 11826,
+   "reasoning_tokens": 10563,
+   "ttfb_s": 1.195,
+   "ttft_s": 108.177,
+   "total_s": 115.73,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 11578
+  },
+  "source": "phase_1.5b_gate_frozen"
+ },
+ "M08": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": "SELECT n, source, inter FROM (SELECT toFloat32(number % 10) AS n, 'original' AS source, number AS inter FROM numbers(10) WHERE number % 3 = 1) ORDER BY n WITH FILL FROM 0 TO 5.51 STEP 0.5 INTERPOLATE ()"
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": "SELECT CAST(1730098800 AS DateTime64) AS DATETIME, 'test' AS interp ORDER BY DATETIME WITH FILL FROM toDateTime64(1730098800, 3) - INTERVAL '7' HOUR TO toDateTime64(1730185140, 3) - INTERVAL '7' HOUR STEP toIntervalSecond(900) INTERPOLATE ()"
+   },
+   {
+    "id": "C06",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": false,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "blind_M08",
+   "attempt": 1,
+   "reasoning_effort": "low",
+   "request_id": "req_proxy_mxtflqav_xvt66a",
+   "http_status": 200,
+   "prompt_tokens": 1945,
+   "cached_tokens": 256,
+   "completion_tokens": 3290,
+   "reasoning_tokens": 2797,
+   "ttfb_s": 0.991,
+   "ttft_s": 30.151,
+   "total_s": 35.214,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 6734
+  },
+  "source": "phase_1.5b_gate_frozen"
+ },
+ "M10": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": "EXCEPTION: ParseError"
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": "EXCEPTION: ParseError"
+   },
+   {
+    "id": "C04",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": "EXCEPTION: ParseError"
+   },
+   {
+    "id": "C06",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": "EXCEPTION: ParseError"
+   },
+   {
+    "id": "C08",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": "EXCEPTION: ParseError"
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": "EXCEPTION: ParseError"
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": "EXCEPTION: ParseError"
+   },
+   {
+    "id": "C12",
+    "changes": true,
+    "new_output": "EXCEPTION: ParseError"
+   },
+   {
+    "id": "C13",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": true,
+    "new_output": "EXCEPTION: ParseError"
+   },
+   {
+    "id": "C15",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": "EXCEPTION: ParseError"
+   },
+   {
+    "id": "C23",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": false,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "blind_M10",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": null,
+   "request_id": "req_proxy_mxtkeg2y_9a5wgq",
+   "http_status": 200,
+   "prompt_tokens": 1583,
+   "cached_tokens": 1536,
+   "completion_tokens": 7894,
+   "reasoning_tokens": 7490,
+   "ttfb_s": 1.362,
+   "ttft_s": 88.355,
+   "total_s": 90.087,
+   "est_cost_usd": 0.003967,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 5976,
+   "started_at": "2026-12-18T22:33:32Z"
+  },
+  "receipts": [
+   {
+    "label": "blind_M10",
+    "attempt": 1,
+    "model": "subq-savant-1.4",
+    "reasoning_effort": "low",
+    "session_id": null,
+    "request_id": "req_proxy_mxtkeg2y_9a5wgq",
+    "http_status": 200,
+    "prompt_tokens": 1583,
+    "cached_tokens": 1536,
+    "completion_tokens": 7894,
+    "reasoning_tokens": 7490,
+    "ttfb_s": 1.362,
+    "ttft_s": 88.355,
+    "total_s": 90.087,
+    "est_cost_usd": 0.003967,
+    "done_seen": true,
+    "finish_reason": "stop",
+    "error": null,
+    "request_bytes": 5976,
+    "started_at": "2026-12-18T22:33:32Z"
+   }
+  ],
+  "ctx_meta": {
+   "repo_tokens": 0
+  },
+  "source": "bench_run",
+  "wall_s": 90.09,
+  "finished_at": "2026-12-18T22:35:02Z"
+ },
+ "M12": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": false,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "blind_M12",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": null,
+   "request_id": "req_proxy_mxtkgdpu_k8t356",
+   "http_status": 200,
+   "prompt_tokens": 2272,
+   "cached_tokens": 256,
+   "completion_tokens": 1591,
+   "reasoning_tokens": 1247,
+   "ttfb_s": 0.84,
+   "ttft_s": 13.101,
+   "total_s": 16.048,
+   "est_cost_usd": 0.001,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 6898,
+   "started_at": "2026-12-18T22:35:02Z"
+  },
+  "receipts": [
+   {
+    "label": "blind_M12",
+    "attempt": 1,
+    "model": "subq-savant-1.4",
+    "reasoning_effort": "low",
+    "session_id": null,
+    "request_id": "req_proxy_mxtkgdpu_k8t356",
+    "http_status": 200,
+    "prompt_tokens": 2272,
+    "cached_tokens": 256,
+    "completion_tokens": 1591,
+    "reasoning_tokens": 1247,
+    "ttfb_s": 0.84,
+    "ttft_s": 13.101,
+    "total_s": 16.048,
+    "est_cost_usd": 0.001,
+    "done_seen": true,
+    "finish_reason": "stop",
+    "error": null,
+    "request_bytes": 6898,
+    "started_at": "2026-12-18T22:35:02Z"
+   }
+  ],
+  "ctx_meta": {
+   "repo_tokens": 0
+  },
+  "source": "bench_run",
+  "wall_s": 16.05,
+  "finished_at": "2026-12-18T22:35:18Z"
+ },
+ "M09": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": "EXCEPTION: IndexError"
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": "EXCEPTION: IndexError"
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": "EXCEPTION: IndexError"
+   },
+   {
+    "id": "C06",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": "EXCEPTION: IndexError"
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": "EXCEPTION: IndexError"
+   },
+   {
+    "id": "C10",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": "EXCEPTION: IndexError"
+   }
+  ],
+  "receipt": {
+   "label": "blind_M09",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": null,
+   "request_id": "req_proxy_mxtkeg6t_cx3onm",
+   "http_status": 200,
+   "prompt_tokens": 1933,
+   "cached_tokens": 256,
+   "completion_tokens": 9663,
+   "reasoning_tokens": 9283,
+   "ttfb_s": 0.764,
+   "ttft_s": 113.263,
+   "total_s": 117.064,
+   "est_cost_usd": 0.005002,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 6755,
+   "started_at": "2026-12-18T22:33:32Z"
+  },
+  "receipts": [
+   {
+    "label": "blind_M09",
+    "attempt": 1,
+    "model": "subq-savant-1.4",
+    "reasoning_effort": "low",
+    "session_id": null,
+    "request_id": "req_proxy_mxtkeg6t_cx3onm",
+    "http_status": 200,
+    "prompt_tokens": 1933,
+    "cached_tokens": 256,
+    "completion_tokens": 9663,
+    "reasoning_tokens": 9283,
+    "ttfb_s": 0.764,
+    "ttft_s": 113.263,
+    "total_s": 117.064,
+    "est_cost_usd": 0.005002,
+    "done_seen": true,
+    "finish_reason": "stop",
+    "error": null,
+    "request_bytes": 6755,
+    "started_at": "2026-12-18T22:33:32Z"
+   }
+  ],
+  "ctx_meta": {
+   "repo_tokens": 0
+  },
+  "source": "bench_run",
+  "wall_s": 117.06,
+  "finished_at": "2026-12-18T22:35:29Z"
+ },
+ "R01": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": true,
+    "new_output": "SELECT CAST('2022-01-01' AS DATETIME)"
+   },
+   {
+    "id": "C17",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": "SELECT CAST('2022-01-01 01:02:03.123456' AS DATETIME)"
+   },
+   {
+    "id": "C20",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": false,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "blind_R01",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": null,
+   "request_id": "req_proxy_mxtkgygy_01qod2",
+   "http_status": 200,
+   "prompt_tokens": 2565,
+   "cached_tokens": 0,
+   "completion_tokens": 10041,
+   "reasoning_tokens": 9660,
+   "ttfb_s": 1.745,
+   "ttft_s": 92.966,
+   "total_s": 95.915,
+   "est_cost_usd": 0.005277,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 8036,
+   "started_at": "2026-12-18T22:35:29Z"
+  },
+  "receipts": [
+   {
+    "label": "blind_R01",
+    "attempt": 1,
+    "model": "subq-savant-1.4",
+    "reasoning_effort": "low",
+    "session_id": null,
+    "request_id": "req_proxy_mxtkgygy_01qod2",
+    "http_status": 200,
+    "prompt_tokens": 2565,
+    "cached_tokens": 0,
+    "completion_tokens": 10041,
+    "reasoning_tokens": 9660,
+    "ttfb_s": 1.745,
+    "ttft_s": 92.966,
+    "total_s": 95.915,
+    "est_cost_usd": 0.005277,
+    "done_seen": true,
+    "finish_reason": "stop",
+    "error": null,
+    "request_bytes": 8036,
+    "started_at": "2026-12-18T22:35:29Z"
+   }
+  ],
+  "ctx_meta": {
+   "repo_tokens": 0
+  },
+  "source": "bench_run",
+  "wall_s": 95.92,
+  "finished_at": "2026-12-18T22:37:05Z"
+ },
+ "R02": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": "SELECT TIMESTAMPDIFF(MONTH, CAST('2021-12-29' AS DATE), CAST('2022-01-01' AS DATE))"
+   },
+   {
+    "id": "C06",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": "DATE_DIFF('DAY', a, b)"
+   },
+   {
+    "id": "C12",
+    "changes": true,
+    "new_output": "SELECT TIMESTAMPDIFF(MONTH, CAST('2021-12-29' AS DATE), CAST('2022-01-01' AS DATE))"
+   },
+   {
+    "id": "C13",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": "SELECT TIMESTAMPDIFF(MONTH, CAST('2021-12-29' AS DATE), CAST('2022-01-01' AS DATE))"
+   },
+   {
+    "id": "C20",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": "SELECT TIMESTAMPDIFF(MONTH, CAST('2021-12-29' AS DATE), CAST('2022-01-01' AS DATE))"
+   }
+  ],
+  "receipt": {
+   "label": "blind_R02",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": null,
+   "request_id": "req_proxy_mxtkj0hp_kn9xjc",
+   "http_status": 200,
+   "prompt_tokens": 2419,
+   "cached_tokens": 0,
+   "completion_tokens": 5232,
+   "reasoning_tokens": 4738,
+   "ttfb_s": 2.408,
+   "ttft_s": 70.682,
+   "total_s": 74.208,
+   "est_cost_usd": 0.002858,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 7515,
+   "started_at": "2026-12-18T22:37:05Z"
+  },
+  "receipts": [
+   {
+    "label": "blind_R02",
+    "attempt": 1,
+    "model": "subq-savant-1.4",
+    "reasoning_effort": "low",
+    "session_id": null,
+    "request_id": "req_proxy_mxtkj0hp_kn9xjc",
+    "http_status": 200,
+    "prompt_tokens": 2419,
+    "cached_tokens": 0,
+    "completion_tokens": 5232,
+    "reasoning_tokens": 4738,
+    "ttfb_s": 2.408,
+    "ttft_s": 70.682,
+    "total_s": 74.208,
+    "est_cost_usd": 0.002858,
+    "done_seen": true,
+    "finish_reason": "stop",
+    "error": null,
+    "request_bytes": 7515,
+    "started_at": "2026-12-18T22:37:05Z"
+   }
+  ],
+  "ctx_meta": {
+   "repo_tokens": 0
+  },
+  "source": "bench_run",
+  "wall_s": 74.21,
+  "finished_at": "2026-12-18T22:38:19Z"
+ },
+ "M13": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": false,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "blind_M13",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": null,
+   "request_id": "req_proxy_mxtkgq3z_ad7u9s",
+   "http_status": 200,
+   "prompt_tokens": 1925,
+   "cached_tokens": 0,
+   "completion_tokens": 25071,
+   "reasoning_tokens": 24727,
+   "ttfb_s": 0.872,
+   "ttft_s": 274.408,
+   "total_s": 277.446,
+   "est_cost_usd": 0.012728,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 6284,
+   "started_at": "2026-12-18T22:35:18Z"
+  },
+  "receipts": [
+   {
+    "label": "blind_M13",
+    "attempt": 1,
+    "model": "subq-savant-1.4",
+    "reasoning_effort": "low",
+    "session_id": null,
+    "request_id": "req_proxy_mxtkgq3z_ad7u9s",
+    "http_status": 200,
+    "prompt_tokens": 1925,
+    "cached_tokens": 0,
+    "completion_tokens": 25071,
+    "reasoning_tokens": 24727,
+    "ttfb_s": 0.872,
+    "ttft_s": 274.408,
+    "total_s": 277.446,
+    "est_cost_usd": 0.012728,
+    "done_seen": true,
+    "finish_reason": "stop",
+    "error": null,
+    "request_bytes": 6284,
+    "started_at": "2026-12-18T22:35:18Z"
+   }
+  ],
+  "ctx_meta": {
+   "repo_tokens": 0
+  },
+  "source": "bench_run",
+  "wall_s": 277.45,
+  "finished_at": "2026-12-18T22:39:55Z"
+ },
+ "R04": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": "SELECT EXTRACT('month' FROM DATE('2024-03-05'))"
+   },
+   {
+    "id": "C02",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": "SELECT EXTRACT(DAYOFYEAR FROM DATE('2024-03-31'))"
+   },
+   {
+    "id": "C04",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": "SELECT EXTRACT(YEAR FROM DATE('2024-03-05'))"
+   },
+   {
+    "id": "C06",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": "SELECT EXTRACT(MONTH FROM DATE('2024-03-05'))"
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": "SELECT EXTRACT(DAY FROM DATE('2024-03-05'))"
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": "SELECT EXTRACT('year' FROM DATE('2024-03-05'))"
+   },
+   {
+    "id": "C12",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": "SELECT EXTRACT(DOY FROM DATE('2024-03-31'))"
+   },
+   {
+    "id": "C18",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": true,
+    "new_output": "SELECT EXTRACT('day' FROM DATE('2024-03-05'))"
+   },
+   {
+    "id": "C21",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": true,
+    "new_output": "SELECT EXTRACT(QUARTER FROM DATE('2024-04-01'))"
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": "SELECT EXTRACT(YEAR FROM DATE(d)) FROM t"
+   }
+  ],
+  "receipt": {
+   "label": "blind_R04",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": null,
+   "request_id": "req_proxy_mxtkmo4g_bs149m",
+   "http_status": 200,
+   "prompt_tokens": 1951,
+   "cached_tokens": 0,
+   "completion_tokens": 6948,
+   "reasoning_tokens": 6448,
+   "ttfb_s": 1.338,
+   "ttft_s": 55.281,
+   "total_s": 57.248,
+   "est_cost_usd": 0.003669,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 7015,
+   "started_at": "2026-12-18T22:39:55Z"
+  },
+  "receipts": [
+   {
+    "label": "blind_R04",
+    "attempt": 1,
+    "model": "subq-savant-1.4",
+    "reasoning_effort": "low",
+    "session_id": null,
+    "request_id": "req_proxy_mxtkmo4g_bs149m",
+    "http_status": 200,
+    "prompt_tokens": 1951,
+    "cached_tokens": 0,
+    "completion_tokens": 6948,
+    "reasoning_tokens": 6448,
+    "ttfb_s": 1.338,
+    "ttft_s": 55.281,
+    "total_s": 57.248,
+    "est_cost_usd": 0.003669,
+    "done_seen": true,
+    "finish_reason": "stop",
+    "error": null,
+    "request_bytes": 7015,
+    "started_at": "2026-12-18T22:39:55Z"
+   }
+  ],
+  "ctx_meta": {
+   "repo_tokens": 0
+  },
+  "source": "bench_run",
+  "wall_s": 57.25,
+  "finished_at": "2026-12-18T22:40:53Z"
+ },
+ "R03": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": "SELECT STRUCT(1 AS x, 2 AS y)"
+   },
+   {
+    "id": "C03",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": "SELECT STRUCT(1 AS x, 2 AS y)"
+   },
+   {
+    "id": "C05",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": true,
+    "new_output": "SELECT STRUCT(1, 2)"
+   },
+   {
+    "id": "C15",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": false,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "blind_R03",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": null,
+   "request_id": "req_proxy_mxtkklrb_9017ss",
+   "http_status": 200,
+   "prompt_tokens": 1777,
+   "cached_tokens": 0,
+   "completion_tokens": 16612,
+   "reasoning_tokens": 16239,
+   "ttfb_s": 2.134,
+   "ttft_s": 191.136,
+   "total_s": 192.572,
+   "est_cost_usd": 0.008484,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 6310,
+   "started_at": "2026-12-18T22:38:19Z"
+  },
+  "receipts": [
+   {
+    "label": "blind_R03",
+    "attempt": 1,
+    "model": "subq-savant-1.4",
+    "reasoning_effort": "low",
+    "session_id": null,
+    "request_id": "req_proxy_mxtkklrb_9017ss",
+    "http_status": 200,
+    "prompt_tokens": 1777,
+    "cached_tokens": 0,
+    "completion_tokens": 16612,
+    "reasoning_tokens": 16239,
+    "ttfb_s": 2.134,
+    "ttft_s": 191.136,
+    "total_s": 192.572,
+    "est_cost_usd": 0.008484,
+    "done_seen": true,
+    "finish_reason": "stop",
+    "error": null,
+    "request_bytes": 6310,
+    "started_at": "2026-12-18T22:38:19Z"
+   }
+  ],
+  "ctx_meta": {
+   "repo_tokens": 0
+  },
+  "source": "bench_run",
+  "wall_s": 192.57,
+  "finished_at": "2026-12-18T22:41:32Z"
+ },
+ "R05": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": "SHA1(x)"
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": "SELECT LOWER(TO_HEX(SHA256(x)))"
+   },
+   {
+    "id": "C03",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": "LOWER(TO_HEX(MD5(x)))"
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": "SELECT LOWER(TO_HEX(SHA512(x)))"
+   },
+   {
+    "id": "C08",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": "LOWER(TO_HEX(SHA256(x)))"
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": "SHA1(x)"
+   },
+   {
+    "id": "C12",
+    "changes": true,
+    "new_output": "LOWER(TO_HEX(SHA256(x)))"
+   },
+   {
+    "id": "C13",
+    "changes": true,
+    "new_output": "SELECT LOWER(TO_HEX(SHA512(x)))"
+   },
+   {
+    "id": "C14",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": true,
+    "new_output": "SELECT LOWER(TO_HEX(SHA256(x)))"
+   },
+   {
+    "id": "C16",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": "SELECT LOWER(TO_HEX(MD5(name))) FROM t"
+   },
+   {
+    "id": "C18",
+    "changes": true,
+    "new_output": "LOWER(TO_HEX(SHA512(x)))"
+   },
+   {
+    "id": "C19",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": true,
+    "new_output": "LOWER(TO_HEX(SHA512(x)))"
+   },
+   {
+    "id": "C21",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": "LOWER(TO_HEX(MD5(TO_UTF8((CAST('abc' AS CHAR(3)))))))"
+   },
+   {
+    "id": "C23",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": "LOWER(TO_HEX(MD5(x)))"
+   }
+  ],
+  "receipt": {
+   "label": "blind_R05",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": null,
+   "request_id": "req_proxy_mxtknwdo_hgovar",
+   "http_status": 200,
+   "prompt_tokens": 2361,
+   "cached_tokens": 0,
+   "completion_tokens": 14908,
+   "reasoning_tokens": 14405,
+   "ttfb_s": 1.167,
+   "ttft_s": 132.064,
+   "total_s": 133.993,
+   "est_cost_usd": 0.00769,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 8291,
+   "started_at": "2026-12-18T22:40:53Z"
+  },
+  "receipts": [
+   {
+    "label": "blind_R05",
+    "attempt": 1,
+    "model": "subq-savant-1.4",
+    "reasoning_effort": "low",
+    "session_id": null,
+    "request_id": "req_proxy_mxtknwdo_hgovar",
+    "http_status": 200,
+    "prompt_tokens": 2361,
+    "cached_tokens": 0,
+    "completion_tokens": 14908,
+    "reasoning_tokens": 14405,
+    "ttfb_s": 1.167,
+    "ttft_s": 132.064,
+    "total_s": 133.993,
+    "est_cost_usd": 0.00769,
+    "done_seen": true,
+    "finish_reason": "stop",
+    "error": null,
+    "request_bytes": 8291,
+    "started_at": "2026-12-18T22:40:53Z"
+   }
+  ],
+  "ctx_meta": {
+   "repo_tokens": 0
+  },
+  "source": "bench_run",
+  "wall_s": 133.99,
+  "finished_at": "2026-12-18T22:43:07Z"
+ },
+ "R06": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": "EXCEPTION: TokenError"
+   },
+   {
+    "id": "C09",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": "EXCEPTION: TokenError"
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": "EXCEPTION: TokenError"
+   },
+   {
+    "id": "C12",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": true,
+    "new_output": "EXCEPTION: TokenError"
+   },
+   {
+    "id": "C17",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": false,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "blind_R06",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": null,
+   "request_id": "req_proxy_mxtkoqf4_tz5geb",
+   "http_status": 200,
+   "prompt_tokens": 3218,
+   "cached_tokens": 0,
+   "completion_tokens": 19658,
+   "reasoning_tokens": 19290,
+   "ttfb_s": 1.159,
+   "ttft_s": 285.968,
+   "total_s": 285.969,
+   "est_cost_usd": 0.010151,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 11809,
+   "started_at": "2026-12-18T22:41:32Z"
+  },
+  "receipts": [
+   {
+    "label": "blind_R06",
+    "attempt": 1,
+    "model": "subq-savant-1.4",
+    "reasoning_effort": "low",
+    "session_id": null,
+    "request_id": "req_proxy_mxtkoqf4_tz5geb",
+    "http_status": 200,
+    "prompt_tokens": 3218,
+    "cached_tokens": 0,
+    "completion_tokens": 19658,
+    "reasoning_tokens": 19290,
+    "ttfb_s": 1.159,
+    "ttft_s": 285.968,
+    "total_s": 285.969,
+    "est_cost_usd": 0.010151,
+    "done_seen": true,
+    "finish_reason": "stop",
+    "error": null,
+    "request_bytes": 11809,
+    "started_at": "2026-12-18T22:41:32Z"
+   }
+  ],
+  "ctx_meta": {
+   "repo_tokens": 0
+  },
+  "source": "bench_run",
+  "wall_s": 285.97,
+  "finished_at": "2026-12-18T22:46:18Z"
+ },
+ "M11": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": "WITH t1 AS (SELECT 1 AS c1), t2 AS (SELECT 2 AS c2) SELECT *, 3 FROM t1, t2"
+   },
+   {
+    "id": "C02",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": "SELECT *, 7 FROM (SELECT 1 AS x) AS s CROSS JOIN (SELECT 2 AS y) AS q"
+   },
+   {
+    "id": "C05",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": "SELECT *, 1 FROM TEST"
+   },
+   {
+    "id": "C11",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": "SELECT *, 3 FROM \"A\" JOIN \"B\" ON 1 = 1"
+   },
+   {
+    "id": "C18",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": false,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": false,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "blind_M11",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": null,
+   "request_id": "req_proxy_mxtnvtr8_ysxckf",
+   "http_status": 200,
+   "prompt_tokens": 1674,
+   "cached_tokens": 0,
+   "completion_tokens": 27060,
+   "reasoning_tokens": 26633,
+   "ttfb_s": 0.755,
+   "ttft_s": 415.865,
+   "total_s": 415.87,
+   "est_cost_usd": 0.013697,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 5638,
+   "started_at": "2026-12-19T00:11:01Z"
+  },
+  "receipts": [
+   {
+    "label": "blind_M11",
+    "attempt": 1,
+    "model": "subq-savant-1.4",
+    "reasoning_effort": "low",
+    "session_id": null,
+    "request_id": "req_proxy_mxtnvtr8_ysxckf",
+    "http_status": 200,
+    "prompt_tokens": 1674,
+    "cached_tokens": 0,
+    "completion_tokens": 27060,
+    "reasoning_tokens": 26633,
+    "ttfb_s": 0.755,
+    "ttft_s": 415.865,
+    "total_s": 415.87,
+    "est_cost_usd": 0.013697,
+    "done_seen": true,
+    "finish_reason": "stop",
+    "error": null,
+    "request_bytes": 5638,
+    "started_at": "2026-12-19T00:11:01Z"
+   }
+  ],
+  "ctx_meta": {
+   "repo_tokens": 0
+  },
+  "source": "bench_run"
+ }
+}

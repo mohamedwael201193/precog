@@ -1,0 +1,2557 @@
+{
+ "M01": {
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "cov_M01",
+   "total_s": 0.0,
+   "prompt_tokens": 0,
+   "cached_tokens": 0
+  },
+  "source": "phase_1.5b_gate_frozen"
+ },
+ "M02": {
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "cov_M02",
+   "total_s": 0.0,
+   "prompt_tokens": 0,
+   "cached_tokens": 0
+  },
+  "source": "phase_1.5b_gate_frozen"
+ },
+ "M03": {
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "cov_M03",
+   "total_s": 0.0,
+   "prompt_tokens": 0,
+   "cached_tokens": 0
+  },
+  "source": "phase_1.5b_gate_frozen"
+ },
+ "M04": {
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "cov_M04",
+   "total_s": 0.0,
+   "prompt_tokens": 0,
+   "cached_tokens": 0
+  },
+  "source": "phase_1.5b_gate_frozen"
+ },
+ "M05": {
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "cov_M05",
+   "total_s": 0.0,
+   "prompt_tokens": 0,
+   "cached_tokens": 0
+  },
+  "source": "phase_1.5b_gate_frozen"
+ },
+ "M06": {
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "cov_M06",
+   "total_s": 0.0,
+   "prompt_tokens": 0,
+   "cached_tokens": 0
+  },
+  "source": "phase_1.5b_gate_frozen"
+ },
+ "M07": {
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "cov_M07",
+   "total_s": 0.0,
+   "prompt_tokens": 0,
+   "cached_tokens": 0
+  },
+  "source": "phase_1.5b_gate_frozen"
+ },
+ "M08": {
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "cov_M08",
+   "total_s": 0.0,
+   "prompt_tokens": 0,
+   "cached_tokens": 0
+  },
+  "source": "phase_1.5b_gate_frozen"
+ },
+ "M09": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "cov_M09",
+   "total_s": 0.0,
+   "prompt_tokens": 0,
+   "cached_tokens": 0,
+   "est_cost_usd": 0.0
+  },
+  "receipts": [],
+  "ctx_meta": {
+   "deterministic": true
+  },
+  "source": "bench_run"
+ },
+ "M10": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "cov_M10",
+   "total_s": 0.0,
+   "prompt_tokens": 0,
+   "cached_tokens": 0,
+   "est_cost_usd": 0.0
+  },
+  "receipts": [],
+  "ctx_meta": {
+   "deterministic": true
+  },
+  "source": "bench_run"
+ },
+ "M11": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "cov_M11",
+   "total_s": 0.0,
+   "prompt_tokens": 0,
+   "cached_tokens": 0,
+   "est_cost_usd": 0.0
+  },
+  "receipts": [],
+  "ctx_meta": {
+   "deterministic": true
+  },
+  "source": "bench_run"
+ },
+ "M12": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "cov_M12",
+   "total_s": 0.0,
+   "prompt_tokens": 0,
+   "cached_tokens": 0,
+   "est_cost_usd": 0.0
+  },
+  "receipts": [],
+  "ctx_meta": {
+   "deterministic": true
+  },
+  "source": "bench_run"
+ },
+ "M13": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "cov_M13",
+   "total_s": 0.0,
+   "prompt_tokens": 0,
+   "cached_tokens": 0,
+   "est_cost_usd": 0.0
+  },
+  "receipts": [],
+  "ctx_meta": {
+   "deterministic": true
+  },
+  "source": "bench_run"
+ },
+ "R01": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "cov_R01",
+   "total_s": 0.0,
+   "prompt_tokens": 0,
+   "cached_tokens": 0,
+   "est_cost_usd": 0.0
+  },
+  "receipts": [],
+  "ctx_meta": {
+   "deterministic": true
+  },
+  "source": "bench_run"
+ },
+ "R02": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "cov_R02",
+   "total_s": 0.0,
+   "prompt_tokens": 0,
+   "cached_tokens": 0,
+   "est_cost_usd": 0.0
+  },
+  "receipts": [],
+  "ctx_meta": {
+   "deterministic": true
+  },
+  "source": "bench_run"
+ },
+ "R03": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "cov_R03",
+   "total_s": 0.0,
+   "prompt_tokens": 0,
+   "cached_tokens": 0,
+   "est_cost_usd": 0.0
+  },
+  "receipts": [],
+  "ctx_meta": {
+   "deterministic": true
+  },
+  "source": "bench_run"
+ },
+ "R04": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "cov_R04",
+   "total_s": 0.0,
+   "prompt_tokens": 0,
+   "cached_tokens": 0,
+   "est_cost_usd": 0.0
+  },
+  "receipts": [],
+  "ctx_meta": {
+   "deterministic": true
+  },
+  "source": "bench_run"
+ },
+ "R05": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "cov_R05",
+   "total_s": 0.0,
+   "prompt_tokens": 0,
+   "cached_tokens": 0,
+   "est_cost_usd": 0.0
+  },
+  "receipts": [],
+  "ctx_meta": {
+   "deterministic": true
+  },
+  "source": "bench_run"
+ },
+ "R06": {
+  "ok": true,
+  "predictions": [
+   {
+    "id": "C01",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C02",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C03",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C04",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C05",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C06",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C07",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C08",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C09",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C10",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C11",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C12",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C13",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C14",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C15",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C16",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C17",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C18",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C19",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C20",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C21",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C22",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C23",
+    "changes": true,
+    "new_output": null
+   },
+   {
+    "id": "C24",
+    "changes": true,
+    "new_output": null
+   }
+  ],
+  "receipt": {
+   "label": "cov_R06",
+   "total_s": 0.0,
+   "prompt_tokens": 0,
+   "cached_tokens": 0,
+   "est_cost_usd": 0.0
+  },
+  "receipts": [],
+  "ctx_meta": {
+   "deterministic": true
+  },
+  "source": "bench_run"
+ }
+}

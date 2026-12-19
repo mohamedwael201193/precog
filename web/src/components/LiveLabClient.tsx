@@ -18,7 +18,6 @@ import { BenchmarkData } from "@/lib/types";
 import { fmtNum, fmtPct } from "@/lib/benchmark";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
-import { SpotlightCard } from "./KineticPrimitives";
 
 type LabMode = "forward" | "backtrace";
 
@@ -670,32 +669,34 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
       : backtraceStages;
 
   return (
-    <div className="min-h-screen bg-[#05070B] pc-grid-bg text-[#F8FAFC]">
-      <Navbar dark oracleCases={data.corpus.oracle_cases} />
+    <div className="min-h-screen bg-[#FAF9F6] text-[#09090B]">
+      <Navbar oracleCases={data.corpus.oracle_cases} />
 
       <main className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-10">
         {/* Header + Mode Switch */}
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between pb-6 border-b border-white/[0.09]">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between pb-6 border-b border-[#E4E4E7]">
           <div>
-            <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#94A3B8]">
-              <span className="text-[#60A5FA] font-semibold">LIVE EXECUTION LAB</span>
+            <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#71717A]">
+              <span className="font-sans text-xs font-semibold uppercase tracking-[0.04em] text-[#1D4ED8]">
+                Live Execution Lab
+              </span>
               <span>·</span>
               <span
                 className={`inline-flex items-center gap-1.5 font-semibold ${
                   proxyStatus === "online"
-                    ? "text-[#34D399]"
+                    ? "text-[#047857]"
                     : proxyStatus === "checking"
-                      ? "text-[#F59E0B]"
-                      : "text-[#F87171]"
+                      ? "text-[#A16207]"
+                      : "text-[#B91C1C]"
                 }`}
               >
                 <span
                   className={`h-2 w-2 rounded-full ${
                     proxyStatus === "online"
-                      ? "bg-[#10B981]"
+                      ? "bg-[#047857]"
                       : proxyStatus === "checking"
-                        ? "bg-[#F59E0B]"
-                        : "bg-[#EF4444]"
+                        ? "bg-[#A16207]"
+                        : "bg-[#B91C1C]"
                   }`}
                 />
                 {proxyStatus === "online"
@@ -708,13 +709,13 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                 <button
                   type="button"
                   onClick={() => setHealthTick((t) => t + 1)}
-                  className="rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#93C5FD] hover:border-[#3B82F6] hover:text-white transition-colors"
+                  className="rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#1D4ED8] hover:bg-[#DBEAFE] transition-colors"
                 >
                   Wake / Retry API
                 </button>
               )}
             </div>
-            <h1 className="mt-1.5 font-display text-[38px] sm:text-[50px] leading-[1.03] text-white">
+            <h1 className="mt-1.5 font-display text-[38px] sm:text-[50px] leading-[1.03] tracking-[-0.02em] text-[#09090B]">
               Live Savant 1.4 &amp; BACKTRACE Lab
             </h1>
           </div>
@@ -723,7 +724,7 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
           <div
             role="group"
             aria-label="Live lab mode"
-            className="inline-flex rounded-full border border-white/15 bg-[#0B101B] p-1 self-start"
+            className="inline-flex rounded-full border border-[#E4E4E7] bg-[#F4F4F5] p-1 self-start"
           >
             <button
               type="button"
@@ -734,8 +735,8 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
               }}
               className={`min-h-[38px] rounded-full px-4 py-1.5 font-mono text-xs font-semibold transition-all ${
                 mode === "forward"
-                  ? "bg-[#3B82F6] text-white shadow-[0_0_18px_rgba(59,130,246,0.45)]"
-                  : "text-[#94A3B8] hover:text-white"
+                  ? "bg-[#1D4ED8] text-white shadow-sm"
+                  : "text-[#3F3F46] hover:text-[#09090B]"
               }`}
             >
               Forward · PRECOG
@@ -750,8 +751,8 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
               }}
               className={`min-h-[38px] rounded-full px-4 py-1.5 font-mono text-xs font-semibold transition-all ${
                 mode === "backtrace"
-                  ? "bg-[#3B82F6] text-white shadow-[0_0_18px_rgba(59,130,246,0.45)]"
-                  : "text-[#94A3B8] hover:text-white"
+                  ? "bg-[#1D4ED8] text-white shadow-sm"
+                  : "text-[#3F3F46] hover:text-[#09090B]"
               }`}
             >
               Reverse · BACKTRACE
@@ -762,26 +763,28 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
         {/* Main 2-column Lab Workspace */}
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Control Rail */}
-          <SpotlightCard className="lg:col-span-4 p-4 sm:p-5 space-y-4">
+          <div className="lg:col-span-4 rounded-xl border border-[#E4E4E7] bg-white p-4 sm:p-5 shadow-[var(--pc-shadow-card)] space-y-4">
             {mode === "forward" ? (
               <>
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="font-sans text-sm font-semibold text-white">
+                  <h2 className="font-sans text-sm font-semibold text-[#09090B]">
                     Safe AST Mutation Sites ({sites.length})
                   </h2>
                   <button
                     type="button"
                     onClick={handleRandomize}
-                    className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 font-mono text-[11px] font-semibold text-[#E2E8F0] hover:border-[#3B82F6] transition-colors"
+                    className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-white px-3 py-1 font-mono text-[11px] font-semibold text-[#3F3F46] hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition-colors"
                     title="Pick a random AST swap site"
                   >
-                    <Shuffle className="h-3 w-3 text-[#60A5FA]" />
+                    <Shuffle className="h-3 w-3 text-[#1D4ED8]" />
                     Randomize
                   </button>
                 </div>
 
-                <p className="text-xs text-[#94A3B8] leading-relaxed">
-                  Server-validated AST operator allowlist (<code className="font-mono text-[#DBEAFE]">S01–S48</code>) — zero arbitrary code execution.
+                <p className="text-xs text-[#71717A] leading-relaxed">
+                  Server-validated AST operator allowlist (
+                  <code className="font-mono text-[#09090B]">S01–S48</code>) —
+                  zero arbitrary code execution.
                 </p>
 
                 <input
@@ -790,10 +793,10 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Filter S01..S48, file, function, op…"
                   aria-label="Filter AST mutation sites"
-                  className="w-full min-h-[40px] rounded-xl border border-white/15 bg-[#05070B] px-3 py-1.5 font-mono text-xs text-white placeholder:text-[#64748B] focus:border-[#3B82F6] focus:outline-none"
+                  className="w-full min-h-[40px] rounded-xl border border-[#E4E4E7] bg-[#FAF9F6] px-3 py-1.5 font-mono text-xs text-[#09090B] placeholder:text-[#A1A1AA] focus:border-[#1D4ED8] focus:bg-white focus:outline-none"
                 />
 
-                <div className="max-h-[288px] overflow-y-auto divide-y divide-white/[0.07] rounded-xl border border-white/10 bg-[#05070B]">
+                <div className="max-h-[288px] overflow-y-auto divide-y divide-[#E4E4E7] rounded-xl border border-[#E4E4E7] bg-[#FAF9F6]">
                   {filteredSites.map((item) => {
                     const active = item.id === selectedSite?.id;
                     return (
@@ -808,26 +811,27 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                         }}
                         className={`w-full text-left px-3 py-2.5 transition-colors ${
                           active
-                            ? "bg-[#3B82F6]/20 text-white"
-                            : "hover:bg-white/[0.04] text-[#CBD5E1]"
+                            ? "bg-[#EFF6FF] text-[#09090B]"
+                            : "hover:bg-white text-[#3F3F46]"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
                           <span className="font-bold truncate">
-                            <span className="text-[#60A5FA]">{item.id}</span> ·{" "}
+                            <span className="text-[#1D4ED8]">{item.id}</span> ·{" "}
                             {item.rel.replace("sqlglot/", "")}:{item.line}
                           </span>
-                          <span className="shrink-0 rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-[#E2E8F0]">
+                          <span className="shrink-0 rounded border border-[#E4E4E7] bg-white px-1.5 py-0.5 text-[10px] text-[#09090B]">
                             {item.old_op} → {item.default_new_op}
                           </span>
                         </div>
-                        <div className="mt-0.5 flex items-center justify-between font-mono text-[10.5px] text-[#94A3B8]">
+                        <div className="mt-0.5 flex items-center justify-between font-mono text-[10.5px] text-[#71717A]">
                           <span className="truncate">def {item.fn}()</span>
-                          {item.surveyed_flips !== undefined && item.surveyed_flips !== null && (
-                            <span className="shrink-0 text-[#34D399]">
-                              {item.surveyed_flips} flips
-                            </span>
-                          )}
+                          {item.surveyed_flips !== undefined &&
+                            item.surveyed_flips !== null && (
+                              <span className="shrink-0 font-semibold text-[#047857]">
+                                {item.surveyed_flips} flips
+                              </span>
+                            )}
                         </div>
                       </button>
                     );
@@ -837,8 +841,12 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                 {/* Operator Chip Selector */}
                 {selectedSite && (
                   <div className="space-y-2 pt-1">
-                    <div className="font-mono text-[10.5px] uppercase tracking-wider text-[#94A3B8]">
-                      Replacement Operator (current: <span className="text-white">{selectedSite.old_op}</span>)
+                    <div className="font-sans text-xs font-medium text-[#71717A]">
+                      Replacement operator (current:{" "}
+                      <span className="font-mono font-semibold text-[#09090B]">
+                        {selectedSite.old_op}
+                      </span>
+                      )
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {selectedSite.allowed_ops.map((op) => (
@@ -848,8 +856,8 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                           onClick={() => setSelectedOp(op)}
                           className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold transition-all ${
                             selectedOp === op
-                              ? "border-[#3B82F6] bg-[#3B82F6]/25 text-white"
-                              : "border-white/10 bg-[#05070B] text-[#94A3B8] hover:border-white/25 hover:text-white"
+                              ? "border-[#1D4ED8] bg-[#EFF6FF] text-[#1D4ED8]"
+                              : "border-[#E4E4E7] bg-white text-[#3F3F46] hover:border-[#D4D4D8] hover:text-[#09090B]"
                           }`}
                         >
                           {op}
@@ -861,8 +869,8 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
 
                 {/* Arm Selector (A vs D) */}
                 <div className="space-y-1.5 pt-1">
-                  <div className="font-mono text-[10.5px] uppercase tracking-wider text-[#94A3B8]">
-                    Savant 1.4 Context Arm
+                  <div className="font-sans text-xs font-medium text-[#71717A]">
+                    Savant 1.4 context arm
                   </div>
                   <div className="grid grid-cols-2 gap-1.5">
                     {(
@@ -878,9 +886,9 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                         className={`rounded-lg border px-2.5 py-1.5 font-mono text-xs font-semibold transition-all ${
                           arm === id
                             ? id === "A"
-                              ? "border-[#3B82F6] bg-[#3B82F6]/20 text-white"
-                              : "border-[#EF4444] bg-[#EF4444]/20 text-white"
-                            : "border-white/10 bg-[#05070B] text-[#94A3B8] hover:text-white"
+                              ? "border-[#1D4ED8] bg-[#EFF6FF] text-[#1D4ED8]"
+                              : "border-[#B91C1C] bg-[#FEF2F2] text-[#B91C1C]"
+                            : "border-[#E4E4E7] bg-white text-[#3F3F46] hover:border-[#D4D4D8] hover:text-[#09090B]"
                         }`}
                       >
                         {label}
@@ -892,16 +900,16 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
             ) : (
               <>
                 <div>
-                  <h2 className="font-sans text-sm font-semibold text-white">
+                  <h2 className="font-sans text-sm font-semibold text-[#09090B]">
                     Masked Symptom Bundles ({symptomBundles.length})
                   </h2>
-                  <p className="mt-1 text-xs text-[#94A3B8]">
+                  <p className="mt-1 text-xs text-[#71717A]">
                     Only the broken SQL before/after outputs are sent to Savant
                     1.4—the mutated file and diff are completely hidden.
                   </p>
                 </div>
 
-                <div className="divide-y divide-white/[0.07] rounded-xl border border-white/10 bg-[#05070B]">
+                <div className="divide-y divide-[#E4E4E7] rounded-xl border border-[#E4E4E7] bg-[#FAF9F6]">
                   {symptomBundles.map((b) => {
                     const active = b.id === selectedSymptom?.id;
                     return (
@@ -916,19 +924,19 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                         }}
                         className={`w-full text-left px-3 py-2.5 transition-colors ${
                           active
-                            ? "bg-[#3B82F6]/20 text-white"
-                            : "hover:bg-white/[0.04] text-[#CBD5E1]"
+                            ? "bg-[#EFF6FF] text-[#09090B]"
+                            : "hover:bg-white text-[#3F3F46]"
                         }`}
                       >
                         <div className="flex items-center justify-between font-mono text-xs">
                           <span className="font-bold">
                             Symptom Bundle #{b.id}
                           </span>
-                          <span className="text-[11px] text-[#34D399]">
+                          <span className="text-[11px] font-semibold text-[#047857]">
                             {b.n_flips} failing SQL
                           </span>
                         </div>
-                        <div className="mt-0.5 font-mono text-[10.5px] text-[#94A3B8]">
+                        <div className="mt-0.5 font-mono text-[10.5px] text-[#71717A]">
                           Dialects: {b.affected_dialects.slice(0, 4).join(", ")}
                         </div>
                       </button>
@@ -939,14 +947,14 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
             )}
 
             {/* Collapsible BYO SubQ API Key */}
-            <div className="border-t border-white/[0.08] pt-3">
+            <div className="border-t border-[#E4E4E7] pt-3">
               <button
                 type="button"
                 onClick={() => setByoOpen((v) => !v)}
-                className="flex w-full items-center justify-between text-xs font-medium text-[#CBD5E1]"
+                className="flex w-full items-center justify-between text-xs font-medium text-[#3F3F46] hover:text-[#09090B]"
               >
                 <span className="inline-flex items-center gap-1.5">
-                  <KeyRound className="h-3.5 w-3.5 text-[#60A5FA]" />
+                  <KeyRound className="h-3.5 w-3.5 text-[#1D4ED8]" />
                   Use your own SubQ API key (optional)
                 </span>
                 {byoOpen ? (
@@ -963,11 +971,12 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                     onChange={(e) => setByoKey(e.target.value)}
                     placeholder="subq_live_..."
                     autoComplete="off"
-                    className="w-full min-h-[38px] rounded-xl border border-white/15 bg-[#05070B] px-3 py-1.5 font-mono text-xs text-white focus:border-[#3B82F6] focus:outline-none"
+                    className="w-full min-h-[38px] rounded-xl border border-[#E4E4E7] bg-[#FAF9F6] px-3 py-1.5 font-mono text-xs text-[#09090B] focus:border-[#1D4ED8] focus:bg-white focus:outline-none"
                   />
-                  <p className="text-[11px] text-[#94A3B8]">
+                  <p className="text-[11px] text-[#71717A]">
                     Held in React memory only. Never written to localStorage or
-                    server logs. {!liveKeyConfigured && "Server key not configured."}
+                    server logs.{" "}
+                    {!liveKeyConfigured && "Server key not configured."}
                   </p>
                 </div>
               )}
@@ -979,7 +988,7 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                 type="button"
                 disabled={Boolean(running)}
                 onClick={handleRunLive}
-                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-[#3B82F6] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(59,130,246,0.45)] hover:bg-[#2563EB] disabled:opacity-60 transition-all"
+                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-[#1D4ED8] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1E40AF] disabled:opacity-60 transition-colors"
               >
                 <Play className="h-4 w-4 fill-current" />
                 {running === "predict" || running === "backtrace"
@@ -994,54 +1003,56 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                   type="button"
                   disabled={Boolean(running)}
                   onClick={handleRunOracleOnly}
-                  className="w-full min-h-[40px] inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-mono font-semibold text-[#CBD5E1] hover:border-[#10B981] hover:text-white disabled:opacity-60 transition-colors"
+                  className="w-full min-h-[40px] inline-flex items-center justify-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-4 py-2 text-xs font-mono font-semibold text-[#3F3F46] hover:border-[#047857] hover:text-[#047857] disabled:opacity-60 transition-colors"
                 >
-                  <Zap className="h-3.5 w-3.5 text-[#34D399]" />
+                  <Zap className="h-3.5 w-3.5 text-[#047857]" />
                   {running === "oracle"
                     ? `Running ${oracleLabel}-SQL Oracle (${elapsed.toFixed(1)} s)…`
                     : "Run Deterministic Oracle Only (~5 s local / ~60 s free-tier API)"}
                 </button>
               )}
             </div>
-          </SpotlightCard>
+          </div>
 
           {/* Right Main Stage */}
           <div className="lg:col-span-8 space-y-5">
             {/* Active Input Preview */}
-            <SpotlightCard className="p-5">
+            <div className={`rounded-xl border bg-white p-5 shadow-[var(--pc-shadow-card)] transition-colors duration-700 ${running ? "border-[#1D4ED8]/50" : "border-[#E4E4E7]"}`}
+              style={running ? { animation: "pc-border-pulse 2s ease-in-out infinite" } : undefined}
+            >
               {mode === "forward" && selectedSite ? (
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
-                    <div className="font-mono text-xs font-bold text-white">
-                      <span className="text-[#60A5FA]">{selectedSite.id}</span> ·{" "}
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E4E4E7]">
+                    <div className="font-mono text-xs font-bold text-[#09090B]">
+                      <span className="text-[#1D4ED8]">{selectedSite.id}</span> ·{" "}
                       {selectedSite.rel}:{selectedSite.line}
                     </div>
-                    <span className="rounded-full bg-[#3B82F6]/20 border border-[#3B82F6]/40 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#93C5FD]">
+                    <span className="rounded-full bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#1D4ED8]">
                       {selectedSite.old_op} → {selectedOp}
                     </span>
                   </div>
-                  <div className="mt-3 rounded-xl border border-white/10 bg-[#05070B] p-3.5 font-mono text-xs overflow-x-auto pc-num">
-                    <div className="text-[#94A3B8] mb-1.5">
+                  <div className="mt-3 rounded-xl border border-[#E4E4E7] bg-[#F0EEEA] p-3.5 font-mono text-xs overflow-x-auto pc-num">
+                    <div className="text-[#71717A] mb-1.5">
                       def {selectedSite.fn}() — line {selectedSite.line}
                     </div>
-                    <div className="text-[#FCA5A5] whitespace-pre">
+                    <div className="text-[#B91C1C] font-medium whitespace-pre">
                       - {selectedSite.old_line}
                     </div>
-                    <div className="text-[#6EE7B7] whitespace-pre">
+                    <div className="text-[#047857] font-medium whitespace-pre">
                       + {previewNewLine}
                     </div>
                   </div>
                 </div>
               ) : selectedSymptom ? (
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
-                    <div className="font-mono text-xs font-bold text-white">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E4E4E7]">
+                    <div className="font-mono text-xs font-bold text-[#09090B]">
                       BACKTRACE Symptom Bundle #{selectedSymptom.id} · Diff Hidden
                     </div>
                     <button
                       type="button"
                       onClick={() => setRevealGroundTruth((v) => !v)}
-                      className="font-mono text-[11px] text-[#60A5FA] hover:underline"
+                      className="font-mono text-[11px] font-semibold text-[#1D4ED8] hover:underline"
                     >
                       {revealGroundTruth
                         ? "Hide ground truth"
@@ -1050,15 +1061,15 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                   </div>
 
                   {revealGroundTruth && (
-                    <div className="mt-3 rounded-xl border border-[#10B981]/35 bg-[#10B981]/10 p-3 font-mono text-xs">
-                      <div className="font-bold text-[#34D399]">
+                    <div className="mt-3 rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] p-3 font-mono text-xs">
+                      <div className="font-bold text-[#047857]">
                         Ground Truth: {selectedSymptom.file}:
                         {selectedSymptom.line} ({selectedSymptom.symbol})
                       </div>
-                      <div className="mt-1 text-[#FCA5A5]">
+                      <div className="mt-1 text-[#B91C1C]">
                         - {selectedSymptom.diff_removed.trim()}
                       </div>
-                      <div className="text-[#6EE7B7]">
+                      <div className="text-[#047857]">
                         + {selectedSymptom.diff_added.trim()}
                       </div>
                     </div>
@@ -1071,15 +1082,15 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                       .map((c) => (
                         <div
                           key={c.id}
-                          className="rounded-xl border border-white/[0.08] bg-[#05070B] p-3 font-mono text-[11.5px]"
+                          className="rounded-xl border border-[#E4E4E7] bg-[#FAF9F6] p-3 font-mono text-[11.5px]"
                         >
-                          <div className="text-[10.5px] text-[#94A3B8]">
+                          <div className="text-[10.5px] text-[#71717A]">
                             {c.id} · {c.src} → {c.dst} · Input: {c.sql}
                           </div>
-                          <div className="mt-1 text-[#6EE7B7] break-all">
+                          <div className="mt-1 text-[#047857] break-all">
                             Expected: {c.head_output}
                           </div>
-                          <div className="text-[#FCA5A5] break-all">
+                          <div className="text-[#B91C1C] break-all">
                             Broken:   {c.oracle_output ?? "(Exception)"}
                           </div>
                         </div>
@@ -1088,14 +1099,40 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                 </div>
               ) : null}
 
-              {/* 5-Stage Action Theatre Strip */}
-              <div className="mt-4 pt-4 border-t border-white/[0.08]">
-                <div className="flex items-center justify-between text-xs font-mono text-[#94A3B8] mb-2 pc-num">
+              {/* Living Animated Execution Theater */}
+              <div className="mt-4 pt-4 border-t border-[#E4E4E7]">
+                <style dangerouslySetInnerHTML={{ __html: `
+                  @keyframes pc-border-pulse {
+                    0%, 100% { border-color: rgba(29, 78, 216, 0.3); }
+                    50% { border-color: rgba(29, 78, 216, 0.7); }
+                  }
+                  @keyframes pc-signal-traverse {
+                    0% { cx: 12; opacity: 0; }
+                    5% { opacity: 1; }
+                    95% { opacity: 1; }
+                    100% { cx: 528; opacity: 0; }
+                  }
+                  @keyframes pc-stage-dot {
+                    0%, 100% { opacity: 1; transform: scale(1); }
+                    50% { opacity: 0.4; transform: scale(0.7); }
+                  }
+                  .pc-signal-dot { animation: pc-signal-traverse 3s linear infinite; }
+                  .pc-stage-pulse { animation: pc-stage-dot 1.4s ease-in-out infinite; }
+                  @keyframes pc-pipeline-dash {
+                    to { stroke-dashoffset: -16; }
+                  }
+                  .pc-pipeline-flow {
+                    stroke-dasharray: 4 4;
+                    animation: pc-pipeline-dash 0.8s linear infinite;
+                  }
+                ` }} />
+
+                <div className="flex items-center justify-between text-xs font-mono text-[#71717A] mb-2 pc-num">
                   <span className="inline-flex items-center gap-1.5">
-                    <Terminal className="h-3.5 w-3.5 text-[#60A5FA]" />
-                    Live Execution Pipeline ({apiUrl})
+                    <Terminal className="h-3.5 w-3.5 text-[#1D4ED8]" />
+                    Live Execution Pipeline
                   </span>
-                  <span>
+                  <span className={running ? "font-semibold text-[#1D4ED8]" : ""}>
                     {running
                       ? `Elapsed: ${elapsed.toFixed(1)} s`
                       : result
@@ -1103,6 +1140,26 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                         : "Ready"}
                   </span>
                 </div>
+
+                {/* Animated Progress Bar */}
+                <div className="h-1.5 w-full rounded-full bg-[#E4E4E7] overflow-hidden mb-3">
+                  <div
+                    className="h-full rounded-full bg-[#1D4ED8]"
+                    style={{
+                      width: running
+                        ? `${Math.min(95, ((stageIdx + 1) / stages.length) * 100)}%`
+                        : result
+                          ? "100%"
+                          : "0%",
+                      transition: "width 0.6s cubic-bezier(0.16, 1, 0.3, 1)",
+                      background: result && !running
+                        ? "#047857"
+                        : "#1D4ED8",
+                    }}
+                  />
+                </div>
+
+                {/* Stage Boxes with Pulsing Active Dot */}
                 <div
                   className={`grid grid-cols-1 ${
                     stages.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-5"
@@ -1111,48 +1168,121 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                   {stages.map((label, idx) => {
                     const done = !running && result !== null && stageIdx >= idx;
                     const active = Boolean(running) && stageIdx === idx;
+                    const past = Boolean(running) && stageIdx > idx;
                     return (
                       <div
                         key={label}
-                        className={`rounded-lg border px-2.5 py-2 font-mono text-[10.5px] ${
-                          done
-                            ? "border-[#10B981]/40 bg-[#10B981]/15 text-[#34D399] font-semibold"
+                        className={`rounded-lg border px-2.5 py-2 font-mono text-[10.5px] flex items-start gap-1.5 ${
+                          done || past
+                            ? "border-[#A7F3D0] bg-[#ECFDF5] text-[#047857] font-semibold"
                             : active
-                              ? "border-[#3B82F6]/50 bg-[#3B82F6]/20 text-[#93C5FD] font-semibold"
-                              : "border-white/[0.08] bg-[#05070B] text-[#64748B]"
+                              ? "border-[#1D4ED8] bg-[#EFF6FF] text-[#1D4ED8] font-semibold"
+                              : "border-[#E4E4E7] bg-[#F4F4F5] text-[#71717A]"
                         }`}
                       >
-                        {label}
+                        {active && (
+                          <span className="pc-stage-pulse mt-[3px] inline-block h-2 w-2 shrink-0 rounded-full bg-[#1D4ED8]" />
+                        )}
+                        {(done || past) && (
+                          <span className="mt-[3px] inline-block h-2 w-2 shrink-0 rounded-full bg-[#047857]" />
+                        )}
+                        <span>{label}</span>
                       </div>
                     );
                   })}
                 </div>
+
+                {/* Animated SVG Compiler Pipeline — visible during execution */}
+                {running && (
+                  <div className="mt-3 rounded-lg border border-[#E4E4E7] bg-[#FAF9F6] px-3 py-2.5 overflow-x-auto">
+                    <div className="font-mono text-[10px] text-[#71717A] mb-1.5">
+                      Savant 1.4 mental execution — tracing compiler pipeline
+                    </div>
+                    <svg
+                      viewBox="0 0 540 44"
+                      className="w-full h-auto font-mono"
+                      aria-label="Animated compiler pipeline: Lexer, Parser, AST, Optimizer, Generator, 31 Dialects"
+                      role="img"
+                    >
+                      {[
+                        { x: 2, label: "Lexer" },
+                        { x: 92, label: "Parser" },
+                        { x: 182, label: "AST" },
+                        { x: 272, label: "Optimizer" },
+                        { x: 362, label: "Generator" },
+                        { x: 452, label: "31 Dialects" },
+                      ].map((node, i, arr) => (
+                        <g key={node.label}>
+                          <rect
+                            x={node.x}
+                            y={8}
+                            width={i === arr.length - 1 ? 84 : 70}
+                            height={28}
+                            rx={6}
+                            fill="#FAF9F6"
+                            stroke="#1D4ED8"
+                            strokeWidth={1.2}
+                          />
+                          <text
+                            x={node.x + (i === arr.length - 1 ? 42 : 35)}
+                            y={26}
+                            fill="#09090B"
+                            fontSize={7.5}
+                            fontWeight={600}
+                            textAnchor="middle"
+                          >
+                            {node.label}
+                          </text>
+                          {i < arr.length - 1 && (
+                            <line
+                              x1={node.x + (i === arr.length - 1 ? 84 : 70)}
+                              y1={22}
+                              x2={arr[i + 1].x}
+                              y2={22}
+                              stroke="#1D4ED8"
+                              strokeWidth={1.2}
+                              strokeOpacity={0.6}
+                              className="pc-pipeline-flow"
+                            />
+                          )}
+                        </g>
+                      ))}
+                      {/* Animated signal pulse traversing the pipeline */}
+                      <circle
+                        r={3}
+                        cy={22}
+                        fill="#1D4ED8"
+                        className="pc-signal-dot"
+                      />
+                    </svg>
+                  </div>
+                )}
               </div>
-            </SpotlightCard>
+            </div>
 
             {/* Graceful Error Notice */}
             {errorMsg && (
-              <div className="rounded-2xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-4 text-sm">
+              <div className="rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-4 text-sm">
                 <div className="flex items-start gap-2.5">
-                  <AlertCircle className="h-5 w-5 shrink-0 text-[#F59E0B] mt-0.5" />
+                  <AlertCircle className="h-5 w-5 shrink-0 text-[#A16207] mt-0.5" />
                   <div className="space-y-2">
-                    <div className="font-semibold text-white">
+                    <div className="font-semibold text-[#09090B]">
                       Live Request Notice
                     </div>
-                    <p className="text-xs leading-relaxed text-[#E2E8F0]">
+                    <p className="text-xs leading-relaxed text-[#3F3F46]">
                       {errorMsg}
                     </p>
                     <div className="flex flex-wrap items-center gap-2 pt-1">
                       <Link
                         href="/"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-[#05070B]"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#1D4ED8] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#1E40AF]"
                       >
                         Inspect Verified Runs on Workbench
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                       <Link
                         href="/docs#api"
-                        className="inline-flex items-center gap-1 rounded-full border border-white/20 px-3.5 py-1.5 text-xs font-semibold text-white"
+                        className="inline-flex items-center gap-1 rounded-full border border-[#E4E4E7] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#09090B]"
                       >
                         API Contract
                       </Link>
@@ -1164,35 +1294,35 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
 
             {/* Live Result Panel */}
             {result && (
-              <SpotlightCard className="p-5 space-y-4">
+              <div className="rounded-xl border border-[#E4E4E7] bg-white p-5 shadow-[var(--pc-shadow-card)] space-y-4">
                 {result.kind === "oracle" && (
                   <>
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
-                      <span className="rounded-full bg-[#10B981]/15 border border-[#10B981]/40 px-3 py-0.5 font-mono text-xs font-bold text-[#34D399]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E4E4E7]">
+                      <span className="rounded-full bg-[#ECFDF5] border border-[#A7F3D0] px-3 py-0.5 font-mono text-xs font-bold text-[#047857]">
                         LIVE DETERMINISTIC ORACLE · {result.site_id} ({result.new_op})
                       </span>
-                      <span className="font-mono text-xs text-[#94A3B8] pc-num">
+                      <span className="font-mono text-xs text-[#71717A] pc-num">
                         {fmtNum(result.behaviors_checked)} SQL checked in{" "}
                         {(result.oracle_ms / 1000).toFixed(2)} s
                       </span>
                     </div>
 
                     <div className="grid grid-cols-3 gap-3 font-mono pc-num">
-                      <div className="rounded-xl border border-white/10 bg-[#05070B] p-3">
-                        <div className="text-[10px] text-[#94A3B8]">TOTAL FLIPS</div>
-                        <div className="mt-1 text-2xl font-bold text-white">
+                      <div className="rounded-xl border border-[#E4E4E7] bg-[#FAF9F6] p-3">
+                        <div className="text-[10px] text-[#71717A]">TOTAL FLIPS</div>
+                        <div className="mt-1 text-2xl font-bold text-[#09090B]">
                           {result.n_flipped}
                         </div>
                       </div>
-                      <div className="rounded-xl border border-white/10 bg-[#05070B] p-3">
-                        <div className="text-[10px] text-[#94A3B8]">EXCEPTIONS</div>
-                        <div className="mt-1 text-2xl font-bold text-[#FCA5A5]">
+                      <div className="rounded-xl border border-[#E4E4E7] bg-[#FAF9F6] p-3">
+                        <div className="text-[10px] text-[#71717A]">EXCEPTIONS</div>
+                        <div className="mt-1 text-2xl font-bold text-[#B91C1C]">
                           {result.n_exceptions}
                         </div>
                       </div>
-                      <div className="rounded-xl border border-white/10 bg-[#05070B] p-3">
-                        <div className="text-[10px] text-[#94A3B8]">ORACLE RUNTIME</div>
-                        <div className="mt-1 text-2xl font-bold text-[#34D399]">
+                      <div className="rounded-xl border border-[#E4E4E7] bg-[#FAF9F6] p-3">
+                        <div className="text-[10px] text-[#71717A]">ORACLE RUNTIME</div>
+                        <div className="mt-1 text-2xl font-bold text-[#047857]">
                           {(result.oracle_ms / 1000).toFixed(2)}s
                         </div>
                       </div>
@@ -1203,13 +1333,20 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                         {result.sample_flips.map((f, i) => (
                           <div
                             key={i}
-                            className="rounded-xl border border-white/[0.08] bg-[#05070B] p-3 font-mono text-[11px]"
+                            className="rounded-xl border border-[#E4E4E7] bg-[#FAF9F6] p-3 font-mono text-[11px]"
                           >
-                            <div className="text-[#94A3B8]">
-                              {f.src} → {f.dst} · <span className="text-white">{f.sql}</span>
+                            <div className="text-[#71717A]">
+                              {f.src} → {f.dst} ·{" "}
+                              <span className="font-semibold text-[#09090B]">
+                                {f.sql}
+                              </span>
                             </div>
-                            <div className="mt-1 text-[#6EE7B7] break-all">HEAD: {f.before}</div>
-                            <div className="text-[#FCA5A5] break-all">MUT:  {f.after}</div>
+                            <div className="mt-1 text-[#047857] break-all">
+                              HEAD: {f.before}
+                            </div>
+                            <div className="text-[#B91C1C] break-all">
+                              MUT:  {f.after}
+                            </div>
                           </div>
                         ))}
                       </div>
@@ -1219,20 +1356,21 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
 
                 {result.kind === "predict" && (
                   <>
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E4E4E7]">
                       <span
                         className={`rounded-full border px-3 py-0.5 font-mono text-xs font-bold ${
                           result.ok
-                            ? "bg-[#10B981]/15 border-[#10B981]/40 text-[#34D399]"
-                            : "bg-[#EF4444]/15 border-[#EF4444]/40 text-[#FCA5A5]"
+                            ? "bg-[#ECFDF5] border-[#A7F3D0] text-[#047857]"
+                            : "bg-[#FEF2F2] border-[#FECACA] text-[#B91C1C]"
                         }`}
                       >
                         {result.ok
                           ? `LIVE · SAVANT 1.4 ARM ${result.arm} VERIFIED`
                           : `LIVE · SAVANT 1.4 ARM ${result.arm} FAILED`}
                       </span>
-                      <div className="font-mono text-xs text-[#94A3B8] pc-num">
-                        {result.receipt?.request_id && `ID: ${result.receipt.request_id} · `}
+                      <div className="font-mono text-xs text-[#71717A] pc-num">
+                        {result.receipt?.request_id &&
+                          `ID: ${result.receipt.request_id} · `}
                         {result.receipt?.prompt_tokens &&
                           `${fmtNum(result.receipt.prompt_tokens)} tok`}
                         {result.receipt?.cached_tokens !== undefined &&
@@ -1241,7 +1379,7 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                     </div>
 
                     {!result.ok && (
-                      <div className="rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 p-3.5 font-mono text-xs text-[#FCA5A5]">
+                      <div className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-3.5 font-mono text-xs text-[#B91C1C]">
                         {result.receipt?.error ??
                           "Savant 1.4 call did not complete or returned invalid JSON."}
                       </div>
@@ -1249,35 +1387,38 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
 
                     {result.metrics?.overall && (
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono pc-num">
-                        <div className="rounded-xl border border-white/10 bg-[#05070B] p-3">
-                          <div className="text-[10px] text-[#94A3B8]">LIVE F1</div>
-                          <div className="mt-1 text-xl font-bold text-[#34D399]">
+                        <div className="rounded-xl border border-[#E4E4E7] bg-[#FAF9F6] p-3">
+                          <div className="text-[10px] text-[#71717A]">LIVE F1</div>
+                          <div className="mt-1 text-xl font-bold text-[#047857]">
                             {fmtPct(result.metrics.overall.f1)}
                           </div>
                         </div>
-                        <div className="rounded-xl border border-white/10 bg-[#05070B] p-3">
-                          <div className="text-[10px] text-[#94A3B8]">HITS</div>
-                          <div className="mt-1 text-xl font-bold text-white">
+                        <div className="rounded-xl border border-[#E4E4E7] bg-[#FAF9F6] p-3">
+                          <div className="text-[10px] text-[#71717A]">HITS</div>
+                          <div className="mt-1 text-xl font-bold text-[#09090B]">
                             {result.metrics.overall.tp}/{result.metrics.overall.pos}
                           </div>
                         </div>
-                        <div className="rounded-xl border border-white/10 bg-[#05070B] p-3">
-                          <div className="text-[10px] text-[#94A3B8]">EXACT SQL</div>
-                          <div className="mt-1 text-xl font-bold text-[#60A5FA]">
-                            {result.metrics.exact_hits ?? 0}/{result.metrics.exact_total ?? 0}
+                        <div className="rounded-xl border border-[#E4E4E7] bg-[#FAF9F6] p-3">
+                          <div className="text-[10px] text-[#71717A]">EXACT SQL</div>
+                          <div className="mt-1 text-xl font-bold text-[#1D4ED8]">
+                            {result.metrics.exact_hits ?? 0}/
+                            {result.metrics.exact_total ?? 0}
                           </div>
                         </div>
-                        <div className="rounded-xl border border-white/10 bg-[#05070B] p-3">
-                          <div className="text-[10px] text-[#94A3B8]">ORACLE</div>
-                          <div className="mt-1 text-xl font-bold text-[#CBD5E1]">
-                            {result.oracle ? `${(result.oracle.oracle_ms / 1000).toFixed(1)}s` : "—"}
+                        <div className="rounded-xl border border-[#E4E4E7] bg-[#FAF9F6] p-3">
+                          <div className="text-[10px] text-[#71717A]">ORACLE</div>
+                          <div className="mt-1 text-xl font-bold text-[#3F3F46]">
+                            {result.oracle
+                              ? `${(result.oracle.oracle_ms / 1000).toFixed(1)}s`
+                              : "—"}
                           </div>
                         </div>
                       </div>
                     )}
 
                     {result.candidates && (
-                      <div className="divide-y divide-white/[0.07] max-h-[420px] overflow-y-auto">
+                      <div className="divide-y divide-[#E4E4E7] max-h-[420px] overflow-y-auto border-t border-[#E4E4E7]">
                         {result.candidates.map((c) => {
                           const hit = c.truth?.changes && c.prediction?.changes;
                           const miss = c.truth?.changes && !c.prediction?.changes;
@@ -1287,51 +1428,62 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                             <div key={c.id} className="py-2">
                               <button
                                 type="button"
-                                onClick={() => setExpandedLiveCandId(isExp ? null : c.id)}
-                                className="w-full text-left py-1 flex items-center justify-between gap-3 font-mono text-xs hover:bg-white/[0.03] rounded-lg px-1.5 transition-colors"
+                                onClick={() =>
+                                  setExpandedLiveCandId(isExp ? null : c.id)
+                                }
+                                className="w-full text-left py-1 flex items-center justify-between gap-3 font-mono text-xs hover:bg-[#FAF9F6] rounded-lg px-1.5 transition-colors"
                               >
                                 <div className="min-w-0 truncate">
-                                  <span className="font-bold text-white">{c.id}</span>{" "}
-                                  <span className="text-[#94A3B8]">
+                                  <span className="font-bold text-[#09090B]">
+                                    {c.id}
+                                  </span>{" "}
+                                  <span className="text-[#71717A]">
                                     {c.src}→{c.dst}
                                   </span>{" "}
-                                  <span className="text-[#CBD5E1]">{c.sql}</span>
+                                  <span className="text-[#3F3F46]">{c.sql}</span>
                                 </div>
                                 <div className="flex items-center gap-2 shrink-0">
                                   <span
-                                    className={`rounded px-2 py-0.5 text-[10px] font-bold ${
+                                    className={`rounded border px-2 py-0.5 text-[10px] font-bold ${
                                       hit
-                                        ? "bg-[#10B981]/20 text-[#34D399]"
+                                        ? "bg-[#ECFDF5] border-[#A7F3D0] text-[#047857]"
                                         : miss || fp
-                                          ? "bg-[#EF4444]/20 text-[#FCA5A5]"
-                                          : "bg-white/10 text-[#94A3B8]"
+                                          ? "bg-[#FEF2F2] border-[#FECACA] text-[#B91C1C]"
+                                          : "bg-[#F4F4F5] border-[#E4E4E7] text-[#71717A]"
                                     }`}
                                   >
-                                    {c.grade ?? (hit ? "HIT" : miss ? "MISS" : fp ? "FALSE ALARM" : "SAFE")}
+                                    {c.grade ??
+                                      (hit
+                                        ? "HIT"
+                                        : miss
+                                          ? "MISS"
+                                          : fp
+                                            ? "FALSE ALARM"
+                                            : "SAFE")}
                                   </span>
                                   {isExp ? (
-                                    <ChevronUp className="h-3.5 w-3.5 text-[#64748B]" />
+                                    <ChevronUp className="h-3.5 w-3.5 text-[#71717A]" />
                                   ) : (
-                                    <ChevronDown className="h-3.5 w-3.5 text-[#64748B]" />
+                                    <ChevronDown className="h-3.5 w-3.5 text-[#71717A]" />
                                   )}
                                 </div>
                               </button>
                               {isExp && (
-                                <div className="mt-1.5 mx-1.5 rounded-xl border border-white/10 bg-[#05070B] p-3 font-mono text-[11px] space-y-1.5">
+                                <div className="mt-1.5 mx-1.5 rounded-xl border border-[#E4E4E7] bg-[#F5F3EE] p-3 font-mono text-[11px] space-y-1.5">
                                   {c.current_output && (
-                                    <div className="text-[#CBD5E1] break-all">
-                                      <span className="text-[#64748B]">HEAD: </span>
+                                    <div className="text-[#3F3F46] break-all">
+                                      <span className="text-[#71717A]">HEAD: </span>
                                       {c.current_output}
                                     </div>
                                   )}
-                                  <div className="text-[#FCA5A5] break-all">
-                                    <span className="text-[#64748B]">ORACLE: </span>
+                                  <div className="text-[#B91C1C] break-all">
+                                    <span className="text-[#71717A]">ORACLE: </span>
                                     {c.truth?.changes
                                       ? c.truth.new_output ?? "(Exception)"
                                       : "Unchanged (matches HEAD)"}
                                   </div>
-                                  <div className="text-[#6EE7B7] break-all">
-                                    <span className="text-[#64748B]">SAVANT: </span>
+                                  <div className="text-[#047857] break-all">
+                                    <span className="text-[#71717A]">SAVANT: </span>
                                     {c.prediction?.changes
                                       ? c.prediction.new_output ?? "(Predicted flip)"
                                       : "Predicted unchanged"}
@@ -1346,88 +1498,98 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                   </>
                 )}
 
-                {result.kind === "backtrace" && (() => {
-                  const verifiedGreen =
-                    result.ok && result.verification?.restored_all === true;
-                  const remainingDisplay =
-                    result.verification?.remaining_flips !== null &&
-                    result.verification?.remaining_flips !== undefined
-                      ? String(result.verification.remaining_flips)
-                      : "N/A (patch not applied)";
-                  return (
-                    <>
-                      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
-                        <span
-                          className={`rounded-full border px-3 py-0.5 font-mono text-xs font-bold ${
-                            verifiedGreen
-                              ? "bg-[#10B981]/15 border-[#10B981]/40 text-[#34D399]"
-                              : "bg-[#EF4444]/15 border-[#EF4444]/40 text-[#FCA5A5]"
-                          }`}
-                        >
-                          {verifiedGreen
-                            ? `BACKTRACE LIVE · ${result.case_id} VERIFIED`
-                            : !result.ok
-                              ? `BACKTRACE LIVE · ${result.case_id} CALL FAILED`
-                              : `BACKTRACE LIVE · ${result.case_id} PATCH REJECTED`}
-                        </span>
-                        <span className="font-mono text-xs text-[#94A3B8] pc-num">
-                          {result.receipt?.request_id && `ID: ${result.receipt.request_id} · `}
-                          {result.elapsed_ms ? `${(result.elapsed_ms / 1000).toFixed(1)} s` : ""}
-                        </span>
-                      </div>
-
-                      {!result.ok && (
-                        <div className="rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 p-3.5 font-mono text-xs text-[#FCA5A5]">
-                          {result.receipt?.error ??
-                            "BACKTRACE call did not complete or returned no localization payload."}
-                        </div>
-                      )}
-
-                      {result.prediction && (
-                        <div className="space-y-3 font-mono text-xs">
-                          <div
-                            className={`rounded-xl border p-3.5 ${
+                {result.kind === "backtrace" &&
+                  (() => {
+                    const verifiedGreen =
+                      result.ok && result.verification?.restored_all === true;
+                    const remainingDisplay =
+                      result.verification?.remaining_flips !== null &&
+                      result.verification?.remaining_flips !== undefined
+                        ? String(result.verification.remaining_flips)
+                        : "N/A (patch not applied)";
+                    return (
+                      <>
+                        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E4E4E7]">
+                          <span
+                            className={`rounded-full border px-3 py-0.5 font-mono text-xs font-bold ${
                               verifiedGreen
-                                ? "border-[#10B981]/35 bg-[#10B981]/10 text-[#6EE7B7]"
-                                : "border-[#EF4444]/40 bg-[#EF4444]/10 text-[#FCA5A5]"
+                                ? "bg-[#ECFDF5] border-[#A7F3D0] text-[#047857]"
+                                : "bg-[#FEF2F2] border-[#FECACA] text-[#B91C1C]"
                             }`}
                           >
-                            <div className="font-bold flex items-center gap-2">
-                              <Cpu className="h-4 w-4" />
-                              Localized: {result.prediction.file}:{result.prediction.line} (def {result.prediction.function})
-                            </div>
-                            {result.verification && (
-                              <div className="mt-1 text-[11px]">
-                                Patch status: {result.verification.status} · Remaining flips:{" "}
-                                {remainingDisplay}
-                              </div>
-                            )}
-                            {result.truth && (
-                              <div className="mt-1 text-[11px] text-[#CBD5E1]">
-                                Ground truth: {result.truth.file}:{result.truth.line} (def {result.truth.function})
-                              </div>
-                            )}
-                          </div>
-                          <div className="rounded-xl border border-white/10 bg-[#05070B] p-3.5 space-y-1">
-                            <div className="text-[#FCA5A5]">- {result.prediction.broken_line}</div>
-                            <div className="text-[#6EE7B7]">+ {result.prediction.replacement_line}</div>
-                          </div>
-                          <p className="font-sans text-xs text-[#CBD5E1] leading-relaxed">
-                            {result.prediction.rationale}
-                          </p>
+                            {verifiedGreen
+                              ? `BACKTRACE LIVE · ${result.case_id} VERIFIED`
+                              : !result.ok
+                                ? `BACKTRACE LIVE · ${result.case_id} CALL FAILED`
+                                : `BACKTRACE LIVE · ${result.case_id} PATCH REJECTED`}
+                          </span>
+                          <span className="font-mono text-xs text-[#71717A] pc-num">
+                            {result.receipt?.request_id &&
+                              `ID: ${result.receipt.request_id} · `}
+                            {result.elapsed_ms
+                              ? `${(result.elapsed_ms / 1000).toFixed(1)} s`
+                              : ""}
+                          </span>
                         </div>
-                      )}
-                    </>
-                  );
-                })()}
-              </SpotlightCard>
+
+                        {!result.ok && (
+                          <div className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-3.5 font-mono text-xs text-[#B91C1C]">
+                            {result.receipt?.error ??
+                              "BACKTRACE call did not complete or returned no localization payload."}
+                          </div>
+                        )}
+
+                        {result.prediction && (
+                          <div className="space-y-3 font-mono text-xs">
+                            <div
+                              className={`rounded-xl border p-3.5 ${
+                                verifiedGreen
+                                  ? "border-[#A7F3D0] bg-[#ECFDF5] text-[#047857]"
+                                  : "border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]"
+                              }`}
+                            >
+                              <div className="font-bold flex items-center gap-2">
+                                <Cpu className="h-4 w-4" />
+                                Localized: {result.prediction.file}:
+                                {result.prediction.line} (def{" "}
+                                {result.prediction.function})
+                              </div>
+                              {result.verification && (
+                                <div className="mt-1 text-[11px]">
+                                  Patch status: {result.verification.status} ·
+                                  Remaining flips: {remainingDisplay}
+                                </div>
+                              )}
+                              {result.truth && (
+                                <div className="mt-1 text-[11px] text-[#3F3F46]">
+                                  Ground truth: {result.truth.file}:
+                                  {result.truth.line} (def {result.truth.function})
+                                </div>
+                              )}
+                            </div>
+                            <div className="rounded-xl border border-[#E4E4E7] bg-[#F0EEEA] p-3.5 space-y-1">
+                              <div className="text-[#B91C1C]">
+                                - {result.prediction.broken_line}
+                              </div>
+                              <div className="text-[#047857]">
+                                + {result.prediction.replacement_line}
+                              </div>
+                            </div>
+                            <p className="font-sans text-xs text-[#3F3F46] leading-relaxed">
+                              {result.prediction.rationale}
+                            </p>
+                          </div>
+                        )}
+                      </>
+                    );
+                  })()}
+              </div>
             )}
           </div>
         </div>
       </main>
 
       <Footer
-        dark
         commit={data.corpus.commit}
         corpusSha={data.corpus.sha256}
       />

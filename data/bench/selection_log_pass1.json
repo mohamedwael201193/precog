@@ -1,0 +1,725 @@
+[
+ {
+  "id": "M09",
+  "rel": "sqlglot/parser.py",
+  "line": 201,
+  "fn": "build_array_constructor",
+  "accepted": false,
+  "n_flips": 5,
+  "n_deep": 1,
+  "decoys": {
+   "coverage": 19,
+   "same_test": 0,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M09",
+  "rel": "sqlglot/parser.py",
+  "line": 10862,
+  "fn": "_parse_copy_parameters",
+  "accepted": false,
+  "n_flips": 10,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 14,
+   "same_test": 0,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M09",
+  "rel": "sqlglot/parser.py",
+  "line": 6763,
+  "fn": "_parse_range",
+  "accepted": false,
+  "n_flips": 7,
+  "n_deep": 2,
+  "decoys": {
+   "coverage": 17,
+   "same_test": 0,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M09",
+  "rel": "sqlglot/parser.py",
+  "line": 10189,
+  "fn": "_parse_alter",
+  "accepted": false,
+  "n_flips": 6,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 5,
+   "same_test": 13,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M09",
+  "rel": "sqlglot/parser.py",
+  "line": 4632,
+  "fn": "_parse_cte",
+  "accepted": false,
+  "n_flips": 5,
+  "n_deep": 1,
+  "decoys": {
+   "coverage": 19,
+   "same_test": 0,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M09",
+  "rel": "sqlglot/parser.py",
+  "line": 5348,
+  "fn": "_parse_table_parts_fast",
+  "accepted": false,
+  "n_flips": 10,
+  "n_deep": 1,
+  "decoys": {
+   "coverage": 14,
+   "same_test": 0,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M09",
+  "rel": "sqlglot/parser.py",
+  "line": 6435,
+  "fn": "_can_parse_insert",
+  "accepted": false,
+  "n_flips": 4,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 20,
+   "same_test": 0,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M09",
+  "rel": "sqlglot/parser.py",
+  "line": 2461,
+  "fn": "_parse",
+  "accepted": true,
+  "n_flips": 5,
+  "n_deep": 4,
+  "decoys": {
+   "coverage": 0,
+   "same_test": 2,
+   "same_class": 17,
+   "random": 0
+  }
+ },
+ {
+  "id": "M10",
+  "rel": "sqlglot/parser.py",
+  "line": 5306,
+  "fn": "_parse_table_hints",
+  "accepted": true,
+  "n_flips": 10,
+  "n_deep": 7,
+  "decoys": {
+   "coverage": 0,
+   "same_test": 14,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M11",
+  "rel": "sqlglot/generator.py",
+  "line": 5091,
+  "fn": "use_sql",
+  "accepted": false,
+  "n_flips": 4,
+  "n_deep": 3,
+  "decoys": {
+   "coverage": 0,
+   "same_test": 20,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M11",
+  "rel": "sqlglot/generator.py",
+  "line": 4603,
+  "fn": "commit_sql",
+  "accepted": false,
+  "n_flips": 4,
+  "n_deep": 2,
+  "decoys": {
+   "coverage": 0,
+   "same_test": 20,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M11",
+  "rel": "sqlglot/generator.py",
+  "line": 6528,
+  "fn": "variance_sql",
+  "accepted": false,
+  "n_flips": 9,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 5,
+   "same_test": 10,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M11",
+  "rel": "sqlglot/generator.py",
+  "line": 6330,
+  "fn": "_add_arrayagg_null_filter",
+  "accepted": false,
+  "n_flips": 11,
+  "n_deep": 3,
+  "decoys": {
+   "coverage": 13,
+   "same_test": 0,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M11",
+  "rel": "sqlglot/generator.py",
+  "line": 2733,
+  "fn": "_pivot_in_value_aliases",
+  "accepted": false,
+  "n_flips": 4,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 20,
+   "same_test": 0,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M11",
+  "rel": "sqlglot/generator.py",
+  "line": 5113,
+  "fn": "binary",
+  "accepted": false,
+  "n_flips": 9,
+  "n_deep": 5,
+  "decoys": {
+   "coverage": 0,
+   "same_test": 15,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M11",
+  "rel": "sqlglot/generator.py",
+  "line": 3814,
+  "fn": "window_sql",
+  "accepted": false,
+  "n_flips": 9,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 4,
+   "same_test": 11,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M11",
+  "rel": "sqlglot/optimizer/scope.py",
+  "line": 470,
+  "fn": "selected_sources",
+  "accepted": true,
+  "n_flips": 4,
+  "n_deep": 4,
+  "decoys": {
+   "coverage": 0,
+   "same_test": 4,
+   "same_class": 16,
+   "random": 0
+  }
+ },
+ {
+  "id": "M12",
+  "rel": "sqlglot/optimizer/annotate_types.py",
+  "line": 1027,
+  "fn": "_annotate_by_args",
+  "accepted": true,
+  "n_flips": 11,
+  "n_deep": 9,
+  "decoys": {
+   "coverage": 13,
+   "same_test": 0,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M13",
+  "rel": "sqlglot/expressions/temporal.py",
+  "line": 186,
+  "fn": "__init__",
+  "accepted": true,
+  "n_flips": 9,
+  "n_deep": 8,
+  "decoys": {
+   "coverage": 15,
+   "same_test": 0,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/tokenizer_core.py",
+  "line": 765,
+  "fn": "_decode_unicode_identifiers",
+  "accepted": false,
+  "n_flips": 5,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 0,
+   "same_test": 2,
+   "same_class": 17,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/tokenizer_core.py",
+  "line": 1319,
+  "fn": "_read_numeric_escape",
+  "accepted": false,
+  "n_flips": 4,
+  "n_deep": 3,
+  "decoys": {
+   "coverage": 0,
+   "same_test": 20,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/tokenizer_core.py",
+  "line": 1406,
+  "fn": "_scan_numeric_escape",
+  "accepted": false,
+  "n_flips": 4,
+  "n_deep": 3,
+  "decoys": {
+   "coverage": 0,
+   "same_test": 20,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/tokenizer_core.py",
+  "line": 766,
+  "fn": "_decode_unicode_identifiers",
+  "accepted": false,
+  "n_flips": 5,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 0,
+   "same_test": 2,
+   "same_class": 17,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/tokenizer_core.py",
+  "line": 741,
+  "fn": "_decode_unicode_identifiers",
+  "accepted": false,
+  "n_flips": 5,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 1,
+   "same_test": 1,
+   "same_class": 17,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/dialects/athena.py",
+  "line": 144,
+  "fn": "_tokenize_as_hive",
+  "accepted": false,
+  "n_flips": 7,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 17,
+   "same_test": 0,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/dialects/athena.py",
+  "line": 150,
+  "fn": "_tokenize_as_hive",
+  "accepted": false,
+  "n_flips": 4,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 12,
+   "same_test": 8,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/dialects/athena.py",
+  "line": 145,
+  "fn": "_tokenize_as_hive",
+  "accepted": false,
+  "n_flips": 4,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 20,
+   "same_test": 0,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/dialects/athena.py",
+  "line": 141,
+  "fn": "_tokenize_as_hive",
+  "accepted": false,
+  "n_flips": 4,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 20,
+   "same_test": 0,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/dialects/athena.py",
+  "line": 141,
+  "fn": "_tokenize_as_hive",
+  "accepted": false,
+  "n_flips": 4,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 20,
+   "same_test": 0,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/dialects/dialect.py",
+  "line": 3198,
+  "fn": "array_sort_order",
+  "accepted": false,
+  "n_flips": 12,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 12,
+   "same_test": 0,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/dialects/athena.py",
+  "line": 86,
+  "fn": "tokenize",
+  "accepted": false,
+  "n_flips": 7,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 17,
+   "same_test": 0,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/dialects/dialect.py",
+  "line": 3119,
+  "fn": "no_make_interval_sql",
+  "accepted": false,
+  "n_flips": 5,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 0,
+   "same_test": 19,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/dialects/dialect.py",
+  "line": 2365,
+  "fn": "build_trunc",
+  "accepted": false,
+  "n_flips": 7,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 17,
+   "same_test": 0,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/dialects/athena.py",
+  "line": 126,
+  "fn": "_may_be_hive",
+  "accepted": false,
+  "n_flips": 5,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 19,
+   "same_test": 0,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/dialects/athena.py",
+  "line": 126,
+  "fn": "_may_be_hive",
+  "accepted": false,
+  "n_flips": 5,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 19,
+   "same_test": 0,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/dialects/dialect.py",
+  "line": 3235,
+  "fn": "nth_value_from_sql",
+  "accepted": false,
+  "n_flips": 11,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 0,
+   "same_test": 13,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/dialects/dialect.py",
+  "line": 2788,
+  "fn": "_builder",
+  "accepted": false,
+  "n_flips": 9,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 5,
+   "same_test": 10,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/dialects/athena.py",
+  "line": 147,
+  "fn": "_tokenize_as_hive",
+  "accepted": false,
+  "n_flips": 4,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 16,
+   "same_test": 4,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/dialects/dialect.py",
+  "line": 1495,
+  "fn": "array_slice_to_slice_sql",
+  "accepted": false,
+  "n_flips": 9,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 0,
+   "same_test": 3,
+   "same_class": 12,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/dialects/athena.py",
+  "line": 131,
+  "fn": "_tokenize_as_hive",
+  "accepted": false,
+  "n_flips": 7,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 17,
+   "same_test": 0,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/dialects/duckdb.py",
+  "line": 131,
+  "fn": "to_json_path",
+  "accepted": false,
+  "n_flips": 4,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 19,
+   "same_test": 1,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/dialects/duckdb.py",
+  "line": 131,
+  "fn": "to_json_path",
+  "accepted": false,
+  "n_flips": 4,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 19,
+   "same_test": 1,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "M14",
+  "rel": "sqlglot/dialects/dialect.py",
+  "line": 2073,
+  "fn": "date_trunc_to_time",
+  "accepted": false,
+  "n_flips": 7,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 17,
+   "same_test": 0,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "R01",
+  "sha": "3ef895e9c",
+  "accepted": true,
+  "n_flips": 2,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 3,
+   "same_test": 19,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "R02",
+  "sha": "9e0aaf154",
+  "accepted": true,
+  "n_flips": 5,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 19,
+   "same_test": 0,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "R03",
+  "sha": "1f6b51a1b",
+  "accepted": true,
+  "n_flips": 3,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 2,
+   "same_test": 19,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "R04",
+  "sha": "fb46cd784",
+  "accepted": true,
+  "n_flips": 10,
+  "n_deep": 0,
+  "decoys": {
+   "coverage": 1,
+   "same_test": 13,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "R05",
+  "sha": "4098f37b9",
+  "accepted": true,
+  "n_flips": 15,
+  "n_deep": 1,
+  "decoys": {
+   "coverage": 8,
+   "same_test": 1,
+   "same_class": 0,
+   "random": 0
+  }
+ },
+ {
+  "id": "R06",
+  "sha": "c891883e9",
+  "accepted": true,
+  "n_flips": 5,
+  "n_deep": 1,
+  "decoys": {
+   "coverage": 19,
+   "same_test": 0,
+   "same_class": 0,
+   "random": 0
+  }
+ }
+]

@@ -1,0 +1,1906 @@
+[
+ {
+  "sha": "092da63c78b32888f75e9f1cabc6673193370f35",
+  "subject": "fix(bigquery): don't crash annotating PERCENTILE_CONT with one argument [CLAUDE] (#9665)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/typing/bigquery.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 17
+ },
+ {
+  "sha": "80a56359386a04fd48d453055c381346eb3e8b93",
+  "subject": "fix: preserve GREATEST/LEAST NULL semantics across dialects (#9661)",
+  "status": "ok",
+  "n_flipped": 3,
+  "flipped_idx": [
+   12992,
+   12996,
+   13816
+  ],
+  "files": [
+   "sqlglot/dialects/clickhouse.py",
+   "sqlglot/dialects/dialect.py",
+   "sqlglot/dialects/dremio.py",
+   "sqlglot/dialects/drill.py",
+   "sqlglot/dialects/druid.py",
+   "sqlglot/dialects/duckdb.py",
+   "sqlglot/dialects/exasol.py",
+   "sqlglot/dialects/hive.py",
+   "sqlglot/dialects/oracle.py",
+   "sqlglot/dialects/postgres.py",
+   "sqlglot/dialects/spark2.py",
+   "sqlglot/dialects/teradata.py",
+   "sqlglot/dialects/tsql.py",
+   "sqlglot/expressions/functions.py",
+   "sqlglot/generator.py",
+   "sqlglot/generators/duckdb.py",
+   "sqlglot/generators/oracle.py",
+   "sqlglot/generators/presto.py",
+   "sqlglot/generators/snowflake.py",
+   "sqlglot/generators/sqlite.py",
+   "sqlglot/transforms.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 426
+ },
+ {
+  "sha": "a9982280891a1096d1cc5d44083c8ded9c763053",
+  "subject": "fix(duckdb): include time of day in MONTHS_BETWEEN fractional months (#9657)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generator.py:5130\nerror: sqlglot/generator.py: patch does not apply\n"
+ },
+ {
+  "sha": "7d0a8852cba7ae28b4da63cc6ecf60538ded79a6",
+  "subject": "fix(duckdb): cast APPROX_QUANTILE after aggregate modifiers (#9666)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/generators/duckdb.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 59
+ },
+ {
+  "sha": "b967a18dfc29786c331e213fef24ef124690e51a",
+  "subject": "fix(presto): parse AT_TIMEZONE and WITH_TIMEZONE (#9663)",
+  "status": "ok",
+  "n_flipped": 6,
+  "flipped_idx": [
+   11027,
+   11032,
+   11033,
+   11034,
+   11035,
+   11036
+  ],
+  "files": [
+   "sqlglot/dialects/dialect.py",
+   "sqlglot/generators/bigquery.py",
+   "sqlglot/generators/duckdb.py",
+   "sqlglot/generators/postgres.py",
+   "sqlglot/generators/presto.py",
+   "sqlglot/parsers/presto.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 224
+ },
+ {
+  "sha": "97c39a9fb2a416234d79bbe6709461352a79762d",
+  "subject": "fix(bigquery): keep Monday week start when truncating to WEEK (#9662)",
+  "status": "ok",
+  "n_flipped": 4,
+  "flipped_idx": [
+   17351,
+   17353,
+   17355,
+   17356
+  ],
+  "files": [
+   "sqlglot/generators/bigquery.py",
+   "sqlglot/parsers/tsql.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 68
+ },
+ {
+  "sha": "07bdeb7fcb6dd38009452057d43eb9562d34c21d",
+  "subject": "fix(trino): generate CORRESPONDING for set operations (#9659)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/generators/athena.py",
+   "sqlglot/generators/dune.py",
+   "sqlglot/generators/trino.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 52
+ },
+ {
+  "sha": "f78f3f21474b42ec7a8331b54ff882519016fcb9",
+  "subject": "fix: type check and compile with mypy 2.5 [CLAUDE] (#9660)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/_typing.py",
+   "sqlglot/generator.py",
+   "sqlglot/generators/duckdb.py",
+   "sqlglot/jsonpath.py",
+   "sqlglot/optimizer/annotate_types.py",
+   "sqlglot/parser.py",
+   "sqlglot/parsers/databricks.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 138
+ },
+ {
+  "sha": "1daa50139761a8f7cb254c638b9b9cec42f91d7d",
+  "subject": "fix(optimizer): Prevent unsafe predicate pushdown through parenthesized outer joins  (#9651)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/optimizer/pushdown_predicates.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 43
+ },
+ {
+  "sha": "4d8b5d52404e37bbef1e91ae413275c13a4976fa",
+  "subject": "fix(optimizer): preserve GROUP BY on parenthesized numeric projections during subquery merging (#9610)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/optimizer/merge_subqueries.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 35
+ },
+ {
+  "sha": "d0e1a0b95f95b82e847f3e336287b6c05677a40b",
+  "subject": "fix(optimizer): preserve outer join rows when merging subqueries (#9608)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/optimizer/merge_subqueries.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 65
+ },
+ {
+  "sha": "913052e57fff56c66d23f3b6c7b6aedaa2aa0eeb",
+  "subject": "fix(optimizer)!: expand GROUP BY positions inside ROLLUP, CUBE and GROUPING SETS (#9606)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/dialects/dialect.py",
+   "sqlglot/dialects/hive.py",
+   "sqlglot/dialects/spark2.py",
+   "sqlglot/optimizer/qualify_columns.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 113
+ },
+ {
+  "sha": "98be6ba34441896a50505723ec95c3a898f59f86",
+  "subject": "fix(Databricks): Add support for bigint cast type in databricks (#9624)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/parsers/spark2.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 12
+ },
+ {
+  "sha": "d93d425605da1e638caf77efd2ec88787659467e",
+  "subject": "fix(snowflake): default SHOW INDEXES IN <name> to schema scope (#9619)",
+  "status": "ok",
+  "n_flipped": 2,
+  "flipped_idx": [
+   12774,
+   12775
+  ],
+  "files": [
+   "sqlglot/parsers/snowflake.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 12
+ },
+ {
+  "sha": "cc413fa52165e5915b8e0e4000d3d090e0657abf",
+  "subject": "fix(parser): parse joins after VALUES, UNNEST, and LATERAL sources (#9599)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/parser.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 34
+ },
+ {
+  "sha": "26f850dda8f5a6da6dcf7f0267d5844e44e22a32",
+  "subject": "fix(presto): type ARRAY_UNION, MAP_VALUES, array CONCAT and REVERSE for subscript offsets (#9592)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/dialects/dialect.py",
+   "sqlglot/generators/bigquery.py",
+   "sqlglot/generators/duckdb.py",
+   "sqlglot/typing/presto.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 133
+ },
+ {
+  "sha": "00dfe0686d238787298f39b828257c4da06a82df",
+  "subject": "fix(presto): preserve GREATEST and LEAST NULL semantics (#9594)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/presto.py:503\nerror: sqlglot/generators/presto.py: patch does not apply\n"
+ },
+ {
+  "sha": "7032d5a6f918eeeb6dc04fd063dedc3d10e292fe",
+  "subject": "fix(transpiler): use source types during SQL generation [CODEX] (#9535)",
+  "status": "ok",
+  "n_flipped": 3,
+  "flipped_idx": [
+   12969,
+   12971,
+   12972
+  ],
+  "files": [
+   "sqlglot/dialects/dialect.py",
+   "sqlglot/expressions/builders.py",
+   "sqlglot/generator.py",
+   "sqlglot/generators/duckdb.py",
+   "sqlglot/generators/postgres.py",
+   "sqlglot/generators/presto.py",
+   "sqlglot/generators/snowflake.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 404
+ },
+ {
+  "sha": "adb858c1133e32ab3b53c563aeb736feec96f1bc",
+  "subject": "fix(transpiler): defer subscript index shifts until the container type is known [CODEX] (#9531)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/typing/presto.py:3\nerror: sqlglot/typing/presto.py: patch does not apply\nerror: patch failed: sqlglot/expressions/builders.py:1162\nerror: sqlglot/expressions/builders.py: "
+ },
+ {
+  "sha": "75b4528059733e919d0612bda0f5c64985d4ea9c",
+  "subject": "fix(postgres,duckdb): preserve ON CONFLICT after CROSS and NATURAL joins (#9588)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/parser.py",
+   "sqlglot/parsers/duckdb.py",
+   "sqlglot/parsers/postgres.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 53
+ },
+ {
+  "sha": "5b6a73d9c0ff6ad886cb1e259447d3d379e23fde",
+  "subject": "fix(snowflake): parse SHOW SEMANTIC commands (#9591)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parsers/snowflake.py:934\nerror: sqlglot/parsers/snowflake.py: patch does not apply\n"
+ },
+ {
+  "sha": "e56e68afc9ea2277a43e6a00f3810be4d70183eb",
+  "subject": "fix(snowflake): infer NVL2 type from its return values (#9570)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/typing/snowflake.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 28
+ },
+ {
+  "sha": "e2572202880cc3485396602bc80c9eed413e98b7",
+  "subject": "fix(parser): stop target fallback on recursion exhaustion (#9584)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parser.py:2413\nerror: sqlglot/parser.py: patch does not apply\n"
+ },
+ {
+  "sha": "dae69ec17e687d62b2c811152435e2beca01769e",
+  "subject": "fix(spark): parse IN (VALUES ...) subqueries whose first row isn't a literal (#9587)",
+  "status": "ok",
+  "n_flipped": 2,
+  "flipped_idx": [
+   14841,
+   14842
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ],
+  "n_exceptions": 1,
+  "patch_lines": 27
+ },
+ {
+  "sha": "0f60478b67d4fec8e34b1ed50c9feee4dc2c32c1",
+  "subject": "fix(spark): allow VALUES and INSERT as identifiers (#9585)",
+  "status": "ok",
+  "n_flipped": 110,
+  "flipped_idx": [
+   240,
+   241,
+   302,
+   431,
+   711,
+   712,
+   715,
+   716,
+   719,
+   720,
+   723,
+   724,
+   727,
+   728,
+   3161,
+   3462,
+   3463,
+   3464,
+   3465,
+   3466,
+   3467,
+   4052,
+   4053,
+   4054,
+   4055,
+   4056,
+   4057,
+   4058,
+   4059,
+   4369,
+   4370,
+   4371,
+   4381,
+   4382,
+   4383,
+   5119,
+   5141,
+   5721,
+   5723,
+   6902,
+   8214,
+   9192,
+   9670,
+   9671,
+   9672,
+   9673,
+   9674,
+   9675,
+   9676,
+   9677,
+   9678,
+   9679,
+   9680,
+   9681,
+   9682,
+   9683,
+   9684,
+   9685,
+   9686,
+   9687
+  ],
+  "files": [
+   "sqlglot/parser.py",
+   "sqlglot/parsers/spark2.py"
+  ],
+  "n_exceptions": 109,
+  "patch_lines": 154
+ },
+ {
+  "sha": "91bce77b0412d3d00f92420d291a983c416815dc",
+  "subject": "fix(bigquery, sqlite): push down subquery alias column names (#9569)",
+  "status": "ok",
+  "n_flipped": 1,
+  "flipped_idx": [
+   15647
+  ],
+  "files": [
+   "sqlglot/generators/bigquery.py",
+   "sqlglot/generators/sqlite.py",
+   "sqlglot/transforms.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 122
+ },
+ {
+  "sha": "9108dcb86867f33609f44546d93fe505fe3f5aca",
+  "subject": "fix(databricks): annotate CARDINALITY as INT via dedicated exp.Cardinality (#9541)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/expressions/array.py",
+   "sqlglot/typing/databricks.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 27
+ },
+ {
+  "sha": "fe81049528532139d00495c27e45a64512e1c398",
+  "subject": "fix(clickhouse): parse GROUP_CONCAT separator argument (#9568)",
+  "status": "ok",
+  "n_flipped": 5,
+  "flipped_idx": [
+   741,
+   742,
+   743,
+   744,
+   745
+  ],
+  "files": [
+   "sqlglot/parsers/clickhouse.py"
+  ],
+  "n_exceptions": 1,
+  "patch_lines": 29
+ },
+ {
+  "sha": "336130bcd97d401b67010eb05f98f1a8fb0bd1a1",
+  "subject": "fix(duckdb): support DEFER_BINDING on CREATE VIEW (#9565)",
+  "status": "ok",
+  "n_flipped": 6,
+  "flipped_idx": [
+   4834,
+   4835,
+   4836,
+   4837,
+   4838,
+   4839
+  ],
+  "files": [
+   "sqlglot/expressions/properties.py",
+   "sqlglot/generator.py",
+   "sqlglot/generators/duckdb.py",
+   "sqlglot/parsers/duckdb.py"
+  ],
+  "n_exceptions": 2,
+  "patch_lines": 68
+ },
+ {
+  "sha": "36eab06041c3cf48aa86d07ba712cbc5b1e07582",
+  "subject": "fix(postgres): parse column renames without COLUMN (#9557)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/parsers/postgres.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 12
+ },
+ {
+  "sha": "a172c3b84c8de94c4e517334fdb937975340a1d8",
+  "subject": "fix(oracle): generate TIMESTAMPLTZ as WITH LOCAL TIME ZONE",
+  "status": "ok",
+  "n_flipped": 3,
+  "flipped_idx": [
+   9046,
+   9047,
+   9048
+  ],
+  "files": [
+   "sqlglot/generators/oracle.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 25
+ },
+ {
+  "sha": "dcbcd067c8ff0e67add94e9e594ea2d63a043ba0",
+  "subject": "fix(optimizer)!: preserve nullability across outer joins [CODEX] (#9545)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/optimizer/annotate_types.py",
+   "sqlglot/optimizer/pushdown_predicates.py",
+   "sqlglot/optimizer/scope.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 223
+ },
+ {
+  "sha": "a302c9feaa9b81f2a95c33a5446e1bf0bd7ed91c",
+  "subject": "fix(exasol): parse single-quoted column aliases without AS",
+  "status": "ok",
+  "n_flipped": 2,
+  "flipped_idx": [
+   6415,
+   6416
+  ],
+  "files": [
+   "sqlglot/parsers/exasol.py"
+  ],
+  "n_exceptions": 2,
+  "patch_lines": 12
+ },
+ {
+  "sha": "15e798c5197194f577967fc18f9c37c2314d18a1",
+  "subject": "fix(druid): infer integer literal types by value for Druid (#9498)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/dialects/druid.py:1\nerror: sqlglot/dialects/druid.py: patch does not apply\n"
+ },
+ {
+  "sha": "53f128bb0299e82d36282d3c8cf658bfbe51c104",
+  "subject": "fix(duckdb): drop T-SQL MAX length modifiers",
+  "status": "ok",
+  "n_flipped": 1,
+  "flipped_idx": [
+   4710
+  ],
+  "files": [
+   "sqlglot/generators/duckdb.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 19
+ },
+ {
+  "sha": "65e93939e21b7d54aa9f7836305a70d1af6a1f86",
+  "subject": "fix(optimizer): preserve table-function column names during canonicalization (#9546)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/optimizer/canonicalize_internal_names.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 93
+ },
+ {
+  "sha": "d0f0023ca2196e9e455c03fe4182ad90fa63f178",
+  "subject": "fix(postgres): preserve hex literal types and lowercase MD5 digests [CODEX] (#9538)",
+  "status": "ok",
+  "n_flipped": 22,
+  "flipped_idx": [
+   6063,
+   6069,
+   6075,
+   6081,
+   6087,
+   6093,
+   6099,
+   7778,
+   7787,
+   7805,
+   7823,
+   7841,
+   7859,
+   9648,
+   9649,
+   9650,
+   9653,
+   9654,
+   9655,
+   9656,
+   16826,
+   16827
+  ],
+  "files": [
+   "sqlglot/dialects/trino.py",
+   "sqlglot/expressions/query.py",
+   "sqlglot/generators/postgres.py",
+   "sqlglot/parser.py",
+   "sqlglot/parsers/postgres.py",
+   "sqlglot/parsers/sqlite.py",
+   "sqlglot/tokenizer_core.py",
+   "sqlglot/tokens.py",
+   "sqlglot/typing/__init__.py"
+  ],
+  "n_exceptions": 2,
+  "patch_lines": 264
+ },
+ {
+  "sha": "ce94174c11717ad3022115ea63f642ffa3bb5f15",
+  "subject": "fix(parser): report recursion limit failures as parse errors (#9548)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parser.py:2410\nerror: sqlglot/parser.py: patch does not apply\n"
+ },
+ {
+  "sha": "4098f37b92146495e6b1aff0dafa059c6d40ac85",
+  "subject": "fix(presto): coerce MD5 and SHA inputs to binary [CODEX] (#9529)",
+  "status": "ok",
+  "n_flipped": 15,
+  "flipped_idx": [
+   6562,
+   6563,
+   6569,
+   6571,
+   6586,
+   6588,
+   6595,
+   6596,
+   10686,
+   10687,
+   10688,
+   10689,
+   16822,
+   16823,
+   16825
+  ],
+  "files": [
+   "sqlglot/generators/presto.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 89
+ },
+ {
+  "sha": "7a5f7ee6887c34377bad8fe95ed5538c8e237c90",
+  "subject": "fix(postgres): preserve Trino hex MD5 digests [CODEX] (#9530)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/postgres.py:542\nerror: sqlglot/generators/postgres.py: patch does not apply\n"
+ },
+ {
+  "sha": "c37480614b2f4d4586419dac6a478f823ab45a95",
+  "subject": "fix(clickhouse): infer integer literal types by value for ClickHouse (#9425)",
+  "status": "ok",
+  "n_flipped": 1,
+  "flipped_idx": [
+   852
+  ],
+  "files": [
+   "sqlglot/dialects/clickhouse.py",
+   "sqlglot/parsers/clickhouse.py",
+   "sqlglot/typing/clickhouse.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 152
+ },
+ {
+  "sha": "82679f67a88c2e5aab1b3c3b0676bbd41e04a4b2",
+  "subject": "fix(doris): parse and generate ALTER TABLE comments (#9525)",
+  "status": "ok",
+  "n_flipped": 5,
+  "flipped_idx": [
+   4328,
+   4329,
+   4331,
+   4332,
+   4333
+  ],
+  "files": [
+   "sqlglot/generators/doris.py",
+   "sqlglot/parsers/doris.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 126
+ },
+ {
+  "sha": "ced0244a5f3f733ad18f286d854226b90b6a71fe",
+  "subject": "fix(mysql): report unsupported percentile functions [CODEX] (#9524)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/generators/doris.py",
+   "sqlglot/generators/mysql.py",
+   "sqlglot/generators/singlestore.py",
+   "sqlglot/generators/starrocks.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 62
+ },
+ {
+  "sha": "c3d7a39a7cc009688b087440d0a4169bc19d111e",
+  "subject": "fix(postgres): use EXTRACT(ISODOW) for ISO day of week (#9522)",
+  "status": "ok",
+  "n_flipped": 1,
+  "flipped_idx": [
+   9555
+  ],
+  "files": [
+   "sqlglot/generators/postgres.py",
+   "sqlglot/generators/redshift.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 26
+ },
+ {
+  "sha": "08ce44316105f0c67ea542493ed1299bea052e52",
+  "subject": "fix(postgres): accept numeric separators regardless of version",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/dialects/postgres.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 13
+ },
+ {
+  "sha": "c5d3be05c6f7ecf6d5fc0af21cb0f3e7dc6f26ed",
+  "subject": "fix(postgres): parse underscores in decimal numeric literals",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/dialects/postgres.py:23\nerror: sqlglot/dialects/postgres.py: patch does not apply\n"
+ },
+ {
+  "sha": "a6bbacbd54983319953b83e26c0280fda76db8d5",
+  "subject": "fix(optimizer): preserve window projections referenced by correlated subqueries (#9523)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/optimizer/merge_subqueries.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 25
+ },
+ {
+  "sha": "db182806975ed67bcf7e1d067f1c3950d684ebda",
+  "subject": "fix(doris): preserve colon keys in GET_JSON_STRING and validate arity (#9526)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parsers/doris.py:1\nerror: sqlglot/parsers/doris.py: patch does not apply\n"
+ },
+ {
+  "sha": "839d33788e4fc90e9283d092b1b1a796ba74d1ab",
+  "subject": "fix(doris): name unnamed struct fields by position",
+  "status": "ok",
+  "n_flipped": 2,
+  "flipped_idx": [
+   4359,
+   4360
+  ],
+  "files": [
+   "sqlglot/generators/doris.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 21
+ },
+ {
+  "sha": "641948b6f9641a7fc7feec16744e5145b674ddc0",
+  "subject": "fix(snowflake): parse SHOW INDEXES statements",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parsers/snowflake.py:877\nerror: sqlglot/parsers/snowflake.py: patch does not apply\n"
+ },
+ {
+  "sha": "77b204e97b9f9f98d4f223dff52b98908b969cd9",
+  "subject": "fix(doris): generate native approximate percentiles and ISO weekdays",
+  "status": "ok",
+  "n_flipped": 329,
+  "flipped_idx": [
+   575,
+   578,
+   581,
+   584,
+   745,
+   870,
+   898,
+   905,
+   912,
+   919,
+   926,
+   1541,
+   1591,
+   1607,
+   1622,
+   1637,
+   1652,
+   1667,
+   1672,
+   1689,
+   1693,
+   1780,
+   1889,
+   1893,
+   2056,
+   2065,
+   2098,
+   2106,
+   2164,
+   2172,
+   2178,
+   2182,
+   2193,
+   2543,
+   2565,
+   2614,
+   2678,
+   2722,
+   2923,
+   2936,
+   3172,
+   3186,
+   3548,
+   3554,
+   3570,
+   3592,
+   3608,
+   3613,
+   3623,
+   3631,
+   3636,
+   3640,
+   3648,
+   3658,
+   3666,
+   3702,
+   3712,
+   3725,
+   3752,
+   3761
+  ],
+  "files": [
+   "sqlglot/generators/doris.py"
+  ],
+  "n_exceptions": 329,
+  "patch_lines": 37
+ },
+ {
+  "sha": "c8f86a3919fd5edbb6e5fc4879e63633c5cfa232",
+  "subject": "fix(lineage): resolve columns inside parenthesized queries (#9504)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/lineage.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 47
+ },
+ {
+  "sha": "3bf93e9181229d8ae6e741fc017c7c52582ddb2f",
+  "subject": "fix(doris): generate CURRENT_CATALOG with parentheses",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/doris.py:67\nerror: sqlglot/generators/doris.py: patch does not apply\n"
+ },
+ {
+  "sha": "f33d7b6d88e511a851571a39ba789a75cdadeb3d",
+  "subject": "fix(doris): preserve TIMESTAMPTZ and its precision",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/doris.py:686\nerror: sqlglot/generators/doris.py: patch does not apply\n"
+ },
+ {
+  "sha": "f51759235271199e939f95ae3d83eb4cd8e2d4d7",
+  "subject": "fix(exasol): recognize ^= as a not-equal operator",
+  "status": "ok",
+  "n_flipped": 1,
+  "flipped_idx": [
+   6413
+  ],
+  "files": [
+   "sqlglot/dialects/exasol.py"
+  ],
+  "n_exceptions": 1,
+  "patch_lines": 12
+ },
+ {
+  "sha": "647920df8d0d0529a05e8b0d308c89bca743a9f7",
+  "subject": "fix(bigquery): give a FROM-less SELECT a single-row source (#9501)",
+  "status": "ok",
+  "n_flipped": 3,
+  "flipped_idx": [
+   4895,
+   4898,
+   5363
+  ],
+  "files": [
+   "sqlglot/generators/bigquery.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 47
+ },
+ {
+  "sha": "8883188b8e82386be6d07e77bcb99f2f113cd49f",
+  "subject": "fix(bigquery): diff TIMESTAMPs through DATETIME for WEEK and longer units (#9482)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/bigquery.py:86\nerror: sqlglot/generators/bigquery.py: patch does not apply\n"
+ },
+ {
+  "sha": "ea36c96eb6282a7a89bbf5f42f52d85b20a1095d",
+  "subject": "fix(snowflake): infer integer type for date subtraction (#9496)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/typing/snowflake.py:59\nerror: sqlglot/typing/snowflake.py: patch does not apply\n"
+ },
+ {
+  "sha": "412e69ce2e5563b93771d787cf6fd12ff5b8f327",
+  "subject": "fix(duckdb): preserve slices with omitted start (#9491)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parsers/duckdb.py:516\nerror: sqlglot/parsers/duckdb.py: patch does not apply\n"
+ },
+ {
+  "sha": "8acc3190d5f1e6c23d36ecb44a88124bdd6320cf",
+  "subject": "fix(bigquery): keep DIV operands grouped when transpiling (#9483)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/generator.py",
+   "sqlglot/generators/duckdb.py",
+   "sqlglot/generators/hive.py",
+   "sqlglot/generators/mysql.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 120
+ },
+ {
+  "sha": "3eb5f2c25a637b95b762e0522f1c0481b9b45a70",
+  "subject": "fix(optimizer): scope date interval folding by dialect (#9488)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/dialects/spark2.py:10\nerror: sqlglot/dialects/spark2.py: patch does not apply\nerror: patch failed: sqlglot/dialects/duckdb.py:18\nerror: sqlglot/dialects/duckdb.py: patch d"
+ },
+ {
+  "sha": "e4bc3c45cc07f803b10f704dc58a084e115a1487",
+  "subject": "fix(duckdb): preserve bare JSON keys (#9494)",
+  "status": "ok",
+  "n_flipped": 101,
+  "flipped_idx": [
+   5076,
+   5077,
+   5589,
+   5590,
+   5591,
+   5592,
+   5593,
+   5594,
+   5595,
+   5596,
+   5597,
+   5598,
+   5599,
+   5600,
+   5601,
+   5602,
+   5603,
+   5604,
+   5605,
+   5606,
+   5607,
+   5608,
+   5609,
+   5610,
+   5611,
+   5612,
+   5613,
+   5614,
+   5615,
+   5616,
+   5617,
+   5618,
+   5619,
+   5620,
+   5621,
+   5622,
+   5623,
+   5624,
+   5625,
+   5626,
+   5627,
+   5628,
+   5629,
+   5630,
+   5631,
+   5632,
+   5633,
+   5634,
+   5635,
+   5636,
+   5637,
+   5638,
+   5639,
+   5640,
+   5641,
+   5642,
+   5643,
+   5644,
+   5645,
+   5646
+  ],
+  "files": [
+   "sqlglot/dialects/duckdb.py"
+  ],
+  "n_exceptions": 6,
+  "patch_lines": 41
+ },
+ {
+  "sha": "a91a7ebadccab0e7baca510cd5a655c464d6ebed",
+  "subject": "fix: Add support for Snowflake CONCAT_WS numeric type annotation (#9489)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/typing/snowflake.py:25\nerror: sqlglot/typing/snowflake.py: patch does not apply\n"
+ },
+ {
+  "sha": "c4f748e0d51c6d02d0ae60c3939fadb61e0f19a7",
+  "subject": "fix(expressions): preserve negative decimal literal precision (#9493)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/expressions/core.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 13
+ },
+ {
+  "sha": "52df48f7ebbd4223db08a4820cf4e93d82a463e7",
+  "subject": "fix(snowflake): DIV0NULL returns NULL for NULL dividend (#9427)",
+  "status": "ok",
+  "n_flipped": 12,
+  "flipped_idx": [
+   13630,
+   13631,
+   13632,
+   13633,
+   13634,
+   13635,
+   13636,
+   13637,
+   13638,
+   13639,
+   13640,
+   13641
+  ],
+  "files": [
+   "sqlglot/parsers/snowflake.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 17
+ },
+ {
+  "sha": "71afc41366bbd5796b0bc0efe32f8bbfaf73604f",
+  "subject": "fix(optimizer): preserve time when folding date intervals (#9485)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/optimizer/simplify.py:1395\nerror: sqlglot/optimizer/simplify.py: patch does not apply\n"
+ },
+ {
+  "sha": "976ddf9a80b83d3dfeb9b88b875e44f8d1f6c075",
+  "subject": "fix(duckdb,postgres): parse 'ago' modifier in INTERVAL strings (#9436)",
+  "status": "ok",
+  "n_flipped": 4,
+  "flipped_idx": [
+   10395,
+   10397,
+   10403,
+   10404
+  ],
+  "files": [
+   "sqlglot/expressions/builders.py",
+   "sqlglot/parser.py",
+   "sqlglot/parsers/postgres.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 93
+ },
+ {
+  "sha": "21d0e1832fb1704928d2c02f5429022954023803",
+  "subject": "fix(duckdb): preserve null values for Snowflake MAX_BY and MIN_BY (#9484)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/duckdb.py:1178\nerror: sqlglot/generators/duckdb.py: patch does not apply\n"
+ },
+ {
+  "sha": "9e0aaf15465cf58a0881e28ee0deeaf8a711b257",
+  "subject": "fix(clickhouse): preserve dateDiff boundary counts",
+  "status": "ok",
+  "n_flipped": 5,
+  "flipped_idx": [
+   386,
+   575,
+   578,
+   581,
+   584
+  ],
+  "files": [
+   "sqlglot/parsers/clickhouse.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 15
+ },
+ {
+  "sha": "6368089af0b710706be47f853ad9f278f2d95c51",
+  "subject": "fix(doris): preserve the separator in GROUP_CONCAT with DISTINCT",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/doris.py:84\nerror: sqlglot/generators/doris.py: patch does not apply\n"
+ },
+ {
+  "sha": "0c6ca32315af24f5170e43956bab01bf60fc0bb6",
+  "subject": "fix(clickhouse): distinguish approximate and exact quantiles",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/typing/clickhouse.py:1\nerror: sqlglot/typing/clickhouse.py: patch does not apply\nerror: patch failed: sqlglot/parsers/clickhouse.py:465\nerror: sqlglot/parsers/clickhouse.p"
+ },
+ {
+  "sha": "c87f34221f5732b482e32b02ad92c8b77fba7179",
+  "subject": "fix(clickhouse): preserve DAY_OF_WEEK alias arguments",
+  "status": "ok",
+  "n_flipped": 3,
+  "flipped_idx": [
+   235,
+   236,
+   237
+  ],
+  "files": [
+   "sqlglot/parsers/clickhouse.py"
+  ],
+  "n_exceptions": 1,
+  "patch_lines": 14
+ },
+ {
+  "sha": "96f87cf54ac4ee392ef69a7a00d6516da594d493",
+  "subject": "fix(bigquery): cast the DATETIME side of a comparison with a TIMESTAMP (#9461)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/bigquery.py:58\nerror: sqlglot/generators/bigquery.py: patch does not apply\n"
+ },
+ {
+  "sha": "d5604439386dd7092069b8938d5a9dffd7608c82",
+  "subject": "fix(oracle): preserve built-in names during qualification [CODEX] (#9472)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/optimizer/qualify_columns.py:10\nerror: sqlglot/optimizer/qualify_columns.py: patch does not apply\nerror: patch failed: sqlglot/dialects/dialect.py:558\nerror: sqlglot/diale"
+ },
+ {
+  "sha": "f5b22c1d29f9f026eb0ab0122b842836f6a787ef",
+  "subject": "fix(tsql): infer integer literal types by value for T-SQL / Fabric (#9465)",
+  "status": "no_python_source_change"
+ },
+ {
+  "sha": "1ff6e96406f395fd8b9ef6b4b86b8d9f18bf05c8",
+  "subject": "fix(mysql): infer integer literal types by value for MySQL, Doris, SingleStore, and StarRocks (#9422)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/typing/__init__.py:42\nerror: sqlglot/typing/__init__.py: patch does not apply\nerror: patch failed: sqlglot/dialects/starrocks.py:4\nerror: sqlglot/dialects/starrocks.py: pa"
+ },
+ {
+  "sha": "471d31dd99afd3be76fcfc4292939615a979c8d6",
+  "subject": "fix: correct ISO weekday numbering in Spark and SingleStore (#9471)",
+  "status": "ok",
+  "n_flipped": 3,
+  "flipped_idx": [
+   11013,
+   11492,
+   13196
+  ],
+  "files": [
+   "sqlglot/generators/singlestore.py",
+   "sqlglot/generators/spark2.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 28
+ },
+ {
+  "sha": "1f6b51a1b8ac9313a9c4ee68cdc76a93b5686165",
+  "subject": "fix(postgres): generate STRUCT as ROW (#9469)",
+  "status": "ok",
+  "n_flipped": 3,
+  "flipped_idx": [
+   10431,
+   10432,
+   10433
+  ],
+  "files": [
+   "sqlglot/generators/postgres.py",
+   "sqlglot/generators/redshift.py",
+   "sqlglot/parsers/postgres.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 50
+ },
+ {
+  "sha": "a7124cf8e695a28cdac946837111949d55ed20d2",
+  "subject": "fix(duckdb): handle dynamic time zones in BigQuery TIMESTAMP (#9448)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/duckdb.py:3233\nerror: sqlglot/generators/duckdb.py: patch does not apply\n"
+ },
+ {
+  "sha": "b930f0dc17dac811159a243bdf61d48c01bb8fae",
+  "subject": "fix(duckdb): transpile BigQuery CURRENT_DATETIME [CODEX] (#9447)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/duckdb.py:2979\nerror: sqlglot/generators/duckdb.py: patch does not apply\n"
+ },
+ {
+  "sha": "3cec252a93b74af7e962fd8799a452973c6b50af",
+  "subject": "fix(optimizer): keep columns with same name as merge columns (#9435)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/optimizer/qualify_columns.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 30
+ },
+ {
+  "sha": "b98a2181914444bbce884c2a022a4c08c98c26ea",
+  "subject": "fix(clickhouse): normalize dateDiff unit aliases (#9463)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parsers/clickhouse.py:44\nerror: sqlglot/parsers/clickhouse.py: patch does not apply\n"
+ },
+ {
+  "sha": "505f20561d4894648f0105eef1e9d4a850c75bb4",
+  "subject": "fix(bigquery): infer decimal division types for fractional literals (#9423)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/optimizer/annotate_types.py:104\nerror: sqlglot/optimizer/annotate_types.py: patch does not apply\n"
+ },
+ {
+  "sha": "b08c2e47d7684f320d3eaa3c154e9e1c49d88ae2",
+  "subject": "fix(optimizer): scope subqueries in UNNEST expressions (#9462)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/optimizer/scope.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 15
+ },
+ {
+  "sha": "c18a250655ef9df7b0812783594179688e6556af",
+  "subject": "fix(doris): generate native SQL for conditional counts, quantiles, JSON scalars, and date differences",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parsers/doris.py:73\nerror: sqlglot/parsers/doris.py: patch does not apply\nerror: patch failed: sqlglot/generators/doris.py:5\nerror: sqlglot/generators/doris.py: patch does"
+ },
+ {
+  "sha": "a3f9d24f20ceb3fda2bd2a602d2cb4a5471d36c6",
+  "subject": "fix(clickhouse): preserve lambda arguments in arrayMin and arrayMax",
+  "status": "ok",
+  "n_flipped": 4,
+  "flipped_idx": [
+   87,
+   88,
+   89,
+   90
+  ],
+  "files": [
+   "sqlglot/parsers/clickhouse.py"
+  ],
+  "n_exceptions": 4,
+  "patch_lines": 33
+ },
+ {
+  "sha": "5cdd18cdae600280c34d74c9d306b998f11d0150",
+  "subject": "fix(doris): preserve native QUALIFY clauses",
+  "status": "ok",
+  "n_flipped": 1,
+  "flipped_idx": [
+   4260
+  ],
+  "files": [
+   "sqlglot/generators/doris.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 12
+ },
+ {
+  "sha": "861fff4640c39c8a6acd19a9d27c1ea8923c9ceb",
+  "subject": "fix(doris): support lambdas in ARRAY_FIRST and ARRAY_LAST",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/doris.py:71\nerror: sqlglot/generators/doris.py: patch does not apply\n"
+ },
+ {
+  "sha": "d2a892be2f0b96b44c43758e1c23e433f3ed4de5",
+  "subject": "fix(doris): preserve TRY_CAST on output",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/doris.py:61\nerror: sqlglot/generators/doris.py: patch does not apply\n"
+ },
+ {
+  "sha": "afaf3cd4be6efb870ac6aeca4460bb16c3f72ade",
+  "subject": "fix(doris): generate ARRAY_SIZE for array length",
+  "status": "ok",
+  "n_flipped": 1,
+  "flipped_idx": [
+   4247
+  ],
+  "files": [
+   "sqlglot/generators/doris.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 12
+ },
+ {
+  "sha": "fa58bbfa96c8d8b8f0770c3a8753fbb78365327c",
+  "subject": "fix(postgres): count week boundaries in BigQuery DATE_DIFF (#9449)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/generators/postgres.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 65
+ },
+ {
+  "sha": "6fdb9b457a2fbc9f98ba060c6d43faee5a9b4f6a",
+  "subject": "fix(doris): preserve struct field names and type separators (#9446)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parsers/doris.py:24\nerror: sqlglot/parsers/doris.py: patch does not apply\nerror: patch failed: sqlglot/generators/doris.py:635\nerror: sqlglot/generators/doris.py: patch do"
+ },
+ {
+  "sha": "9aa833586b23d6b8fcae8ef47afc97933082fe01",
+  "subject": "fix(optimizer): annotate APPROX_QUANTILE by its input type for DuckDB (#9418)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/typing/duckdb.py:181\nerror: sqlglot/typing/duckdb.py: patch does not apply\nerror: patch failed: sqlglot/generators/duckdb.py:5038\nerror: sqlglot/generators/duckdb.py: patc"
+ },
+ {
+  "sha": "ae43b8423c9ae094aa30c89746b3a09e32e0bcc5",
+  "subject": "fix(presto): fold the sign before a quoted interval amount (#9443)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parsers/presto.py:191\nerror: sqlglot/parsers/presto.py: patch does not apply\n"
+ },
+ {
+  "sha": "5cea9140e54f9a27e5402ba078a9011434710e2d",
+  "subject": "fix(spark): respect comparison and predicate precedence (#9445)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parsers/spark2.py:134\nerror: sqlglot/parsers/spark2.py: patch does not apply\n"
+ },
+ {
+  "sha": "3ef895e9c92cdac4f2d7ab0dce3d592707d6369b",
+  "subject": "fix(doris): preserve fractional seconds in timestamp literals",
+  "status": "ok",
+  "n_flipped": 2,
+  "flipped_idx": [
+   4385,
+   4387
+  ],
+  "files": [
+   "sqlglot/generators/doris.py",
+   "sqlglot/parsers/doris.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 32
+ },
+ {
+  "sha": "675a832f22914db2edb156829ed624df73608485",
+  "subject": "fix(doris): parse versioned types and timezone-naive timestamps",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parsers/doris.py:84\nerror: sqlglot/parsers/doris.py: patch does not apply\nerror: patch failed: sqlglot/dialects/doris.py:24\nerror: sqlglot/dialects/doris.py: patch does no"
+ },
+ {
+  "sha": "84c8014e77981fdb75ac132f23d4f1bfb2875b66",
+  "subject": "fix(doris): preserve native full outer, semi, and anti joins",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/doris.py:2\nerror: sqlglot/generators/doris.py: patch does not apply\n"
+ },
+ {
+  "sha": "1dfe289b9c5d662321fc1adb45fcb2f3ec76e1df",
+  "subject": "fix(doris): parse and generate variadic MAP constructors",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parsers/doris.py:1\nerror: sqlglot/parsers/doris.py: patch does not apply\nerror: patch failed: sqlglot/generators/doris.py:9\nerror: sqlglot/generators/doris.py: patch does "
+ },
+ {
+  "sha": "e63ad0fb6a977390f8472da6450e8b17a6e9005f",
+  "subject": "fix(optimizer): annotate APPROX_PERCENTILE by its input type for Presto/Trino (#9414)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/typing/presto.py:1\nerror: sqlglot/typing/presto.py: patch does not apply\n"
+ },
+ {
+  "sha": "b8a0597def0418f28f24afe764dad9551a833740",
+  "subject": "fix(optimizer): annotate DATE_TRUNC by its arg type for Presto/Trino (#9413)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/typing/presto.py:21\nerror: sqlglot/typing/presto.py: patch does not apply\n"
+ },
+ {
+  "sha": "85dcfab5b2af3b101d55f09c72bd7ede3f6895b9",
+  "subject": "fix(optimizer): preserve date and interval arithmetic order (#9421)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/optimizer/simplify.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 46
+ },
+ {
+  "sha": "e356698c9e1e485d9623589ae438f316f672700b",
+  "subject": "fix(spark): parse OUTER/INNER/CROSS as identifiers and expressions in PIVOT aggregations (#9442)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parsers/spark2.py:42\nerror: sqlglot/parsers/spark2.py: patch does not apply\n"
+ },
+ {
+  "sha": "ab8753a25bcbf03db96f97509959c58a3f19b7d1",
+  "subject": "fix(dremio): infer integer literal types for Dremio (#9424)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/dialects/dremio.py:1\nerror: sqlglot/dialects/dremio.py: patch does not apply\n"
+ },
+ {
+  "sha": "cce8bd3bf7a884428b0df9402f57427bb3b09e71",
+  "subject": "fix(hive): infer integer literal types by value in Hive and Spark [CODEX] (#9398)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/typing/spark2.py:4\nerror: sqlglot/typing/spark2.py: patch does not apply\nerror: patch failed: sqlglot/parsers/spark2.py:42\nerror: sqlglot/parsers/spark2.py: patch does not"
+ },
+ {
+  "sha": "a4c3e5e5b90e994b3a3fb7e1eb73a88940de3f9a",
+  "subject": "fix(sqlite): compare dates with interval arithmetic results as datetimes (#9419)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/generators/sqlite.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 238
+ },
+ {
+  "sha": "e9c80d46f17ec7d1c08085296a7d300831fa9b70",
+  "subject": "fix(parser)!: parse MATCH_RECOGNIZE as a postfix of its relation (#9402)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parser.py:2006\nerror: sqlglot/parser.py: patch does not apply\n"
+ },
+ {
+  "sha": "ed5b9f9b42c7ee7005da86dc8e34cff1387f23d5",
+  "subject": "fix(postgres): preserve the <=> extension operator (#9417)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parsers/postgres.py:2\nerror: sqlglot/parsers/postgres.py: patch does not apply\n"
+ },
+ {
+  "sha": "2c7c416314cbb366acc30af253f48dff1474f53a",
+  "subject": "fix(postgres)!: preserve LIKE function argument order [CODEX] (#9416)",
+  "status": "ok",
+  "n_flipped": 2,
+  "flipped_idx": [
+   9977,
+   9978
+  ],
+  "files": [
+   "sqlglot/parsers/materialize.py",
+   "sqlglot/parsers/postgres.py",
+   "sqlglot/parsers/risingwave.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 48
+ },
+ {
+  "sha": "1bd4f3c5c05ac3a6c68c7fad995544b8a8066b5a",
+  "subject": "fix(optimizer): annotate CURRENT_TIMESTAMP as TIMESTAMPTZ for Presto/Trino (#9412)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/typing/presto.py:25\nerror: sqlglot/typing/presto.py: patch does not apply\n"
+ },
+ {
+  "sha": "5d6f7f0bd21a47b372c3b83948aa563fc0dfcbd7",
+  "subject": "fix(bigquery): infer GEOGRAPHY for ST_GEOGFROMGEOJSON (#9390)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/expressions/array.py",
+   "sqlglot/generators/bigquery.py",
+   "sqlglot/parser.py",
+   "sqlglot/typing/bigquery.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 68
+ },
+ {
+  "sha": "c891883e936dbeae7fb8af84ec96d43ac4dcbda0",
+  "subject": "fix(postgres): distinguish positional parameters from dollar-quoted strings [CODEX] (#9401)",
+  "status": "ok",
+  "n_flipped": 5,
+  "flipped_idx": [
+   5793,
+   7354,
+   9853,
+   9854,
+   9855
+  ],
+  "files": [
+   "sqlglot/dialects/materialize.py",
+   "sqlglot/dialects/risingwave.py",
+   "sqlglot/tokenizer_core.py",
+   "sqlglot/tokens.py"
+  ],
+  "n_exceptions": 5,
+  "patch_lines": 177
+ },
+ {
+  "sha": "70a5027e8637e28225577260e2f532da9c9821f2",
+  "subject": "fix(doris): rewrite filters on ordinary aggregates (#9400)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/doris.py:5\nerror: sqlglot/generators/doris.py: patch does not apply\n"
+ },
+ {
+  "sha": "eef45a566c8cf764dff6a20ca7068e3cdab33b08",
+  "subject": "fix(doris): preserve PostgreSQL ARRAY_AGG null semantics [CODEX] (#9399)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parsers/postgres.py:137\nerror: sqlglot/parsers/postgres.py: patch does not apply\nerror: patch failed: sqlglot/generators/doris.py:57\nerror: sqlglot/generators/doris.py: pa"
+ },
+ {
+  "sha": "ab03a263d80e65e546dd723c743260bdec5cb9e8",
+  "subject": "fix(clickhouse): render nested JSON selections without a write dialect",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/generator.py",
+   "sqlglot/generators/clickhouse.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 48
+ },
+ {
+  "sha": "f0c46bb219badeabfd0c31dfbd457973d67ffac5",
+  "subject": "fix(clickhouse): parse ARRAY JOIN operands as expressions (#9397)",
+  "status": "ok",
+  "n_flipped": 3,
+  "flipped_idx": [
+   83,
+   84,
+   85
+  ],
+  "files": [
+   "sqlglot/parser.py",
+   "sqlglot/parsers/clickhouse.py"
+  ],
+  "n_exceptions": 3,
+  "patch_lines": 81
+ },
+ {
+  "sha": "e27077c9a0e4872447644bbf9ec2c8abc5a1796b",
+  "subject": "fix(sqlite): infer integer literal types by value (#9389)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/dialects/sqlite.py",
+   "sqlglot/typing/__init__.py",
+   "sqlglot/typing/sqlite.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 77
+ },
+ {
+  "sha": "ba0651085c690b8b49e9b9dba2f4a37dbb9055e0",
+  "subject": "fix(postgres): infer integer literal types by value (#9373)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/typing/duckdb.py:1\nerror: sqlglot/typing/duckdb.py: patch does not apply\nerror: patch failed: sqlglot/typing/__init__.py:1\nerror: sqlglot/typing/__init__.py: patch does no"
+ },
+ {
+  "sha": "fb46cd784028f4c980b825245cfbdea41461ef86",
+  "subject": "fix(sqlite): translate EXTRACT for calendar date parts [CODEX] (#9386)",
+  "status": "ok",
+  "n_flipped": 10,
+  "flipped_idx": [
+   15396,
+   15397,
+   15398,
+   15399,
+   15400,
+   15401,
+   15402,
+   15403,
+   15404,
+   15405
+  ],
+  "files": [
+   "sqlglot/generators/sqlite.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 48
+ },
+ {
+  "sha": "c32d7e36c6d36caf17dd85e25675affff33568eb",
+  "subject": "fix(databricks): distinguish CURRENT_PATH from column references (#9374)",
+  "status": "ok",
+  "n_flipped": 2,
+  "flipped_idx": [
+   954,
+   955
+  ],
+  "files": [
+   "sqlglot/generators/databricks.py",
+   "sqlglot/parsers/databricks.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 51
+ },
+ {
+  "sha": "0a27bf8a5d05e0ea7e0c75ff149339c3be46d6cd",
+  "subject": "fix(clickhouse): parse usernames in view DEFINER clauses (#9382)",
+  "status": "ok",
+  "n_flipped": 1,
+  "flipped_idx": [
+   854
+  ],
+  "files": [
+   "sqlglot/parsers/clickhouse.py"
+  ],
+  "n_exceptions": 1,
+  "patch_lines": 13
+ },
+ {
+  "sha": "43a4a49bb11e8ad92f53410fc5c33774bbebf3da",
+  "subject": "fix(postgres): parse EVERY as a boolean aggregate [CODEX] (#9381)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parsers/risingwave.py:9\nerror: sqlglot/parsers/risingwave.py: patch does not apply\nerror: patch failed: sqlglot/parsers/materialize.py:10\nerror: sqlglot/parsers/materializ"
+ },
+ {
+  "sha": "0c79658d34b54ae7614472d4287d610d7fb052cd",
+  "subject": "fix(doris): support array value constructors (#9379)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/doris.py:588\nerror: sqlglot/generators/doris.py: patch does not apply\n"
+ },
+ {
+  "sha": "e35d4651ac99cca5cb99b9850ecb7e6354568d44",
+  "subject": "fix(tsql): translate PostgreSQL DOW and DOY extraction [CODEX] (#9376)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/expressions/temporal.py",
+   "sqlglot/generators/tsql.py",
+   "sqlglot/parser.py",
+   "sqlglot/parsers/postgres.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 114
+ },
+ {
+  "sha": "c7a2910ad2ea508455c249da88f4c6037299f0e3",
+  "subject": "fix(bigquery): preserve JSON types through field and subscript access (#9348)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/typing/bigquery.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 27
+ },
+ {
+  "sha": "ebe4585a6839238714b03e0bddc3b251b66d9a37",
+  "subject": "fix(trino): preserve zero-based offsets for named UNNEST values (#9371)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/trino.py:89\nerror: sqlglot/generators/trino.py: patch does not apply\n"
+ },
+ {
+  "sha": "8da47dc5cad9aaae0377226de38d52e0fd364e6d",
+  "subject": "fix(duckdb): preserve day-of-week numbering across dialects (#9365)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parsers/clickhouse.py:333\nerror: sqlglot/parsers/clickhouse.py: patch does not apply\nerror: patch failed: sqlglot/parser.py:1593\nerror: sqlglot/parser.py: patch does not a"
+ },
+ {
+  "sha": "8f5853c539dec75eb6f55ad79bf678ba4ee91a23",
+  "subject": "fix(trino): quote reserved keywords used as identifiers (#9367)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parser.py:5844\nerror: sqlglot/parser.py: patch does not apply\nerror: patch failed: sqlglot/optimizer/merge_subqueries.py:289\nerror: sqlglot/optimizer/merge_subqueries.py: "
+ },
+ {
+  "sha": "b1896fd0f5d22ff6477a78bddfad34025c6bb687",
+  "subject": "fix(postgres): preserve zero-based offsets for named UNNEST values (#9358)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/transforms.py:287\nerror: sqlglot/transforms.py: patch does not apply\n"
+ },
+ {
+  "sha": "b152853448e6cf62b6d177b4bb124f08c511ee0f",
+  "subject": "fix(duckdb): preserve aliases and comments in UNNEST offset rewrites (#9359)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/duckdb.py:4217\nerror: sqlglot/generators/duckdb.py: patch does not apply\n"
+ },
+ {
+  "sha": "729afd969ae43a94fda0e56275cdf3506b7d1fe6",
+  "subject": "fix(optimizer): preserve comparison strictness when merging equal bounds (#9363)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/optimizer/simplify.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 15
+ },
+ {
+  "sha": "c6b4b85e8c470f071d5bf556511a2fcdafd3b172",
+  "subject": "fix(optimizer): preserve volatile projection values across rewrites (#9364)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/optimizer/pushdown_predicates.py:293\nerror: sqlglot/optimizer/pushdown_predicates.py: patch does not apply\nerror: patch failed: sqlglot/optimizer/merge_subqueries.py:8\nerr"
+ },
+ {
+  "sha": "785366d6d18421914385bfb78acbd6f87fa1d4b2",
+  "subject": "fix(doris): generate native null ordering in ORDER BY (#9361)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/doris.py:30\nerror: sqlglot/generators/doris.py: patch does not apply\n"
+ },
+ {
+  "sha": "9e4cf21a6614d402b1afd61ef883dd60f4b35984",
+  "subject": "fix(duckdb): infer integer literal types by value (#9342)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/typing/duckdb.py:1\nerror: sqlglot/typing/duckdb.py: patch does not apply\nerror: patch failed: sqlglot/dialects/trino.py:11\nerror: sqlglot/dialects/trino.py: patch does not"
+ },
+ {
+  "sha": "c5e479d7e33f0666dd74b9010a6744d7aca568ec",
+  "subject": "fix(doris): preserve the COLLECT_SET size limit (#9362)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parsers/doris.py:45\nerror: sqlglot/parsers/doris.py: patch does not apply\n"
+ },
+ {
+  "sha": "438adbf2dc362e8e0ede98b781add47725ad5aad",
+  "subject": "fix(doris): support LARGEINT, IPV4, and IPV6 types (#9360)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/doris.py:38\nerror: sqlglot/generators/doris.py: patch does not apply\nerror: patch failed: sqlglot/dialects/doris.py:5\nerror: sqlglot/dialects/doris.py: patch do"
+ },
+ {
+  "sha": "a0baa2200b77617ece1b7de94b5333a250287861",
+  "subject": "fix(duckdb): preserve zero-based offsets for named UNNEST values (#9357)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/duckdb.py:4206\nerror: sqlglot/generators/duckdb.py: patch does not apply\n"
+ },
+ {
+  "sha": "d766930d827d61d861b8bcee1a6ba8670d2a4b53",
+  "subject": "fix(doris): preserve ARRAY_FILTER (#9354)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parsers/doris.py:2\nerror: sqlglot/parsers/doris.py: patch does not apply\nerror: patch failed: sqlglot/generators/doris.py:61\nerror: sqlglot/generators/doris.py: patch does"
+ },
+ {
+  "sha": "5e405bbef15c96f2e1befff06eb6abe64a4683d3",
+  "subject": "fix(trino): parse and generate bare CURRENT_SCHEMA (#9356)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parsers/trino.py:34\nerror: sqlglot/parsers/trino.py: patch does not apply\nerror: patch failed: sqlglot/generators/trino.py:18\nerror: sqlglot/generators/trino.py: patch doe"
+ },
+ {
+  "sha": "7b7c52660675501ddf4c5d04c5b9d9fbda124b4c",
+  "subject": "fix(spark): preserve STRING_AGG ordering on older runtimes (#9325)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parsers/trino.py:12\nerror: sqlglot/parsers/trino.py: patch does not apply\nerror: patch failed: sqlglot/parsers/spark.py:54\nerror: sqlglot/parsers/spark.py: patch does not "
+ },
+ {
+  "sha": "d1db7a9e8b76b0bf6146087cbea5b460cbcaad83",
+  "subject": "fix(optimizer): don't treat window functions as aggregates when unnesting scalar subqueries (#9339)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/optimizer/unnest_subqueries.py:1\nerror: sqlglot/optimizer/unnest_subqueries.py: patch does not apply\n"
+ },
+ {
+  "sha": "324cdefc4abf291f997c8b241f40c0f5444896a5",
+  "subject": "fix(trino): preserve trailing comments on EXECUTE commands (#9346)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parsers/trino.py:72\nerror: sqlglot/parsers/trino.py: patch does not apply\n"
+ },
+ {
+  "sha": "e14b510233aa95c607cd2b892cc8ff114cc249b2",
+  "subject": "fix(bigquery): translate ISO week and year extraction (#9344)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generator.py:3953\nerror: sqlglot/generator.py: patch does not apply\nerror: patch failed: sqlglot/dialects/postgres.py:30\nerror: sqlglot/dialects/postgres.py: patch does no"
+ },
+ {
+  "sha": "e998e87ad3296e95e964b24ecd5f82c3727bac41",
+  "subject": "fix(bigquery): infer the return type of one-argument DATETIME (#9343)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/typing/__init__.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 12
+ },
+ {
+  "sha": "b39bf8268faf4752d0a95b5e474c596a933ea333",
+  "subject": "fix(snowflake): keep ALTER SESSION parameters unquoted (#9337)",
+  "status": "ok",
+  "n_flipped": 2,
+  "flipped_idx": [
+   11796,
+   11797
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 48
+ },
+ {
+  "sha": "7576807fa36163b3f2e52921bbd2ce7c4da6f197",
+  "subject": "fix(expressions): preserve IS NOT predicates in the expression builder [CODEX] (#9340)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/expressions/core.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 15
+ },
+ {
+  "sha": "a4db5e7f17472f18bb6008265d5e71f368bd024a",
+  "subject": "fix(clickhouse): resolve forward projection aliases [CODEX] (#9328)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/optimizer/qualify_columns.py:8\nerror: sqlglot/optimizer/qualify_columns.py: patch does not apply\n"
+ },
+ {
+  "sha": "8c054a7a83fd4ca68bd9578b55eabb0ba1c0fd0b",
+  "subject": "fix(bigquery): add and subtract WEEK and longer units on a TIMESTAMP through DATETIME (#9334)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/bigquery.py:33\nerror: sqlglot/generators/bigquery.py: patch does not apply\n"
+ },
+ {
+  "sha": "17fd48f5a2ade9838187be1dd7662604b040be8f",
+  "subject": "fix(bigquery): preserve null ordering in value windows (#9323)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/bigquery.py:118\nerror: sqlglot/generators/bigquery.py: patch does not apply\n"
+ },
+ {
+  "sha": "54f9d5d6ec17f91a79322cc41891d7fc4787a758",
+  "subject": "fix(bigquery): parse TABLE arguments in table function calls [CODEX] (#9291)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/parser.py:8571\nerror: sqlglot/parser.py: patch does not apply\nerror: patch failed: sqlglot/optimizer/scope.py:474\nerror: sqlglot/optimizer/scope.py: patch does not apply\n"
+ },
+ {
+  "sha": "7ca4a44abee05c1a9f679fa36313eeaf84c79e9c",
+  "subject": "fix(optimizer): dialect-aware integer literal typing for trino + presto + athena (#9278)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/typing/presto.py:25\nerror: sqlglot/typing/presto.py: patch does not apply\nerror: patch failed: sqlglot/optimizer/annotate_types.py:1016\nerror: sqlglot/optimizer/annotate_t"
+ },
+ {
+  "sha": "eb351618c1227967d54bc6257495c6c4ae44d8ea",
+  "subject": "fix: Add support for BigQuery ST_GEOGPOINT geography type (#9335)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/typing/bigquery.py:353\nerror: sqlglot/typing/bigquery.py: patch does not apply\nerror: patch failed: sqlglot/expressions/array.py:405\nerror: sqlglot/expressions/array.py: p"
+ },
+ {
+  "sha": "4caae634b78b538ee91173a29c670b6576599315",
+  "subject": "fix(parser): recognize ORDER BY ALL in ClickHouse and Snowflake (#9332)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/dialects/clickhouse.py:16\nerror: sqlglot/dialects/clickhouse.py: patch does not apply\n"
+ },
+ {
+  "sha": "6edd409d5b2e6f676a3702120a26a60dbc516931",
+  "subject": "fix(expressions): preserve NOT grouping in binary operators (#9333)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/expressions/core.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 16
+ },
+ {
+  "sha": "d3a2eafd171021d269e06b5f7a370451d6e9f04c",
+  "subject": "fix(expressions): preserve grouping in Python binary operators (#9330)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/expressions/core.py:1405\nerror: sqlglot/expressions/core.py: patch does not apply\n"
+ },
+ {
+  "sha": "ae01f91cd6364921462b037b01f59f71207dc977",
+  "subject": "fix(dialects): preserve NULL elements in ARRAY_REMOVE filters [CODEX] (#9322)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/clickhouse.py:449\nerror: sqlglot/generators/clickhouse.py: patch does not apply\nerror: patch failed: sqlglot/dialects/presto.py:32\nerror: sqlglot/dialects/prest"
+ },
+ {
+  "sha": "8806f8e4e4cb71b61841119175a35b2a986a3561",
+  "subject": "fix(snowflake): parse casts on positional bind parameters (#9326)",
+  "status": "ok",
+  "n_flipped": 1,
+  "flipped_idx": [
+   12419
+  ],
+  "files": [
+   "sqlglot/dialects/databricks.py",
+   "sqlglot/tokens.py"
+  ],
+  "n_exceptions": 1,
+  "patch_lines": 24
+ },
+ {
+  "sha": "7698324083ea8087d9e27976aa43dd23da7e5066",
+  "subject": "fix(snowflake): preserve UNNEST offset column references (#9324)",
+  "status": "ok",
+  "n_flipped": 0,
+  "flipped_idx": [],
+  "files": [
+   "sqlglot/generators/snowflake.py"
+  ],
+  "n_exceptions": 0,
+  "patch_lines": 38
+ },
+ {
+  "sha": "b503505dc36e9ba9c3baad7425428d94eabc0c97",
+  "subject": "fix(sqlite): flag ambiguous calendar interval arithmetic (#9317)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/sqlite.py:378\nerror: sqlglot/generators/sqlite.py: patch does not apply\n"
+ },
+ {
+  "sha": "c6ef895430c3ee7d5d29c9c3cabd07e04064d372",
+  "subject": "fix(spark): preserve exact ordered percentiles (#9320)",
+  "status": "reverse_apply_failed",
+  "err": "error: patch failed: sqlglot/generators/spark.py:71\nerror: sqlglot/generators/spark.py: patch does not apply\nerror: patch failed: sqlglot/generators/databricks.py:32\nerror: sqlglot/generators/databric"
+ }
+]

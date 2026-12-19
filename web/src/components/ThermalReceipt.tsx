@@ -210,147 +210,150 @@ export function ThermalReceipt({
 
   return (
     <div className={`w-full ${compact ? "max-w-full" : "max-w-[440px] mx-auto"}`}>
-      {/* Machined obsidian printer slot housing */}
-      <div className="rounded-t-xl border border-white/15 bg-[#090D16] px-3.5 pt-2.5 pb-2 shadow-[0_8px_24px_rgba(0,0,0,0.6)]">
-        <div className="flex items-center justify-between text-[9.5px] font-mono text-[#94A3B8] mb-1.5">
-          <span className="tracking-wider">
-            {compact ? "THERMAL SLOT · SAVANT 1.4" : "PRECOG THERMAL VERIFIER · 80MM"}
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-[#34D399]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
-            EJECTED
-          </span>
+      {/* True-object physical assembly with subtle paper-desk elevation */}
+      <div className="drop-shadow-[0_20px_32px_rgba(9,9,11,0.16)]">
+        {/* Machined obsidian printer slot housing */}
+        <div className="rounded-t-xl border border-white/10 bg-[#090D16] px-3.5 pt-2.5 pb-2">
+          <div className="flex items-center justify-between text-[9.5px] font-mono text-[#94A3B8] mb-1.5">
+            <span className="tracking-wider">
+              {compact ? "THERMAL SLOT · SAVANT 1.4" : "PRECOG THERMAL VERIFIER · 80MM"}
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[#34D399]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+              EJECTED
+            </span>
+          </div>
+          {/* Physical dark paper-feed aperture */}
+          <div className="h-2.5 w-full rounded-full bg-[#020408] border border-white/10 shadow-[inset_0_2px_6px_rgba(0,0,0,0.95)]" />
         </div>
-        {/* Physical dark paper-feed aperture */}
-        <div className="h-2.5 w-full rounded-full bg-[#020408] border border-white/10 shadow-[inset_0_2px_6px_rgba(0,0,0,0.95)]" />
-      </div>
 
-      {/* Extruding white monospace thermal receipt paper */}
-      <div className="overflow-hidden px-2 -mt-1.5">
-        <motion.div
-          key={animKey}
-          initial={{ y: compact ? -90 : -140, opacity: 0.85 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: compact ? 0.72 : 0.85, ease: [0.16, 1, 0.3, 1] }}
-          className="relative bg-[#FAFBFD] text-[#0F172A] border-x border-[#CBD5E1] shadow-[0_18px_40px_-10px_rgba(0,0,0,0.75)]"
-        >
-          {/* Subtle thermal paper top shadow from printer slot */}
-          <div
-            aria-hidden="true"
-            className="h-2.5 w-full bg-gradient-to-b from-black/15 to-transparent"
-          />
+        {/* Extruding white monospace thermal receipt paper */}
+        <div className="overflow-hidden px-2 -mt-1.5">
+          <motion.div
+            key={animKey}
+            initial={{ y: compact ? -90 : -140, opacity: 0.85 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: compact ? 0.72 : 0.85, ease: [0.16, 1, 0.3, 1] }}
+            className="relative bg-[#FAFBFD] text-[#0F172A] border-x border-[#CBD5E1]"
+          >
+            {/* Subtle thermal paper top shadow from printer slot */}
+            <div
+              aria-hidden="true"
+              className="h-2.5 w-full bg-gradient-to-b from-black/15 to-transparent"
+            />
 
-          <div className={`${compact ? "px-3.5 pt-1 pb-2.5 text-[10.5px]" : "px-5 pt-2.5 pb-4 text-xs"} font-mono pc-num`}>
-            {/* Receipt Header */}
-            <div className="flex items-center justify-between pb-2 border-b border-dashed border-[#CBD5E1]">
-              <div className="flex items-center gap-2">
-                <PrecogMark size={compact ? 15 : 20} />
-                <div>
-                  <div className={`font-bold tracking-wider ${compact ? "text-[10px]" : "text-[12px]"}`}>
-                    SUBQ SAVANT 1.4
-                  </div>
-                  {!compact && (
-                    <div className="text-[10px] text-[#1D4ED8] font-semibold">
-                      {activeCase.source_tag}
+            <div className={`${compact ? "px-3.5 pt-1 pb-2.5 text-[10.5px]" : "px-5 pt-2.5 pb-4 text-xs"} font-mono pc-num`}>
+              {/* Receipt Header */}
+              <div className="flex items-center justify-between pb-2 border-b border-dashed border-[#CBD5E1]">
+                <div className="flex items-center gap-2">
+                  <PrecogMark size={compact ? 15 : 20} />
+                  <div>
+                    <div className={`font-bold tracking-wider ${compact ? "text-[10px]" : "text-[12px]"}`}>
+                      SUBQ SAVANT 1.4
                     </div>
-                  )}
-                </div>
-              </div>
-              <span className="rounded bg-[#ECFDF5] border border-[#A7F3D0] px-1.5 py-0.5 text-[9.5px] font-bold text-[#047857]">
-                {cachePct}% CACHE
-              </span>
-            </div>
-
-            {/* Key-Value Table */}
-            <div className={`${compact ? "py-2 space-y-1" : "py-3 space-y-1.5"} text-[10.5px]`}>
-              {receiptLines.map(([label, val], idx) =>
-                label === "---" ? (
-                  <div
-                    key={`div-${idx}`}
-                    className="my-2 border-t border-dashed border-[#CBD5E1]"
-                  />
-                ) : (
-                  <div
-                    key={label}
-                    className="flex items-baseline justify-between gap-2"
-                  >
-                    <span className="text-[#475569] shrink-0">{label}</span>
-                    <span
-                      className={`text-right truncate font-semibold ${
-                        label.includes("128K")
-                          ? "text-[#B91C1C]"
-                          : label.includes("HITS") ||
-                              label.includes("EXACT") ||
-                              label.includes("CACHE")
-                            ? "text-[#047857]"
-                            : "text-[#0F172A]"
-                      }`}
-                      title={val}
-                    >
-                      {val}
-                    </span>
+                    {!compact && (
+                      <div className="text-[10px] text-[#1D4ED8] font-semibold">
+                        {activeCase.source_tag}
+                      </div>
+                    )}
                   </div>
-                )
+                </div>
+                <span className="rounded bg-[#ECFDF5] border border-[#A7F3D0] px-1.5 py-0.5 text-[9.5px] font-bold text-[#047857]">
+                  {cachePct}% CACHE
+                </span>
+              </div>
+
+              {/* Key-Value Table */}
+              <div className={`${compact ? "py-2 space-y-1" : "py-3 space-y-1.5"} text-[10.5px]`}>
+                {receiptLines.map(([label, val], idx) =>
+                  label === "---" ? (
+                    <div
+                      key={`div-${idx}`}
+                      className="my-2 border-t border-dashed border-[#CBD5E1]"
+                    />
+                  ) : (
+                    <div
+                      key={label}
+                      className="flex items-baseline justify-between gap-2"
+                    >
+                      <span className="text-[#475569] shrink-0">{label}</span>
+                      <span
+                        className={`text-right truncate font-semibold ${
+                          label.includes("128K")
+                            ? "text-[#B91C1C]"
+                            : label.includes("HITS") ||
+                                label.includes("EXACT") ||
+                                label.includes("CACHE")
+                              ? "text-[#047857]"
+                              : "text-[#0F172A]"
+                        }`}
+                        title={val}
+                      >
+                        {val}
+                      </span>
+                    </div>
+                  )
+                )}
+              </div>
+
+              {/* Footer Stamp */}
+              {!compact && (
+                <div className="pt-2.5 border-t border-dashed border-[#CBD5E1] text-center">
+                  <div className="inline-block rounded border border-[#A7F3D0] bg-[#ECFDF5] px-2.5 py-1 text-[10.5px] font-bold tracking-wider text-[#047857]">
+                    VERIFIED · DETERMINISTIC ORACLE
+                  </div>
+                </div>
               )}
             </div>
 
-            {/* Footer Stamp */}
-            {!compact && (
-              <div className="pt-2.5 border-t border-dashed border-[#CBD5E1] text-center">
-                <div className="inline-block rounded border border-[#059669] bg-[#ECFDF5] px-2.5 py-1 text-[10.5px] font-bold tracking-wider text-[#047857]">
-                  VERIFIED · DETERMINISTIC ORACLE
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Realistic serrated SVG paper perforation tear edge */}
-          <svg
-            viewBox="0 0 360 12"
-            preserveAspectRatio="none"
-            className="block w-full h-3 text-[#FAFBFD]"
-            aria-hidden="true"
-          >
-            <path
-              d={
-                Array.from({ length: 30 })
-                  .map((_, i) => `L ${i * 12 + 6} 11 L ${(i + 1) * 12} 0`)
-                  .reduce((acc, seg) => `${acc} ${seg}`, "M 0 0") + " L 360 0 Z"
-              }
-              fill="#FAFBFD"
-              stroke="#CBD5E1"
-              strokeWidth="0.6"
-            />
-          </svg>
-        </motion.div>
+            {/* Realistic serrated SVG paper perforation tear edge */}
+            <svg
+              viewBox="0 0 360 12"
+              preserveAspectRatio="none"
+              className="block w-full h-3 text-[#FAFBFD]"
+              aria-hidden="true"
+            >
+              <path
+                d={
+                  Array.from({ length: 30 })
+                    .map((_, i) => `L ${i * 12 + 6} 11 L ${(i + 1) * 12} 0`)
+                    .reduce((acc, seg) => `${acc} ${seg}`, "M 0 0") + " L 360 0 Z"
+                }
+                fill="#FAFBFD"
+                stroke="#CBD5E1"
+                strokeWidth="0.6"
+              />
+            </svg>
+          </motion.div>
+        </div>
       </div>
 
       {/* Actions below tear edge */}
       {compact ? (
-        <div className="mt-2.5 flex items-center justify-between gap-1.5">
+        <div className="mt-3 flex items-center justify-between gap-1.5">
           <button
             type="button"
             onClick={triggerReprint}
-            className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/[0.06] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[#E2E8F0] hover:border-[#3B82F6] hover:text-white transition-colors"
+            className="inline-flex items-center gap-1 rounded-lg border border-[#BFDBFE] bg-[#EFF6FF] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[#1D4ED8] hover:bg-[#DBEAFE] transition-colors"
           >
-            <Printer className="h-3 w-3 text-[#60A5FA]" />
+            <Printer className="h-3 w-3" />
             Re-Print Receipt
           </button>
           <button
             type="button"
             onClick={handleDownloadPng}
-            className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[10.5px] text-[#94A3B8] hover:text-white transition-colors"
+            className="inline-flex items-center gap-1 rounded-lg border border-[#E4E4E7] bg-white px-2.5 py-1 font-mono text-[10.5px] text-[#3F3F46] hover:border-[#D4D4D8] hover:text-[#09090B] transition-colors"
           >
             <Download className="h-3 w-3" />
             PNG
           </button>
         </div>
       ) : (
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
           <button
             type="button"
             onClick={triggerReprint}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#3B82F6]/40 bg-[#3B82F6]/15 px-4 py-2 text-xs font-semibold text-[#93C5FD] hover:bg-[#3B82F6]/25 transition-colors"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-4 py-2 text-xs font-semibold text-[#1D4ED8] hover:bg-[#DBEAFE] transition-colors"
           >
             <Printer className="h-3.5 w-3.5" />
             Print Verification Receipt
@@ -358,7 +361,7 @@ export function ThermalReceipt({
           <button
             type="button"
             onClick={handleDownloadPng}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#3B82F6] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2563EB] transition-colors shadow-[0_0_20px_rgba(59,130,246,0.4)]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1E40AF] transition-colors"
           >
             <Download className="h-3.5 w-3.5" />
             Download 2× PNG
@@ -366,11 +369,11 @@ export function ThermalReceipt({
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-2 text-xs font-semibold text-[#E2E8F0] hover:border-white/30 transition-colors"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-white px-3.5 py-2 text-xs font-semibold text-[#3F3F46] hover:border-[#D4D4D8] hover:text-[#09090B] transition-colors"
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5 text-[#34D399]" />
+                <Check className="h-3.5 w-3.5 text-[#047857]" />
                 Copied
               </>
             ) : (
@@ -382,7 +385,7 @@ export function ThermalReceipt({
           </button>
           <Link
             href="/judges#receipts"
-            className="inline-flex min-h-[40px] items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-3 py-2 text-xs font-medium text-[#94A3B8] hover:text-white transition-colors"
+            className="inline-flex min-h-[40px] items-center gap-1 rounded-full border border-[#E4E4E7] bg-white px-3 py-2 text-xs font-medium text-[#71717A] hover:border-[#D4D4D8] hover:text-[#09090B] transition-colors"
           >
             Raw JSON
             <ExternalLink className="h-3 w-3" />

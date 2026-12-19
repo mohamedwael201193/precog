@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion, useSpring, useTransform } from "framer-motion";
 
 /* ============================================================================
- * 1. BlurText — Staggered word blur-to-crisp reveal
+ * 1. BlurText — Staggered word blur-to-crisp reveal (Hero only)
  * ========================================================================== */
 interface BlurTextProps {
   text: string;
@@ -42,7 +42,7 @@ export function BlurText({
 }
 
 /* ============================================================================
- * 2. SpotlightCard — Cursor-tracking radial cobalt glow
+ * 2. SpotlightCard — Clean Editorial Paper Surface (zero neon glow)
  * ========================================================================== */
 interface SpotlightCardProps {
   children: React.ReactNode;
@@ -53,35 +53,12 @@ interface SpotlightCardProps {
 export function SpotlightCard({
   children,
   className = "",
-  spotlightColor = "rgba(59, 130, 246, 0.16)",
 }: SpotlightCardProps) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState({ x: 0, y: 0 });
-  const [opacity, setOpacity] = useState(0);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    setPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-  };
-
   return (
     <div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setOpacity(1)}
-      onMouseLeave={() => setOpacity(0)}
-      className={`relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0B101B] transition-colors duration-300 hover:border-white/[0.18] ${className}`}
+      className={`rounded-xl border border-[#E4E4E7] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04),0_1px_2px_rgba(0,0,0,0.06)] ${className}`}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-px rounded-2xl transition-opacity duration-300"
-        style={{
-          opacity,
-          background: `radial-gradient(520px circle at ${pos.x}px ${pos.y}px, ${spotlightColor}, transparent 65%)`,
-        }}
-      />
-      <div className="relative z-10 h-full">{children}</div>
+      {children}
     </div>
   );
 }
@@ -128,7 +105,7 @@ export function CountUp({
 }
 
 /* ============================================================================
- * 4. StarlightCanvas — Fine cobalt & starlight atmospheric particle drift
+ * 4. StarlightCanvas — Fine atmospheric particle drift (Hero only)
  * ========================================================================== */
 export function StarlightCanvas({ className = "" }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -229,7 +206,7 @@ export function StarlightCanvas({ className = "" }: { className?: string }) {
 }
 
 /* ============================================================================
- * 5. RadialArcGauge — Animated semicircle instrument gauge
+ * 5. RadialArcGauge — Crisp editorial semicircle instrument gauge
  * ========================================================================== */
 interface RadialArcGaugeProps {
   value: number; // 0..100
@@ -247,7 +224,6 @@ export function RadialArcGauge({
   const r = 68;
   const cx = 92;
   const cy = 84;
-  // Semicircle circumference (pi * r)
   const semiCirc = Math.PI * r;
   const clamped = Math.max(0, Math.min(100, value));
   const targetOffset = semiCirc * (1 - clamped / 100);
@@ -274,21 +250,11 @@ export function RadialArcGauge({
           role="img"
           aria-label={`${label}: ${clamped.toFixed(1)}%`}
         >
-          <defs>
-            <linearGradient id="pcGaugeCobalt" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#3B82F6" />
-              <stop offset="100%" stopColor="#10B981" />
-            </linearGradient>
-            <linearGradient id="pcGaugeShear" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#EF4444" />
-              <stop offset="100%" stopColor="#F59E0B" />
-            </linearGradient>
-          </defs>
           {/* Background track arc */}
           <path
             d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}
             fill="none"
-            stroke="rgba(255,255,255,0.09)"
+            stroke="#E4E4E7"
             strokeWidth="12"
             strokeLinecap="round"
           />
@@ -296,28 +262,23 @@ export function RadialArcGauge({
           <motion.path
             d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}
             fill="none"
-            stroke={sheared ? "url(#pcGaugeShear)" : "url(#pcGaugeCobalt)"}
+            stroke={sheared ? "#B91C1C" : "#1D4ED8"}
             strokeWidth="12"
             strokeLinecap="round"
             strokeDasharray={semiCirc}
             initial={{ strokeDashoffset: semiCirc }}
             animate={{ strokeDashoffset: targetOffset }}
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            style={{
-              filter: sheared
-                ? "drop-shadow(0 0 10px rgba(239,68,68,0.45))"
-                : "drop-shadow(0 0 12px rgba(59,130,246,0.5))",
-            }}
           />
         </svg>
 
         <div className="absolute inset-x-0 bottom-2 text-center">
-          <div className="font-sans text-[28px] font-bold tracking-tight text-white pc-num leading-none">
+          <div className="font-sans text-[28px] font-bold tracking-tight text-[#09090B] pc-num leading-none">
             {textVal}
           </div>
           <div
             className={`mt-1 font-mono text-[10px] font-semibold uppercase tracking-wider ${
-              sheared ? "text-[#F87171]" : "text-[#34D399]"
+              sheared ? "text-[#B91C1C]" : "text-[#047857]"
             }`}
           >
             {label}
@@ -326,7 +287,7 @@ export function RadialArcGauge({
       </div>
       <div
         className={`mt-1 font-mono text-[10.5px] text-center pc-num ${
-          sheared ? "text-[#FCA5A5] font-semibold" : "text-[#94A3B8]"
+          sheared ? "text-[#B91C1C] font-semibold" : "text-[#71717A]"
         }`}
       >
         {sublabel}

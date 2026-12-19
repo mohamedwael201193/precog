@@ -1,0 +1,32 @@
+diff --git a/sqlglot/generators/doris.py b/sqlglot/generators/doris.py
+index cc0ab4ea4..0a18b3f50 100644
+--- a/sqlglot/generators/doris.py
++++ b/sqlglot/generators/doris.py
+@@ -710,3 +710,9 @@ class DorisGenerator(MySQLGenerator):
+         if not isinstance(ancestor, exp.Select):
+             sep = " "
+         return super().table_sql(expression, sep=sep)
++
++    def tsordstodatetime_sql(self, expression: exp.TsOrDsToDatetime) -> str:
++        if expression.this.is_string:
++            # A TIMESTAMP literal infers fractional precision. A bare DATETIME cast uses zero.
++            return f"TIMESTAMP {self.sql(expression, 'this')}"
++        return super().tsordstodatetime_sql(expression)
+diff --git a/sqlglot/parsers/doris.py b/sqlglot/parsers/doris.py
+index 4e4a915fd..28eb3322d 100644
+--- a/sqlglot/parsers/doris.py
++++ b/sqlglot/parsers/doris.py
+@@ -74,6 +74,13 @@ class DorisParser(MySQLParser):
+         k: v for k, v in MySQLParser.NO_PAREN_FUNCTIONS.items() if k != TokenType.CURRENT_DATE
+     }
+ 
++    TYPE_LITERAL_PARSERS = {
++        **MySQLParser.TYPE_LITERAL_PARSERS,
++        exp.DType.DATETIME: lambda self, this, to: self.expression(
++            exp.Cast(this=this, to=to) if to.expressions else exp.TsOrDsToDatetime(this=this)
++        ),
++    }
++
+     PROPERTY_PARSERS = {
+         **MySQLParser.PROPERTY_PARSERS,
+         "PROPERTIES": lambda self: self._parse_wrapped_properties(),

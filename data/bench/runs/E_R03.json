@@ -1,0 +1,358 @@
+{
+ "ok": true,
+ "predictions": [
+  {
+   "id": "C01",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C02",
+   "changes": true,
+   "new_output": "STRUCT(1 AS x, 2 AS y)"
+  },
+  {
+   "id": "C03",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C04",
+   "changes": true,
+   "new_output": "STRUCT(1 AS x, 2 AS y)"
+  },
+  {
+   "id": "C05",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C06",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C07",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C08",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C09",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C10",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C11",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C12",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C13",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C14",
+   "changes": true,
+   "new_output": "STRUCT(1, 2)"
+  },
+  {
+   "id": "C15",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C16",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C17",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C18",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C19",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C20",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C21",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C22",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C23",
+   "changes": false,
+   "new_output": null
+  },
+  {
+   "id": "C24",
+   "changes": false,
+   "new_output": null
+  }
+ ],
+ "receipt": {
+  "prompt_tokens": 36631,
+  "cached_tokens": 28288,
+  "completion_tokens": 4340,
+  "reasoning_tokens": 3409,
+  "label": "E_R03",
+  "rounds": 6,
+  "request_ids": [
+   "req_proxy_mxtnwwp0_sfe0aj",
+   "req_proxy_mxtnx1qn_ia7dia",
+   "req_proxy_mxtnx7us_m3bzg0",
+   "req_proxy_mxtnxcv6_ll066h",
+   "req_proxy_mxtnxed6_kjog8m",
+   "req_proxy_mxtnxthz_zhwxkk"
+  ],
+  "request_id": "req_proxy_mxtnxthz_zhwxkk",
+  "total_s": 62.446,
+  "ttft_s": 5.381,
+  "est_cost_usd": 0.003286,
+  "done_seen": true,
+  "http_status": 200,
+  "finish_reason": "stop"
+ },
+ "receipts": [
+  {
+   "label": "E_R03_r0",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-R03",
+   "request_id": "req_proxy_mxtnwwp0_sfe0aj",
+   "http_status": 200,
+   "prompt_tokens": 2227,
+   "cached_tokens": 0,
+   "completion_tokens": 457,
+   "reasoning_tokens": 349,
+   "ttfb_s": 1.094,
+   "ttft_s": 5.381,
+   "total_s": 6.538,
+   "est_cost_usd": 0.000451,
+   "done_seen": true,
+   "finish_reason": "tool_calls",
+   "error": null,
+   "request_bytes": 6810,
+   "started_at": "2026-12-19T00:11:52Z"
+  },
+  {
+   "label": "E_R03_r1",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-R03",
+   "request_id": "req_proxy_mxtnx1qn_ia7dia",
+   "http_status": 200,
+   "prompt_tokens": 4972,
+   "cached_tokens": 2176,
+   "completion_tokens": 404,
+   "reasoning_tokens": 254,
+   "ttfb_s": 0.927,
+   "ttft_s": 5.094,
+   "total_s": 7.578,
+   "est_cost_usd": 0.000503,
+   "done_seen": true,
+   "finish_reason": "tool_calls",
+   "error": null,
+   "request_bytes": 15201,
+   "started_at": "2026-12-19T00:11:59Z"
+  },
+  {
+   "label": "E_R03_r2",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-R03",
+   "request_id": "req_proxy_mxtnx7us_m3bzg0",
+   "http_status": 200,
+   "prompt_tokens": 6526,
+   "cached_tokens": 4864,
+   "completion_tokens": 333,
+   "reasoning_tokens": 222,
+   "ttfb_s": 1.968,
+   "ttft_s": 5.616,
+   "total_s": 6.791,
+   "est_cost_usd": 0.000381,
+   "done_seen": true,
+   "finish_reason": "tool_calls",
+   "error": null,
+   "request_bytes": 20937,
+   "started_at": "2026-12-19T00:12:06Z"
+  },
+  {
+   "label": "E_R03_r3",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-R03",
+   "request_id": "req_proxy_mxtnxcv6_ll066h",
+   "http_status": 200,
+   "prompt_tokens": 7223,
+   "cached_tokens": 6400,
+   "completion_tokens": 80,
+   "reasoning_tokens": 0,
+   "ttfb_s": 1.117,
+   "ttft_s": 1.202,
+   "total_s": 1.934,
+   "est_cost_usd": 0.000186,
+   "done_seen": true,
+   "finish_reason": "tool_calls",
+   "error": null,
+   "request_bytes": 23301,
+   "started_at": "2026-12-19T00:12:13Z"
+  },
+  {
+   "label": "E_R03_r4",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-R03",
+   "request_id": "req_proxy_mxtnxed6_kjog8m",
+   "http_status": 200,
+   "prompt_tokens": 7684,
+   "cached_tokens": 7168,
+   "completion_tokens": 1392,
+   "reasoning_tokens": 1280,
+   "ttfb_s": 1.121,
+   "ttft_s": 18.063,
+   "total_s": 19.635,
+   "est_cost_usd": 0.000819,
+   "done_seen": true,
+   "finish_reason": "tool_calls",
+   "error": null,
+   "request_bytes": 24952,
+   "started_at": "2026-12-19T00:12:15Z"
+  },
+  {
+   "label": "E_R03_final",
+   "attempt": 1,
+   "model": "subq-savant-1.4",
+   "reasoning_effort": "low",
+   "session_id": "precog-E-R03",
+   "request_id": "req_proxy_mxtnxthz_zhwxkk",
+   "http_status": 200,
+   "prompt_tokens": 7999,
+   "cached_tokens": 7680,
+   "completion_tokens": 1674,
+   "reasoning_tokens": 1304,
+   "ttfb_s": 1.087,
+   "ttft_s": 18.838,
+   "total_s": 19.97,
+   "est_cost_usd": 0.000946,
+   "done_seen": true,
+   "finish_reason": "stop",
+   "error": null,
+   "request_bytes": 26602,
+   "started_at": "2026-12-19T00:12:34Z"
+  }
+ ],
+ "ctx_meta": {
+  "tool_calls": 8,
+  "tool_context_tokens": 4059,
+  "trace": [
+   {
+    "tool": "grep_repo",
+    "args": {
+     "pattern": "def struct_sql",
+     "max_results": 40
+    },
+    "out_chars": 710
+   },
+   {
+    "tool": "grep_repo",
+    "args": {
+     "pattern": "STRUCT",
+     "max_results": 80
+    },
+    "out_chars": 6938
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "path": "sqlglot/generator.py",
+     "start_line": 5850,
+     "end_line": 5890
+    },
+    "out_chars": 1977
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "path": "sqlglot/generators/postgres.py",
+     "start_line": 700,
+     "end_line": 760
+    },
+    "out_chars": 2989
+   },
+   {
+    "tool": "grep_repo",
+    "args": {
+     "max_results": 10,
+     "pattern": "def function_fallback_sql"
+    },
+    "out_chars": 106
+   },
+   {
+    "tool": "grep_repo",
+    "args": {
+     "max_results": 40,
+     "pattern": "STRUCT\\("
+    },
+    "out_chars": 1671
+   },
+   {
+    "tool": "read_file",
+    "args": {
+     "path": "sqlglot/generator.py",
+     "start_line": 5210,
+     "end_line": 5240
+    },
+    "out_chars": 1283
+   },
+   {
+    "tool": "grep_repo",
+    "args": {
+     "max_results": 30,
+     "pattern": "ORIGINAL_NAME_META_KEY"
+    },
+    "out_chars": 462
+   }
+  ]
+ },
+ "source": "bench_run",
+ "wall_s": 62.5,
+ "finished_at": "2026-12-19T00:12:54Z"
+}
