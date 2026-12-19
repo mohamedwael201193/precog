@@ -31,7 +31,7 @@ export function HeroCommandDeck({ data }: HeroCommandDeckProps) {
           <div className="lg:col-span-5">
             <div className="inline-flex items-center gap-2 rounded-[8px] border border-[#D4D4D4] bg-[#FFFFFF] px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#4A5565] pc-num">
               <span className="h-1.5 w-1.5 rounded-full bg-[#FA4616]" />
-              WHOLE-COMPILER MENTAL EXECUTION · 865,882 TOKENS
+              WHOLE-COMPILER &amp; ECOSYSTEM · 866K → 3.005M TOKENS
             </div>
 
             <h1 className="mt-6 font-display text-[clamp(2.85rem,5vw,4.5rem)] font-normal leading-[1.0] tracking-[-0.03em] text-[#101828]">
@@ -40,13 +40,21 @@ export function HeroCommandDeck({ data }: HeroCommandDeckProps) {
               Predict everything.
             </h1>
 
-            <p className="mt-5 max-w-[480px] text-[18px] leading-[1.5] text-[#4A5565]">
-              One 866K-token context window holds the entire{" "}
+            <p className="mt-5 max-w-[490px] text-[18px] leading-[1.5] text-[#4A5565]">
+              Hold the entire{" "}
               <code className="font-mono text-[15px] text-[#1A1A1A]">
                 sqlglot
               </code>{" "}
-              compiler. Predict exact SQL output flips across 31 dialects —
-              18,069 verified behaviors, zero tests executed.
+              compiler (866K tokens) — or the full{" "}
+              <code className="font-mono text-[15px] text-[#1A1A1A]">
+                sqlglot
+              </code>{" "}
+              +{" "}
+              <code className="font-mono text-[15px] text-[#1A1A1A]">
+                sqlmesh
+              </code>{" "}
+              ecosystem (3.005M tokens, 624 files) — in one pass. Predict exact
+              SQL &amp; cross-repo flips with zero tests executed.
             </p>
 
             {/* Primary & Secondary CTAs */}
@@ -66,26 +74,60 @@ export function HeroCommandDeck({ data }: HeroCommandDeckProps) {
               </a>
             </div>
 
-            {/* Micro Proof Line */}
-            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#E5E5E5] pt-5 font-mono text-[12px] text-[#52525B] pc-num">
-              <span>
-                <strong className="font-semibold text-[#101828]">95.6%</strong>{" "}
-                F1 (100% precision)
-              </span>
-              <span className="text-[#D4D4D4]" aria-hidden="true">
-                ·
-              </span>
-              <span>
-                <strong className="font-semibold text-[#FA4616]">+27.3</strong>{" "}
-                pts DEEP recall vs 128K
-              </span>
-              <span className="text-[#D4D4D4]" aria-hidden="true">
-                ·
-              </span>
-              <span>
-                <strong className="font-semibold text-[#101828]">82/93</strong>{" "}
-                exact byte-equal SQL
-              </span>
+            {/* Dual-Scale KPI Proof Strip */}
+            <div className="mt-7 space-y-2.5 border-t border-[#E5E5E5] pt-5 font-mono text-[12px] text-[#52525B] pc-num">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span className="inline-flex items-center rounded-[4px] border border-[#E5E5E5] bg-[#FAFAFA] px-1.5 py-0.5 text-[10px] font-semibold tracking-[0.06em] text-[#101828]">
+                  866K COMPILER
+                </span>
+                <span>
+                  <strong className="font-semibold text-[#101828]">95.6%</strong>{" "}
+                  F1
+                </span>
+                <span className="text-[#D4D4D4]" aria-hidden="true">
+                  ·
+                </span>
+                <span>
+                  <strong className="font-semibold text-[#FA4616]">88.3%</strong>{" "}
+                  DEEP recall
+                </span>
+                <span className="text-[#D4D4D4]" aria-hidden="true">
+                  ·
+                </span>
+                <span>
+                  <strong className="font-semibold text-[#101828]">
+                    p = 1.94e-5
+                  </strong>
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span className="inline-flex items-center rounded-[4px] border border-[#FECBC0] bg-[#FFF4F1] px-1.5 py-0.5 text-[10px] font-semibold tracking-[0.06em] text-[#E42B0C]">
+                  3.005M ECOSYSTEM
+                </span>
+                <span>
+                  <strong className="font-semibold text-[#FA4616]">
+                    1.0000
+                  </strong>{" "}
+                  Micro F1 vs 0.6923
+                </span>
+                <span className="text-[#D4D4D4]" aria-hidden="true">
+                  ·
+                </span>
+                <span>
+                  <strong className="font-semibold text-[#101828]">624</strong>{" "}
+                  files
+                </span>
+                <span className="text-[#D4D4D4]" aria-hidden="true">
+                  ·
+                </span>
+                <span>
+                  <strong className="font-semibold text-[#101828]">
+                    99.94%
+                  </strong>{" "}
+                  warm cache
+                </span>
+              </div>
             </div>
           </div>
 

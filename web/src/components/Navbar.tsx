@@ -71,7 +71,7 @@ export function Navbar({}: NavbarProps) {
           {/* Signature Dashed Monospace Pill */}
           <div className="inline-flex items-center gap-2 rounded-[8px] border border-dashed border-[#D4D4D4] bg-[#FAFAFA] px-2.5 py-1 font-mono text-[11px] font-medium text-[#1A1A1A] pc-num">
             <span className="h-1.5 w-1.5 rounded-full bg-[#FA4616] pc-pulse-dot" />
-            <span>SUBQ SAVANT 1.4 · 866K</span>
+            <span>SUBQ SAVANT 1.4 · 866K→3.0M</span>
           </div>
         </nav>
 
@@ -111,7 +111,7 @@ export function Navbar({}: NavbarProps) {
         <div className="md:hidden border-b border-[#E5E5E5] bg-[#FFFFFF] px-4 py-4 shadow-subtle">
           <div className="mb-3 inline-flex items-center gap-2 rounded-[8px] border border-dashed border-[#D4D4D4] bg-[#FAFAFA] px-2.5 py-1 font-mono text-[11px] text-[#1A1A1A]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#FA4616]" />
-            SUBQ SAVANT 1.4 · 866K
+            SUBQ SAVANT 1.4 · 866K→3.0M
           </div>
           <div className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
