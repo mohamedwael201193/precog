@@ -147,10 +147,10 @@ const TRACE_HOPS: TraceHop[] = [
 ];
 
 const THREAD_NODES = [
-  { label: "simplify.py", sub: "L389 patch", x: 74 },
-  { label: "dialect.py", sub: "base MRO", x: 266 },
-  { label: "athena.py", sub: "+30 dialects", x: 468 },
-  { label: "generator.py", sub: "SQL emit", x: 666 },
+  { label: "simplify.py", sub: "L389 patch", x: 114 },
+  { label: "dialect.py", sub: "base MRO", x: 304 },
+  { label: "athena.py", sub: "+30 dialects", x: 502 },
+  { label: "generator.py", sub: "SQL emit", x: 696 },
 ] as const;
 
 export function GrepVsWholeCompilerSim() {
@@ -322,30 +322,30 @@ export function GrepVsWholeCompilerSim() {
 
         <div className="rounded-xl border border-slate-900/[0.08] bg-white/95 p-3 sm:p-4 shadow-[0_2px_10px_rgba(15,23,42,0.03)] overflow-x-auto">
           <svg
-            viewBox="0 0 740 162"
-            className="w-full min-w-[620px] h-auto"
+            viewBox="0 0 776 162"
+            className="w-full min-w-[640px] h-auto"
             role="img"
             aria-label="Optical hairline trace comparing 866K whole-compiler continuous path against 128K grep stalling before athena.py"
           >
             {/* Track Labels */}
-            <text x={12} y={48} fill="#1D4ED8" fontSize={10} fontWeight={700} fontFamily="monospace">
+            <text x={12} y={48} fill="#1D4ED8" fontSize={10.5} fontWeight={700} fontFamily="monospace">
               866K
             </text>
-            <text x={12} y={124} fill="#B91C1C" fontSize={10} fontWeight={700} fontFamily="monospace">
+            <text x={12} y={124} fill="#B91C1C" fontSize={10.5} fontWeight={700} fontFamily="monospace">
               128K
             </text>
 
             {/* ── Track 1: Arm A (866K Whole-Compiler — continuous optical beam) ── */}
             <line
-              x1={74}
+              x1={114}
               y1={44}
-              x2={666}
+              x2={696}
               y2={44}
               stroke="#E2E8F0"
               strokeWidth={1.5}
             />
             <motion.line
-              x1={74}
+              x1={114}
               y1={44}
               x2={THREAD_NODES[activeHop].x}
               y2={44}
@@ -377,15 +377,15 @@ export function GrepVsWholeCompilerSim() {
             {/* ── Track 2: Arm D (128K Grep — stalls at 128K wall after dialect.py) ── */}
             {/* Reachable segment (Hop 0 → Hop 1) */}
             <line
-              x1={74}
+              x1={114}
               y1={120}
-              x2={266}
+              x2={304}
               y2={120}
               stroke="#E2E8F0"
               strokeWidth={1.5}
             />
             <motion.line
-              x1={74}
+              x1={114}
               y1={120}
               x2={THREAD_NODES[Math.min(activeHop, 1)].x}
               y2={120}
@@ -398,9 +398,9 @@ export function GrepVsWholeCompilerSim() {
 
             {/* Severed dashed segment after 128K wall */}
             <line
-              x1={356}
+              x1={402}
               y1={120}
-              x2={666}
+              x2={696}
               y2={120}
               stroke="#FCA5A5"
               strokeWidth={1.5}
@@ -408,15 +408,15 @@ export function GrepVsWholeCompilerSim() {
             />
             {/* 128K Wall Hairline Gate */}
             <line
-              x1={356}
+              x1={402}
               y1={94}
-              x2={356}
+              x2={402}
               y2={146}
               stroke="#DC2626"
               strokeWidth={2}
             />
             <rect
-              x={314}
+              x={360}
               y={80}
               width={84}
               height={17}
@@ -426,7 +426,7 @@ export function GrepVsWholeCompilerSim() {
               strokeWidth={1}
             />
             <text
-              x={356}
+              x={402}
               y={91.5}
               textAnchor="middle"
               fill="#B91C1C"
