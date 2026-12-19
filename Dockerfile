@@ -16,6 +16,7 @@ COPY api api
 COPY data/benchmark.json data/mutation_sites.json data/
 COPY data/oracle data/oracle
 COPY data/gate data/gate
+COPY data/bench data/bench
 
 RUN python -c "from precog import corpus; corpus.load_corpus(); print('corpus verified')"
 

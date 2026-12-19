@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = Path(os.environ.get("PRECOG_DATA_DIR", ROOT / "data"))
 ORACLE_DIR = DATA_DIR / "oracle"
 GATE_DIR = DATA_DIR / "gate"
+BENCH_DIR = DATA_DIR / "bench"
 BENCHMARK_PATH = DATA_DIR / "benchmark.json"
 SITES_PATH = DATA_DIR / "mutation_sites.json"
 

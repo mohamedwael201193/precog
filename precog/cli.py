@@ -82,7 +82,11 @@ def cmd_verify(a) -> int:
 def cmd_export(a) -> int:
     from . import export
 
-    bm = export.write_benchmark(Path(a.out) if a.out else None, with_hops=not a.no_hops)
+    bm = export.write_benchmark(
+        Path(a.out) if a.out else None,
+        with_hops=not a.no_hops,
+        gate_only=a.gate,
+    )
     _print(bm["headline"])
     return 0
 
@@ -119,16 +123,17 @@ def main(argv: list[str] | None = None) -> int:
     s.set_defaults(fn=cmd_run)
 
     s = sub.add_parser("backtrace", help="reverse causality from symptoms to file:line + verified patch")
-    s.add_argument("case", help="gate mutant id (M01..M08) or site id (S01..)")
+    s.add_argument("case", help="benchmark case id (M01..M13, R01..R06) or site id (S01..)")
     s.set_defaults(fn=cmd_backtrace)
 
     s = sub.add_parser("verify", help="offline verification of frozen receipts and metrics")
     s.add_argument("--oracle", action="store_true", help="also re-run the oracle on every gate mutant (~45 s)")
     s.set_defaults(fn=cmd_verify)
 
-    s = sub.add_parser("export", help="rebuild data/benchmark.json")
-    s.add_argument("--out")
-    s.add_argument("--no-hops", action="store_true")
+    s = sub.add_parser("export", help="rebuild data/benchmark.json (19-case bench by default)")
+    s.add_argument("--out", help="destination JSON path (default: data/benchmark.json)")
+    s.add_argument("--no-hops", action="store_true", help="skip causal-hop tracing")
+    s.add_argument("--gate", action="store_true", help="export legacy 8-mutant gate schema instead of 19-case bench")
     s.set_defaults(fn=cmd_export)
 
     s = sub.add_parser("serve", help="start the HTTP API")

@@ -128,20 +128,70 @@ def backtrace_messages(symptoms: list[dict]) -> list[dict]:
     ]
 
 
-def symptoms_for_gate_case(case_id: str) -> tuple[oracle.MutationSite, list[dict]]:
-    priv = json.loads((config.GATE_DIR / "gate_private.json").read_text())
-    m = next((x for x in priv["mutants"] if x["id"] == case_id), None)
-    if m is None:
+def _load_bench_cases() -> list[dict]:
+    p = config.BENCH_DIR / "cases_private.json"
+    if p.exists():
+        return json.loads(p.read_text(encoding="utf-8"))
+    priv = json.loads((config.GATE_DIR / "gate_private.json").read_text(encoding="utf-8"))
+    return priv.get("mutants", [])
+
+
+def _site_from_case(case: dict) -> tuple[oracle.MutationSite | None, str | None]:
+    cid = case["id"]
+    # Prefer the curated whitelist site if this is a gate mutant (M01..M08)
+    site = next((s for s in oracle.list_safe_mutation_sites() if s.gate_mutant == cid), None)
+    if site is not None:
+        return site, site.default_new_op
+    st = case.get("site")
+    if isinstance(st, dict) and st.get("rel") and st.get("new_op"):
+        rel = st["rel"]
+        old_line = case.get("old_line", "")
+        if not old_line and config.sqlglot_available():
+            lines = (config.sqlglot_dir() / rel).read_text(encoding="utf-8").splitlines()
+            if 1 <= st["line"] <= len(lines):
+                old_line = lines[st["line"] - 1]
+        return (
+            oracle.MutationSite(
+                id=cid,
+                rel=rel,
+                line=st["line"],
+                c0=st["c0"],
+                c1=st["c1"],
+                kind=st["kind"],
+                fn=st["fn"],
+                old_op=st["old_op"],
+                default_new_op=st["new_op"],
+                allowed_ops=[st["new_op"]],
+                old_line=old_line,
+                subdir=rel.split("/")[1] if "/" in rel else "sqlglot",
+            ),
+            st["new_op"],
+        )
+    return None, None
+
+
+def symptoms_for_case(case_id: str) -> tuple[dict, oracle.MutationSite | None, str | None, list[dict]]:
+    """Load any of the 19 frozen benchmark cases (M01..M13, R01..R06) from cases_private.json."""
+    cid = case_id.upper()
+    cases = _load_bench_cases()
+    case = next((x for x in cases if x["id"].upper() == cid), None)
+    if case is None:
         raise KeyError(case_id)
-    site = next((s for s in oracle.list_safe_mutation_sites() if s.gate_mutant == case_id), None)
-    if site is None:
-        raise KeyError(f"no mutation site recorded for {case_id}")
+    site, new_op = _site_from_case(case)
     syms = [
         {"case_idx": c["case_idx"], "src": c["src"], "dst": c["dst"], "sql": c["sql"], "pretty": c["pretty"],
          "identify": c["identify"], "before": c["current_output"], "after": c["new_output"]}
-        for c in m["candidates"] if c["changes"]
+        for c in case["candidates"] if c["changes"]
     ]
-    return site, syms[:MAX_SYMPTOMS]
+    return case, site, new_op, syms[:MAX_SYMPTOMS]
+
+
+def symptoms_for_gate_case(case_id: str) -> tuple[oracle.MutationSite, list[dict]]:
+    """Backward-compatible helper for mutant cases (M01..M13)."""
+    _, site, _, syms = symptoms_for_case(case_id)
+    if site is None:
+        raise KeyError(f"no single-line mutation site recorded for {case_id}")
+    return site, syms
 
 
 def symptoms_for_site(site_id: str, new_op: str | None = None) -> tuple[oracle.MutationSite, list[dict], str]:
@@ -211,28 +261,88 @@ def verify_patch(site: oracle.MutationSite, new_op: str, pred: dict) -> dict:
     return out
 
 
-def run_backtrace(case_id: str, api_key: str | None = None, effort: str = "low", on_receipt=None) -> dict:
-    """case_id: a frozen gate mutant (M01..M08) or a live site id (S01..)."""
-    t0 = time.perf_counter()
-    if case_id.startswith("S"):
-        site, syms, new_op = symptoms_for_site(case_id)
-    else:
-        site, syms = symptoms_for_gate_case(case_id)
-        new_op = site.default_new_op
-    if not syms:
-        raise ValueError(f"{case_id}: the change flips no behaviors, nothing to trace back")
-    client = SavantClient(api_key, session_id=config.ARM_A_SESSION_ID, on_receipt=on_receipt)
-    res = client.chat(backtrace_messages(syms), SCHEMA, label=f"BT_{case_id}", effort=effort, schema_name="backtrace")
-    pred = res.json() if res.ok else None
-    head_src = (config.sqlglot_dir() / site.rel).read_text(encoding="utf-8")
-    _, head_line, broken_line = oracle.swapped_source(site, new_op, head_src)
-    verdict = verify_patch(site, new_op, pred) if pred else {"status": "NO_PREDICTION"}
+def verify_revert_localization(case: dict, pred: dict) -> dict:
+    """Grade localization for a multi-line historical revert (R01..R06).
+
+    The operator-only safety filter intentionally does not execute arbitrary multi-line patches,
+    so revert cases are graded on exact file, function, and line localization against the ground-truth diff.
+    """
+    rel = str(pred.get("file", "")).strip().lstrip("./")
+    try:
+        line = int(pred.get("line") or 0)
+    except (TypeError, ValueError):
+        line = 0
+    target_rel = case["rel"]
+    target_files = set(case.get("files") or [target_rel])
+    target_line = int(case.get("line") or 0)
+    target_fn = str(case.get("fn") or "")
+    file_match = rel in target_files
+    primary_file_match = rel == target_rel
+    line_delta = abs(line - target_line) if primary_file_match and target_line else None
+    loc = {
+        "file_match": file_match,
+        "line_delta": line_delta,
+        "exact_line": primary_file_match and line == target_line,
+        "within_window": primary_file_match and line_delta is not None and line_delta <= LINE_WINDOW,
+        "function_match": bool(target_fn) and str(pred.get("function", "")).strip() == target_fn,
+        "resolution": "revert_localization" if file_match else "no_match",
+        "resolved_line": target_line if primary_file_match else None,
+        "resolved_exact": primary_file_match and line == target_line,
+    }
     return {
-        "case_id": case_id,
+        "localization": loc,
+        "status": "LOCALIZED_MULTI_LINE_REVERT" if file_match else "MISSED_LOCATION",
+        "applied_at_line": None,
+        "restored_all": False,
+        "remaining_flips": None,
+        "behaviors_checked": oracle.behaviors_count(),
+        "oracle_ms": None,
+        "restores_head_line": False,
+    }
+
+
+def run_backtrace(case_id: str, api_key: str | None = None, effort: str = "low", on_receipt=None) -> dict:
+    """case_id: any of the 19 benchmark cases (M01..M13, R01..R06) or a live site id (S01..)."""
+    t0 = time.perf_counter()
+    cid = case_id.upper()
+    case: dict | None = None
+    if cid.startswith("S"):
+        site, syms, new_op = symptoms_for_site(cid)
+    else:
+        case, site, new_op, syms = symptoms_for_case(cid)
+    if not syms:
+        raise ValueError(f"{cid}: the change flips no behaviors, nothing to trace back")
+    client = SavantClient(api_key, session_id=config.ARM_A_SESSION_ID, on_receipt=on_receipt)
+    res = client.chat(backtrace_messages(syms), SCHEMA, label=f"BT_{cid}", effort=effort, schema_name="backtrace")
+    pred = res.json() if res.ok else None
+    if site is not None and new_op is not None:
+        head_src = (config.sqlglot_dir() / site.rel).read_text(encoding="utf-8")
+        _, head_line, broken_line = oracle.swapped_source(site, new_op, head_src)
+        truth = {
+            "file": site.rel,
+            "line": site.line,
+            "function": site.fn,
+            "broken_line": broken_line,
+            "head_line": head_line,
+        }
+        verdict = verify_patch(site, new_op, pred) if pred else {"status": "NO_PREDICTION"}
+    else:
+        assert case is not None
+        diff_lines = [ln for ln in (case.get("diff") or "").splitlines() if ln.startswith(("-", "+")) and not ln.startswith(("---", "+++"))]
+        truth = {
+            "file": case["rel"],
+            "line": case["line"],
+            "function": case.get("fn", ""),
+            "broken_line": diff_lines[0] if diff_lines else "(multi-line historical revert)",
+            "head_line": case.get("subject", "(historical fix commit)"),
+        }
+        verdict = verify_revert_localization(case, pred) if pred else {"status": "NO_PREDICTION"}
+    return {
+        "case_id": cid,
         "ok": bool(pred),
         "symptoms": syms,
         "prediction": pred,
-        "truth": {"file": site.rel, "line": site.line, "function": site.fn, "broken_line": broken_line, "head_line": head_line},
+        "truth": truth,
         "verification": verdict,
         "receipt": res.receipt,
         "receipts": res.attempts,

@@ -35,12 +35,21 @@ export const metadata: Metadata = {
     url: "https://precog-savant.vercel.app",
     siteName: "PRECOG",
     type: "website",
+    images: [
+      {
+        url: "/images/og-precog-command-deck.png",
+        width: 1200,
+        height: 630,
+        alt: "PRECOG — Whole-compiler mental execution for tobymao/sqlglot on SubQ Savant 1.4",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "PRECOG — Compile nothing. Predict everything.",
     description:
       "95.6% F1 and 88.3% DEEP recall (+27.3 pts vs 128K) predicting 18,069 SQL behaviors across 31 dialects in one 866K SubQ Savant 1.4 pass.",
+    images: ["/images/og-precog-command-deck.png"],
   },
 };
 

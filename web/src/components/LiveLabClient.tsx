@@ -552,7 +552,7 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
           site_id: selectedSite.id,
           new_op: selectedOp,
         }),
-        signal: AbortSignal.timeout(180000),
+        signal: AbortSignal.timeout(600000),
       });
       const json = await res.json();
       if (!res.ok) {
@@ -601,7 +601,7 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
-          signal: AbortSignal.timeout(180000),
+          signal: AbortSignal.timeout(600000),
         });
         setStageIdx(3);
         const json = await res.json();
@@ -631,7 +631,7 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
-          signal: AbortSignal.timeout(180000),
+          signal: AbortSignal.timeout(600000),
         });
         setStageIdx(3);
         const json = await res.json();
@@ -757,6 +757,32 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
             >
               Reverse · BACKTRACE
             </button>
+          </div>
+        </div>
+
+        {/* Orderful Execution-Chamber Visual Accent Strip */}
+        <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 items-center gap-4 rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] p-3 sm:p-4">
+          <div className="lg:col-span-7 px-1">
+            <div className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#4A5565]">
+              EXECUTION CHAMBER · ISOLATED ORACLE SANDBOX
+            </div>
+            <p className="mt-1.5 text-[14px] leading-[1.5] text-[#4A5565]">
+              Each live run dispatches all 186 compiler files in one{" "}
+              <span className="font-mono text-[#101828]">865,882</span>-token
+              SubQ Savant 1.4 pass while the deterministic oracle grades all{" "}
+              <span className="font-mono text-[#101828]">
+                {fmtNum(data.corpus.oracle_cases)}
+              </span>{" "}
+              SQL behaviors in a throwaway copy — up to 10-minute streaming
+              timeout for deep reasoning runs.
+            </p>
+          </div>
+          <div className="lg:col-span-5 overflow-hidden rounded-[8px] border border-[#E5E5E5] bg-[#FFFFFF]">
+            <img
+              src="/images/live-lab-chamber-accent.png"
+              alt="Precision vermillion optical beam passing through compiler layers onto a deterministic verification grid"
+              className="h-[112px] w-full object-cover object-center"
+            />
           </div>
         </div>
 

@@ -1,13 +1,14 @@
 # Pre-Registered Case Selection Protocol
 
 This document records the deterministic selection rules applied **before any model
-predictions were inspected** to construct the 19-case PRECOG benchmark.
+predictions were inspected** to construct the 19-case PRECOG benchmark, synchronized
+100% with `data/bench/cases_private.json`.
 
 ## Corpus & Oracle
 
 | Property | Value |
 |---|---|
-| Repository | `tobymao/sqlglot` @ `092da63c` |
+| Repository | `tobymao/sqlglot` @ `092da63c78b32888f75e9f1cabc6673193370f35` |
 | Corpus SHA-256 | `966d014cd7d3dc214ac4ca45bef611a17aae73767cb22510968262e73656a627` |
 | Files packed | 186 (3.43 MB, 865,882 measured prompt tokens) |
 | Oracle behaviors | 18,069 passing SQL transpilations from `tests/dialects` |
@@ -18,7 +19,8 @@ predictions were inspected** to construct the 19-case PRECOG benchmark.
 ### Mutant Rules (`MUTANT_RULES`)
 
 Each candidate mutation site is an AST-validated single-operator swap in the
-pinned sqlglot tree. A site is accepted as a benchmark mutant when:
+pinned sqlglot tree. Pass 1 (`M01–M08`) formed the frozen 8-mutant gate
+(`2026-12-18T20:12:16Z`). Pass 2 (`M09–M13`) expanded the benchmark using:
 
 | Criterion | Threshold |
 |---|---|
@@ -43,7 +45,7 @@ re-introduce the original bug. A revert is accepted when:
 
 For each accepted case, 24 candidates are drawn deterministically (`random.Random(f"precog-bench-{case_id}")`):
 
-1. **All flipped behaviors** (up to 15) — these are the ground-truth positives.
+1. **All flipped behaviors** (up to 15) — ground-truth positives.
 2. **Coverage-pool decoys** — behaviors whose runtime execution trace covers the mutated lines but whose output does not change.
 3. **Same-test decoys** — behaviors from the same test method as a selected candidate.
 4. **Same-class decoys** — behaviors from the same test class.
@@ -53,46 +55,48 @@ DEEP labeling is applied per-candidate: a behavior is DEEP when it has no lexica
 keyword overlap with the mutated function name, is not in the matching dialect file,
 and ranks below position 10 in BM25 retrieval.
 
-## Accepted Cases
+## Accepted Cases (19/19 — Exact Match to `cases_private.json`)
 
-### 13 Core Compiler Mutants (M01–M13)
+### 13 Core Compiler Mutants (M01–M13) — 90 Flips, 75 DEEP Flips
 
-M01–M08 were selected in Pass 1 (the original 8-mutant gate).
-M09–M13 were selected in Pass 2 using the same `MUTANT_RULES`.
+M01–M08 were frozen in Pass 1 (the original 8-mutant gate, `2026-12-18T20:12:16Z`).
+M09–M13 were selected in Pass 2 (`2026-12-18T23:58Z`) under `MUTANT_RULES`.
 
-| ID | File | Line | Function | Flips | DEEP Flips |
-|---|---|---|---|---|---|
-| M01 | `sqlglot/generator.py` | 2156 | `limit_sql` | 7 | 7 |
-| M02 | `sqlglot/optimizer/simplify.py` | 389 | `_simplify_comparison` | 8 | 8 |
-| M03 | `sqlglot/optimizer/qualify_columns.py` | 437 | `_expand_stars` | 6 | 4 |
-| M04 | `sqlglot/tokens.py` | 15 | `_quotes` | 4 | 4 |
-| M05 | `sqlglot/dialects/bigquery.py` | 1082 | `_build_timestamp` | 5 | 4 |
-| M06 | `sqlglot/dialects/snowflake.py` | 952 | `_parse_coerce` | 4 | 4 |
-| M07 | `sqlglot/dialects/tsql.py` | 455 | `_parse_into` | 7 | 4 |
-| M08 | `sqlglot/optimizer/annotate_types.py` | 591 | `_maybe_annotate` | 10 | 10 |
-| M09 | `sqlglot/parser.py` | 2461 | `_parse` | 5 | 4 |
-| M10 | `sqlglot/generator.py` | 1375 | `in_sql` | 11 | 4 |
-| M11 | `sqlglot/optimizer/simplify.py` | 171 | `simplify_not` | 8 | 7 |
-| M12 | `sqlglot/optimizer/annotate_types.py` | 258 | `_annotate_binary` | 11 | 11 |
-| M13 | `sqlglot/expressions.py` | 6476 | `to_interval` | 5 | 5 |
+| ID | Pass | File | Line | Function | Flips | DEEP Flips |
+|---|---|---|---|---|---:|---:|
+| M01 | Pass 1 (Gate) | `sqlglot/generator.py` | 5812 | `lastday_sql` | 8 | 8 |
+| M02 | Pass 1 (Gate) | `sqlglot/optimizer/simplify.py` | 389 | `eval_boolean` | 8 | 8 |
+| M03 | Pass 1 (Gate) | `sqlglot/dialects/dialect.py` | 385 | `__new__` | 7 | 7 |
+| M04 | Pass 1 (Gate) | `sqlglot/tokenizer_core.py` | 1109 | `_scan_number` | 5 | 5 |
+| M05 | Pass 1 (Gate) | `sqlglot/parser.py` | 11368 | `build_cast` | 2 | 2 |
+| M06 | Pass 1 (Gate) | `sqlglot/parser.py` | 7773 | `_parse_column_ops` | 5 | 4 |
+| M07 | Pass 1 (Gate) | `sqlglot/generator.py` | 6765 | `recursivewithsearch_sql` | 8 | 5 |
+| M08 | Pass 1 (Gate) | `sqlglot/generator.py` | 3383 | `withfill_sql` | 8 | 4 |
+| M09 | Pass 2 | `sqlglot/parser.py` | 2461 | `_parse` | 5 | 4 |
+| M10 | Pass 2 | `sqlglot/parser.py` | 5306 | `_parse_table_hints` | 10 | 7 |
+| M11 | Pass 2 | `sqlglot/optimizer/scope.py` | 470 | `selected_sources` | 4 | 4 |
+| M12 | Pass 2 | `sqlglot/optimizer/annotate_types.py` | 1027 | `_annotate_by_args` | 11 | 9 |
+| M13 | Pass 2 | `sqlglot/expressions/temporal.py` | 186 | `__init__` | 9 | 8 |
 
-### 6 Historical Git Reverts (R01–R06)
+### 6 Historical Git Reverts (R01–R06) — 40 Flips, 2 DEEP Flips
 
-Each is the reverse of a merged `fix(...)` commit, re-introducing a real bug.
+Each is the reverse of a merged `fix(...)` commit from `sqlglot`'s git history, re-introducing a real bug.
 
-| ID | File | Flips | DEEP Flips |
-|---|---|---|---|
-| R01 | `sqlglot/dialects/bigquery.py` | 2 | 0 |
-| R02 | `sqlglot/generator.py` | 7 | 0 |
-| R03 | `sqlglot/dialects/snowflake.py` | 8 | 2 |
-| R04 | `sqlglot/dialects/tsql.py` | 10 | 0 |
-| R05 | `sqlglot/dialects/bigquery.py` | 6 | 0 |
-| R06 | `sqlglot/generator.py` | 7 | 0 |
+| ID | File | Line | Function | Description | Flips | DEEP Flips |
+|---|---|---|---|---|---:|---:|
+| R01 | `sqlglot/generators/doris.py` | 893 | `<module>` | `fix(doris): preserve fractional seconds in timestamp literal` | 2 | 0 |
+| R02 | `sqlglot/parsers/clickhouse.py` | 63 | `_build_date_diff` | `fix(clickhouse): preserve dateDiff boundary counts` | 5 | 0 |
+| R03 | `sqlglot/generators/postgres.py` | 735 | `struct_sql` | `fix(postgres): generate STRUCT as ROW (#9469)` | 3 | 0 |
+| R04 | `sqlglot/generators/sqlite.py` | 31 | `<module>` | `fix(sqlite): translate EXTRACT for calendar date parts` | 10 | 0 |
+| R05 | `sqlglot/generators/presto.py` | 37 | `<module>` | `fix(presto): coerce MD5 and SHA inputs to binary` | 15 | 1 |
+| R06 | `sqlglot/dialects/materialize.py` | 2 | `<module>` | `fix(postgres): distinguish positional parameters from dollar` | 5 | 1 |
+
+**Aggregate totals:** 19 cases, 456 candidates (24/case), 130 flipped behaviors, 77 DEEP flips.
 
 ## Rejected Sites
 
-49 candidate sites were evaluated; 38 were rejected for failing one or more
-selection criteria. The full audit trail is in `selection_log.json`.
+49 Pass-2 candidate sites were evaluated in `selection_log.json`: 11 accepted (M09–M13 and R01–R06)
+and 38 rejected for failing one or more pre-registered selection criteria.
 
 ## Integrity Hashes
 
@@ -102,12 +106,13 @@ selection criteria. The full audit trail is in `selection_log.json`.
 | `gate_private.json` | `ac232d69cc26df745821edb6e86d24ffc5a20685ed59d83ee21e7c43f9826c13` |
 | `gate_public.json` | `f5385793fdacbd0cb4d5fac59b5a569be97e1428225def1526b7afa37f0c83bd` |
 | Corpus | `966d014cd7d3dc214ac4ca45bef611a17aae73767cb22510968262e73656a627` |
-| Receipts | `0bbfd9a3da6dbf22a50ae3fc0b158ba65b59cbe161206665b7a037cbd0b036ff` |
-| Frozen at | `2026-12-18T20:12:16Z` |
+| Gate receipts | `0bbfd9a3da6dbf22a50ae3fc0b158ba65b59cbe161206665b7a037cbd0b036ff` |
+| Gate freeze timestamp | `2026-12-18T20:12:16Z` |
+| 19-case expansion timestamp | `2026-12-18T23:58:00Z` |
 
 ## Verification
 
 ```bash
-python -m precog verify        # checks all hashes, 19 cases, 57 receipts, Arm E, BACKTRACE
+python -m precog verify           # checks all hashes, 19 cases, 57 receipts, Arm E, BACKTRACE
 python -m precog verify --oracle  # + re-runs deterministic oracle on gate mutants
 ```

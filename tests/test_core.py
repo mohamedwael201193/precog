@@ -244,3 +244,70 @@ def test_backtrace_resolution_anchors_on_function_not_raw_line():
     assert backtrace.resolve_patch_line(broken, 1598, "lastday_sql", fix) == (site.line, "function_anchor")
     assert backtrace.resolve_patch_line(broken, site.line + 2, "whatever", fix) == (site.line, "line_window")
     assert backtrace.resolve_patch_line(broken, 1598, "lastday_sql", "import os")[0] is None
+
+
+ALL_19_CASE_IDS = [f"M{i:02d}" for i in range(1, 14)] + [f"R{i:02d}" for i in range(1, 7)]
+
+
+def test_backtrace_symptoms_cover_all_19_cases():
+    for cid in ALL_19_CASE_IDS:
+        case, site, new_op, syms = backtrace.symptoms_for_case(cid)
+        assert case["id"] == cid
+        assert len(syms) >= 1, f"{cid} has no symptoms"
+        if cid.startswith("M"):
+            assert site is not None and new_op is not None, f"{cid} missing MutationSite"
+            if config.sqlglot_available():
+                head = (config.sqlglot_dir() / site.rel).read_text(encoding="utf-8")
+                broken, head_line, broken_line = oracle.swapped_source(site, new_op, head)
+                assert broken != head and head_line != broken_line
+        else:
+            assert site is None
+            loc = backtrace.verify_revert_localization(
+                case,
+                {"file": case["rel"], "line": case["line"], "function": case["fn"]},
+            )
+            assert loc["status"] == "LOCALIZED_MULTI_LINE_REVERT"
+            assert loc["localization"]["file_match"] is True
+
+
+@needs_sqlglot
+def test_api_live_backtrace_all_19_cases_zero_400(client, monkeypatch):
+    from precog.savant import ChatResult, SavantClient
+
+    def fake_chat(self, messages, schema, *, label="", effort="low", schema_name="backtrace"):
+        payload = {
+            "file": "sqlglot/parser.py",
+            "line": 1,
+            "function": "_dummy",
+            "broken_line": "x == y",
+            "replacement_line": "x != y",
+            "rationale": "stub",
+            "confidence": 0.5,
+        }
+        return ChatResult(
+            text=json.dumps(payload),
+            receipt={
+                "label": label,
+                "request_id": "req_test_stub",
+                "http_status": 200,
+                "done_seen": True,
+                "prompt_tokens": 100,
+                "cached_tokens": 0,
+                "completion_tokens": 10,
+                "finish_reason": "stop",
+            },
+            attempts=[],
+        )
+
+    monkeypatch.setattr(SavantClient, "chat", fake_chat)
+
+    for cid in ALL_19_CASE_IDS:
+        r = client.post(
+            "/api/live/backtrace",
+            json={"case_id": cid, "api_key": "sk-test-key-0123456789abcdef"},
+        )
+        assert r.status_code == 200, f"{cid} returned {r.status_code}: {r.text}"
+        body = r.json()
+        assert body["case_id"] == cid
+        assert body["ok"] is True
+        assert "verification" in body and "truth" in body
