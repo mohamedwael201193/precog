@@ -45,6 +45,9 @@ export function DocsClient({ data }: DocsClientProps) {
               ["#methodology", "03 · DEEP Stratum Rules"],
               ["#reproducibility", "04 · Zero-Key Replay"],
               ["#api", "05 · Live Proxy Contract"],
+              ["#precog-check", "06 · precog check CLI"],
+              ["#github-action", "07 · GitHub Action Gate"],
+              ["#ecosystem-repro", "08 · 3.0M Ecosystem Bench"],
             ].map(([href, label]) => (
               <a
                 key={href}
@@ -391,6 +394,139 @@ export function DocsClient({ data }: DocsClientProps) {
                     </span>
                   </div>
                 ))}
+              </div>
+            </section>
+
+            {/* 06 precog check CLI & Citation Verification */}
+            <section id="precog-check" className="scroll-mt-24 space-y-4">
+              <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-[#101828]">
+                06 · <code className="font-mono text-xl">precog check</code> CLI
+                &amp; Citation Verification
+              </h2>
+              <p className="text-[15px] leading-relaxed text-[#4A5565]">
+                Run whole-repository behavioral regression prediction on any
+                local repository and git diff. Every predicted regression is
+                cross-checked deterministically against the checkout (file
+                existence, line range validity, and symbol presence), and
+                PRECOG optionally emits a ready-to-run{" "}
+                <code className="rounded-[6px] border border-[#E5E5E5] bg-[#F5F5F5] px-1.5 py-0.5 font-mono text-xs text-[#101828]">
+                  pytest
+                </code>{" "}
+                regression file.
+              </p>
+              <div className="rounded-[8px] border border-[#262626] bg-[#0A0A0A] p-5 font-mono text-xs text-[#E5E5E5]">
+                <pre className="overflow-x-auto leading-relaxed">{`SUBQ_API_KEY=... python3 -m precog check \\
+  --repo <path> \\
+  --diff <file|git-ref> \\
+  [--out-test <path>] \\
+  [--json]`}</pre>
+              </div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 font-mono text-xs">
+                <div className="rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] p-4">
+                  <div className="font-semibold text-[#101828]">
+                    Deterministic Citations
+                  </div>
+                  <p className="mt-1.5 font-sans text-xs leading-relaxed text-[#4A5565]">
+                    Verifies every cited file path, line number, and symbol name
+                    directly against the target repository checkout — flagging
+                    any unverified reference explicitly.
+                  </p>
+                </div>
+                <div className="rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] p-4">
+                  <div className="font-semibold text-[#101828]">
+                    Auto-Generated Pytest
+                  </div>
+                  <p className="mt-1.5 font-sans text-xs leading-relaxed text-[#4A5565]">
+                    Pass <code className="font-mono text-[#101828]">--out-test</code>{" "}
+                    to synthesize executable regression test stubs directly from
+                    predicted behavioral changes.
+                  </p>
+                </div>
+                <div className="rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] p-4">
+                  <div className="font-semibold text-[#101828]">
+                    Machine-Readable JSON
+                  </div>
+                  <p className="mt-1.5 font-sans text-xs leading-relaxed text-[#4A5565]">
+                    Pass <code className="font-mono text-[#101828]">--json</code>{" "}
+                    for CI pipelines: emits <code className="font-mono text-[#101828]">has_behavioral_change</code>,
+                    citation verification summary, and full Savant 1.4 receipt.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            {/* 07 Drop-In GitHub Action PR Gate */}
+            <section id="github-action" className="scroll-mt-24 space-y-4">
+              <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-[#101828]">
+                07 · Drop-In GitHub Action PR Gate
+              </h2>
+              <p className="text-[15px] leading-relaxed text-[#4A5565]">
+                PRECOG ships a composite GitHub Action in{" "}
+                <code className="rounded-[6px] border border-[#E5E5E5] bg-[#F5F5F5] px-1.5 py-0.5 font-mono text-xs text-[#101828]">
+                  action.yml
+                </code>{" "}
+                and a ready-to-use pull request workflow in{" "}
+                <code className="rounded-[6px] border border-[#E5E5E5] bg-[#F5F5F5] px-1.5 py-0.5 font-mono text-xs text-[#101828]">
+                  .github/workflows/precog-pr-gate.yml
+                </code>
+                . It computes the PR diff, runs{" "}
+                <code className="font-mono text-xs text-[#101828]">
+                  precog check
+                </code>
+                , uploads the JSON report and generated pytest file as workflow
+                artifacts, and optionally fails the check on high-severity
+                behavioral regressions.
+              </p>
+              <div className="rounded-[8px] border border-[#262626] bg-[#0A0A0A] p-5 font-mono text-xs text-[#E5E5E5]">
+                <pre className="overflow-x-auto leading-relaxed">{`name: Precog PR Gate
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  precog-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git diff "\${{ github.event.pull_request.base.sha }}...\${{ github.sha }}" > /tmp/pr.diff
+      - uses: ./
+        with:
+          subq-api-key: \${{ secrets.SUBQ_API_KEY }}
+          repo-path: .
+          diff-ref: /tmp/pr.diff
+          out-test: precog-generated-tests/test_precog_regression.py
+          fail-on-high: "true"`}</pre>
+              </div>
+            </section>
+
+            {/* 08 Reproducing the 3.0M Cross-Repo Ecosystem Benchmark */}
+            <section id="ecosystem-repro" className="scroll-mt-24 space-y-4">
+              <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-[#101828]">
+                08 · Reproducing the 3.0M Cross-Repo Ecosystem Benchmark
+              </h2>
+              <p className="text-[15px] leading-relaxed text-[#4A5565]">
+                The 3.0M-token cross-repo proof packs all 624 Python files from{" "}
+                <code className="font-mono text-xs text-[#101828]">
+                  tobymao/sqlglot
+                </code>{" "}
+                (186 files) and{" "}
+                <code className="font-mono text-xs text-[#101828]">
+                  TobikoData/sqlmesh
+                </code>{" "}
+                (248 core + 190 test files) into a single Savant 1.4 prefix and
+                evaluates Arm A (3.0M) vs Arm D (128K BM25) against real{" "}
+                <code className="font-mono text-xs text-[#101828]">pytest</code>{" "}
+                ground truth on upstream diffs E01–E03.
+              </p>
+              <div className="rounded-[8px] border border-[#262626] bg-[#0A0A0A] p-5 font-mono text-xs text-[#E5E5E5]">
+                <pre className="overflow-x-auto leading-relaxed">{`# Run the 3.0M cross-repo benchmark (sqlglot + sqlmesh)
+SUBQ_API_KEY=... python3 scripts/ecosystem_bench.py \\
+  --out data/bench/ecosystem_3m.json
+
+# Verify all frozen receipts & public web data hashes offline (zero API keys)
+python3 -m precog verify`}</pre>
               </div>
             </section>
           </article>

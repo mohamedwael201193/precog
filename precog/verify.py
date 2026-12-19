@@ -118,6 +118,108 @@ def verify(oracle_rerun: bool = False, mutants: list[str] | None = None) -> dict
     bt_results = backtrace_data.get("results", [])
     checks.append(_check(f"backtrace has {len(bt_results)} runs", len(bt_results) >= 12, f"found {len(bt_results)} runs"))
 
+    # --- Extended artifacts & web/public/data SHA-256 parity ---
+    web_data_dir = Path(__file__).resolve().parent.parent / "web" / "public" / "data"
+    extended_artifacts = [
+        "ecosystem_3m.json",
+        "real_prs.json",
+        "arm_e_complete.json",
+        "stats_mcnemar.json",
+        "failure_autopsy.json",
+        "backtrace.json",
+    ]
+    loaded_ext: dict[str, dict] = {}
+    for fname in extended_artifacts:
+        src_path = bench_dir / fname
+        web_path = web_data_dir / fname
+        if not src_path.exists():
+            checks.append(_check(f"artifact {fname} exists and matches web copy", False, f"missing {src_path}"))
+            continue
+        try:
+            parsed = json.loads(src_path.read_text())
+            loaded_ext[fname] = parsed
+        except Exception as exc:
+            checks.append(_check(f"artifact {fname} valid JSON", False, str(exc)))
+            continue
+        src_sha = hashlib.sha256(src_path.read_bytes()).hexdigest()
+        if web_path.exists():
+            web_sha = hashlib.sha256(web_path.read_bytes()).hexdigest()
+            checks.append(_check(
+                f"artifact {fname} valid & web parity",
+                src_sha == web_sha,
+                f"sha256={src_sha[:12]} (data/bench == web/public/data)",
+            ))
+        else:
+            checks.append(_check(f"artifact {fname} valid & web parity", False, f"missing {web_path}"))
+
+    if "ecosystem_3m.json" in loaded_ext:
+        eco = loaded_ext["ecosystem_3m.json"]
+        eco_cases = eco.get("cases", [])
+        eco_reqs = [
+            c["arms"][arm]["receipt"]["request_id"]
+            for c in eco_cases
+            for arm in ("A", "D")
+            if c.get("arms", {}).get(arm, {}).get("receipt", {}).get("request_id")
+        ]
+        eco_ok = len(eco_cases) == 3 and len(eco_reqs) == 6 and all(
+            c["arms"][arm]["receipt"].get("http_status") == 200 and c["arms"][arm]["receipt"].get("done_seen")
+            for c in eco_cases
+            for arm in ("A", "D")
+        )
+        checks.append(_check(
+            "ecosystem_3m.json 3 cases & 6 real receipts",
+            eco_ok,
+            f"{len(eco_cases)} cases, {len(eco_reqs)} HTTP 200 receipts, avg_A_tokens={eco.get('summary', {}).get('arm_A', {}).get('avg_prompt_tokens')}",
+        ))
+
+    if "real_prs.json" in loaded_ext:
+        rprs = loaded_ext["real_prs.json"]
+        prs = rprs.get("prs", [])
+        pr_reqs = [p.get("receipt", {}).get("request_id") for p in prs if p.get("receipt", {}).get("request_id")]
+        pr_ok = len(prs) == 4 and len(pr_reqs) == 4 and all(
+            p.get("receipt", {}).get("http_status") == 200 and p.get("receipt", {}).get("done_seen")
+            for p in prs
+        )
+        checks.append(_check(
+            "real_prs.json 4 post-cutoff PRs & receipts",
+            pr_ok,
+            f"{len(prs)} PRs, {len(pr_reqs)} HTTP 200 receipts, flag_acc={rprs.get('summary', {}).get('change_flag_accuracy')}/{len(prs)}",
+        ))
+
+    if "arm_e_complete.json" in loaded_ext:
+        ae = loaded_ext["arm_e_complete.json"]
+        muts = ae.get("mutants", [])
+        parity = ae.get("parity_summary_13_mutants", {})
+        ae_ok = len(muts) == 13 and all(k in parity for k in ("A", "D", "E", "blind", "coverage"))
+        checks.append(_check(
+            "arm_e_complete.json 13/13 mutant 5-arm parity",
+            ae_ok,
+            f"{len(muts)} mutants, arms={sorted(parity.keys())}",
+        ))
+
+    if "stats_mcnemar.json" in loaded_ext:
+        sm = loaded_ext["stats_mcnemar.json"]
+        cohorts = sm.get("cohorts", {})
+        sm_ok = all(k in cohorts for k in ("all_19_cases", "matched_13_mutants", "matched_arm_e_all_17_cases"))
+        checks.append(_check(
+            "stats_mcnemar.json exact McNemar cohorts",
+            sm_ok,
+            f"cohorts={sorted(cohorts.keys())}",
+        ))
+
+    if "failure_autopsy.json" in loaded_ext:
+        fa = loaded_ext["failure_autopsy.json"]
+        fa_cases = fa.get("cases", {})
+        fa_ok = "M13" in fa_cases and "M10" in fa_cases and all(
+            fa_cases[cid].get("arms", {}).get("A", {}).get("receipt", {}).get("request_id")
+            for cid in ("M13", "M10")
+        )
+        checks.append(_check(
+            "failure_autopsy.json M13 & M10 receipt-grounded",
+            fa_ok,
+            f"cases={sorted(fa_cases.keys())}",
+        ))
+
     if config.sqlglot_available():
         p = corpus.pack()
         checks.append(_check("corpus sha256 pinned", p.sha256 == config.EXPECTED_CORPUS_SHA256 and p.files == config.EXPECTED_FILES, f"{p.files} files, {p.sha256}"))

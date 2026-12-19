@@ -10,17 +10,23 @@ import {
   Search,
 } from "lucide-react";
 import { ArmStats, BenchmarkData, PrecogReceipt } from "@/lib/types";
+import { ExtendedBenchData } from "@/lib/extended-data";
 import { fmtNum, fmtPct, shortHash } from "@/lib/benchmark";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
+import { JudgesExtendedProofs } from "./JudgesExtendedProofs";
 
 type CaseFilter = "all" | "a_wins" | "ties" | "misses";
 
 interface JudgesLedgerClientProps {
   data: BenchmarkData;
+  extended: ExtendedBenchData;
 }
 
-export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
+export function JudgesLedgerClient({
+  data,
+  extended,
+}: JudgesLedgerClientProps) {
   const [caseFilter, setCaseFilter] = useState<CaseFilter>("all");
   const [expandedCaseId, setExpandedCaseId] = useState<string | null>("M06");
   const [receiptQuery, setReceiptQuery] = useState("");
@@ -191,6 +197,30 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
               className="rounded-full border border-[#E5E5E5] bg-white px-3.5 py-1.5 font-mono text-xs text-[#3F3F46] hover:border-[#FA4616] hover:text-[#FA4616] transition-colors"
             >
               03 · Receipts
+            </a>
+            <a
+              href="#parity-13"
+              className="rounded-full border border-[#E5E5E5] bg-white px-3.5 py-1.5 font-mono text-xs text-[#3F3F46] hover:border-[#FA4616] hover:text-[#FA4616] transition-colors"
+            >
+              04 · 13-Mutant Parity
+            </a>
+            <a
+              href="#mcnemar"
+              className="rounded-full border border-[#E5E5E5] bg-white px-3.5 py-1.5 font-mono text-xs text-[#3F3F46] hover:border-[#FA4616] hover:text-[#FA4616] transition-colors"
+            >
+              05 · McNemar
+            </a>
+            <a
+              href="#autopsy"
+              className="rounded-full border border-[#E5E5E5] bg-white px-3.5 py-1.5 font-mono text-xs text-[#3F3F46] hover:border-[#FA4616] hover:text-[#FA4616] transition-colors"
+            >
+              06 · Autopsy
+            </a>
+            <a
+              href="#extended-receipts"
+              className="rounded-full border border-[#E5E5E5] bg-white px-3.5 py-1.5 font-mono text-xs text-[#3F3F46] hover:border-[#FA4616] hover:text-[#FA4616] transition-colors"
+            >
+              07 · 3.0M &amp; PR Receipts
             </a>
             <button
               type="button"
@@ -808,6 +838,8 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
             </table>
           </div>
         </section>
+
+        <JudgesExtendedProofs extended={extended} />
       </main>
 
       <Footer corpusSha256={data.corpus.sha256} />
