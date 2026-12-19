@@ -1,29 +1,17 @@
 import type { Metadata } from "next";
-import {
-  Instrument_Serif,
-  Inter,
-  Inter_Tight,
-  JetBrains_Mono,
-} from "next/font/google";
+import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-instrument-serif",
-  display: "swap",
-});
-
-const interTight = Inter_Tight({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter-tight",
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-grotesk",
   display: "swap",
 });
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-inter",
   display: "swap",
 });
@@ -39,29 +27,20 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://precog-savant.vercel.app"),
   title: "PRECOG — Compile nothing. Predict everything.",
   description:
-    "Mental execution of a whole 186-file SQL compiler in one SubQ Savant 1.4 context window (865,882 tokens). Verified deterministically against 18,069 executable SQL behaviors.",
+    "Whole-compiler mental execution for tobymao/sqlglot in one 865,882-token SubQ Savant 1.4 pass. 95.6% F1, 88.3% DEEP recall (+27.3 pts vs 128K), verified against 18,069 executable SQL behaviors.",
   openGraph: {
     title: "PRECOG — Compile nothing. Predict everything.",
     description:
-      "99.0% F1 predicting 18,069 SQL outputs across 31 dialects in one 866K-token SubQ Savant 1.4 pass—without executing a single test.",
+      "95.6% F1 predicting 18,069 SQL behaviors across 31 dialects in one 865,882-token SubQ Savant 1.4 pass (+27.3 pts DEEP recall vs 128K) — zero tests executed.",
     url: "https://precog-savant.vercel.app",
     siteName: "PRECOG",
     type: "website",
-    images: [
-      {
-        url: "/images/hero-prism.jpg",
-        width: 1200,
-        height: 630,
-        alt: "PRECOG — Whole-compiler mental execution for sqlglot powered by SubQ Savant 1.4",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "PRECOG — Compile nothing. Predict everything.",
     description:
-      "99.0% F1 predicting 18,069 SQL outputs across 31 dialects in one 866K-token SubQ Savant 1.4 pass (+30.2 pts DEEP recall vs 128K Grep).",
-    images: ["/images/hero-prism.jpg"],
+      "95.6% F1 and 88.3% DEEP recall (+27.3 pts vs 128K) predicting 18,069 SQL behaviors across 31 dialects in one 866K SubQ Savant 1.4 pass.",
   },
 };
 
@@ -73,9 +52,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${interTight.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen antialiased bg-[#F6F8FC] text-[#0B1120]">{children}</body>
+      <body className="min-h-screen antialiased bg-[#FFFFFF] text-[#1A1A1A]">
+        {children}
+      </body>
     </html>
   );
 }

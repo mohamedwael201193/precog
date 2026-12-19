@@ -1,112 +1,127 @@
 :root {
-  /* === Page Canvas (Crisp Cool White & Airy Ice-Slate System) === */
-  --pc-ground: #F6F8FC;          /* airy ice-slate canvas so white cards pop */
-  --pc-ground-subtle: #EEF2F8;   /* cool slate tint for alternating bands */
-  --pc-grid: rgba(15, 23, 42, 0.04);
-  --pc-surface: #FFFFFF;         /* pure white elevated card surface */
-  --pc-surface-raised: #FFFFFF;  /* lifted card with crisp layered elevation */
-  --pc-sunken: #F1F5F9;          /* crisp cool inset wells, code blocks */
+  /* === Core Palette (Exact Orderful + Clinical Command Deck Tokens) === */
+  --color-vermillion-signal: linear-gradient(
+    94deg,
+    rgb(255, 2, 1) -33.85%,
+    rgb(255, 120, 2) -1.54%,
+    rgb(255, 2, 1) 73.55%
+  );
+  --color-signal: #fa4616;
+  --color-signal-deep: #e42b0c;
+  --color-signal-glow: rgba(250, 70, 22, 0.14);
+  --color-signal-soft: #fff4f1;
+  --color-signal-line: #fecbc0;
 
-  /* === Borders === */
-  --pc-line: rgba(15, 23, 42, 0.08);   /* crisp 1px hairline card borders */
-  --pc-line-hex: #E2E8F0;              /* solid slate hairline */
-  --pc-line-strong: #CBD5E1;           /* emphasized borders */
-  --pc-line-subtle: #EDF2F7;           /* faint section dividers */
+  --color-ink-black: #000000;
+  --color-obsidian: #0a0a0a;
+  --color-ink: #1a1a1a;
+  --color-carbon: #1f1f1f;
+  --color-slate-900: #101828;
+  --color-slate-700: #364153;
+  --color-slate-600: #4a5565;
+  --color-zinc-600: #52525b;
+  --color-steel: #676767;
+  --color-zinc-500: #71717a;
+  --color-iron: #8a8a8a;
+  --color-mist: #99a1af;
+  --color-cloud: #d4d4d4;
+  --color-hairline: #e5e5e5;
+  --color-frost: #e5e7eb;
+  --color-vellum: #f5f5f5;
+  --color-paper: #ffffff;
 
-  /* === Ink === */
-  --pc-ink: #0B1120;             /* deep crisp slate-obsidian ink */
-  --pc-ink-secondary: #334155;   /* secondary body text */
-  --pc-muted: #64748B;           /* tertiary/caption text */
-  --pc-faint: #94A3B8;           /* placeholder, disabled */
+  /* === Semantic Oracle Verdict Tokens === */
+  --pc-pass: #047857;
+  --pc-pass-bg: #ecfdf5;
+  --pc-pass-line: #a7f3d0;
+  --pc-fail: #b91c1c;
+  --pc-fail-bg: #fef2f2;
+  --pc-fail-line: #fecaca;
+  --pc-warn: #a16207;
+  --pc-warn-bg: #fffbeb;
+  --pc-warn-line: #fde68a;
+  --pc-neutral: #52525b;
+  --pc-neutral-bg: #f5f5f5;
 
-  /* === Primary Brand Accent: Luminous Cobalt === */
-  --pc-cobalt: #1D4ED8;          /* primary accent — links, active states, CTA bg */
-  --pc-cobalt-bright: #2563EB;   /* luminous highlight cobalt */
-  --pc-cobalt-hover: #1E40AF;    /* hover darken */
-  --pc-cobalt-ink: #1D4ED8;      /* cobalt used as text (>= 4.5:1 on white) */
-  --pc-cobalt-soft: #EFF6FF;     /* light cobalt wash for active tab bg */
-  --pc-cobalt-line: #BFDBFE;     /* cobalt-tinted borders */
-  --pc-on-cobalt: #FFFFFF;       /* text on cobalt bg */
-
-  /* === Semantic Status (ONLY for real verdicts) === */
-  --pc-pass: #047857;            /* PASS/HIT/EXACT text */
-  --pc-pass-bg: #ECFDF5;         /* PASS background wash */
-  --pc-pass-line: #A7F3D0;       /* PASS border */
-
-  --pc-fail: #B91C1C;            /* FAIL/MISS text */
-  --pc-fail-bg: #FEF2F2;         /* FAIL background wash */
-  --pc-fail-line: #FECACA;       /* FAIL border */
-
-  --pc-warn: #A16207;            /* warning text */
-  --pc-warn-bg: #FFFBEB;         /* warning wash */
-
-  --pc-neutral: #64748B;         /* NO CHANGE / DECOY text */
-  --pc-neutral-bg: #F1F5F9;      /* neutral wash */
-
-  /* === Legacy Tailwind Alias Mapping === */
+  /* === Legacy Alias Safety Map (zero cobalt anywhere) === */
+  --pc-ground: #ffffff;
+  --pc-surface: #ffffff;
+  --pc-sunken: #f5f5f5;
+  --pc-line: #e5e5e5;
+  --pc-line-strong: #d4d4d4;
+  --pc-ink: #1a1a1a;
+  --pc-ink-secondary: #4a5565;
+  --pc-muted: #71717a;
+  --pc-signal: #fa4616;
+  --pc-signal-deep: #e42b0c;
+  --pc-signal-soft: #fff4f1;
+  --pc-signal-line: #fecbc0;
   --pc-emerald: #047857;
   --pc-emerald-ink: #047857;
-  --pc-emerald-soft: #ECFDF5;
-  --pc-emerald-line: #A7F3D0;
-  --pc-vermilion: #B91C1C;
-  --pc-vermilion-ink: #B91C1C;
-  --pc-vermilion-soft: #FEF2F2;
-  --pc-vermilion-line: #FECACA;
-  --pc-amber: #A16207;
-  --pc-amber-soft: #FFFBEB;
-  --pc-amber-line: #FDE68A;
-  --pc-blind: #64748B;
-  --pc-blind-ink: #64748B;
+  --pc-emerald-soft: #ecfdf5;
+  --pc-emerald-line: #a7f3d0;
+  --pc-vermilion: #b91c1c;
+  --pc-vermilion-ink: #b91c1c;
+  --pc-vermilion-soft: #fef2f2;
+  --pc-vermilion-line: #fecaca;
+  --pc-amber: #a16207;
+  --pc-amber-soft: #fffbeb;
+  --pc-amber-line: #fde68a;
 
-  /* === Deep Sapphire Hero Zone (scoped strictly to .pc-hero) === */
-  --pc-hero-ground: #060B1A;
-  --pc-hero-surface: #0C152B;
-  --pc-hero-ink: #F8FAFC;
-  --pc-hero-muted: #94A3B8;
-  --pc-hero-cobalt: #3B82F6;
-  --pc-hero-cobalt-bright: #60A5FA;
+  /* === Typography — Font Families (ZERO SERIFS) === */
+  --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* === Thermal Receipt Printer (True Object) === */
-  --pc-printer-body: #0B1120;
-  --pc-printer-slot: #020408;
-  --pc-receipt-paper: #FFFFFF;
-  --pc-receipt-ink: #0F172A;
-  --pc-receipt-rule: #CBD5E1;
+  /* === Typography — Exact Grotesk Scale (12px–72px) === */
+  --text-micro: 12px;
+  --leading-micro: 1.5;
+  --tracking-micro: 0.025em;
+  --text-caption: 14px;
+  --leading-caption: 1.43;
+  --text-body-sm: 16px;
+  --leading-body-sm: 1.5;
+  --text-body: 18px;
+  --leading-body: 1.5;
+  --text-body-lg: 20px;
+  --leading-body-lg: 1.43;
+  --text-subheading: 24px;
+  --leading-subheading: 1.38;
+  --text-heading-sm: 30px;
+  --leading-heading-sm: 1.33;
+  --text-heading: 48px;
+  --leading-heading: 1.15;
+  --tracking-heading: -0.025em;
+  --text-heading-lg: 60px;
+  --leading-heading-lg: 1.02;
+  --tracking-heading-lg: -0.025em;
+  --text-display: 72px;
+  --leading-display: 1;
+  --tracking-display: -0.03em;
 
-  /* === Radii (editorial crispness) === */
-  --pc-r-card: 16px;
-  --pc-r-ctl: 10px;
-  --pc-r-stamp: 4px;
-  --pc-r-pill: 999px;
+  /* === Spacing & Layout (8px Base Unit) === */
+  --spacing-unit: 8px;
+  --page-max-width: 1240px;
+  --section-gap: 64px;
 
-  /* === Layered Elevation Shadows (PayOnce-grade crisp cool lift) === */
-  --pc-shadow-card:
-    0 1px 0 rgba(255, 255, 255, 0.92) inset,
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 8px 24px -10px rgba(15, 23, 42, 0.09);
-  --pc-shadow-card-hover:
-    0 1px 0 rgba(255, 255, 255, 0.96) inset,
-    0 2px 6px rgba(15, 23, 42, 0.05),
-    0 18px 36px -14px rgba(29, 78, 216, 0.16);
-  --pc-shadow-float:
-    0 2px 6px rgba(15, 23, 42, 0.06),
-    0 24px 56px -16px rgba(15, 23, 42, 0.16);
-  --pc-shadow-panel:
-    0 1px 0 rgba(255, 255, 255, 0.92) inset,
-    0 2px 4px rgba(15, 23, 42, 0.04),
-    0 14px 36px -14px rgba(15, 23, 42, 0.11);
+  /* === Universal 8px Border Radius === */
+  --radius-universal: 8px;
+  --radius-nav: 8px;
+  --radius-tags: 8px;
+  --radius-cards: 8px;
+  --radius-images: 8px;
+  --radius-inputs: 8px;
+  --radius-buttons: 8px;
+
+  /* === Exact Two-Layer Shadow Stack === */
+  --shadow-subtle:
+    rgba(0, 0, 0, 0.1) 0px 1px 3px 0px,
+    rgba(0, 0, 0, 0.1) 0px 1px 2px -1px;
+  --shadow-card-signal:
+    rgba(250, 70, 22, 0.08) 0px 1px 3px 0px,
+    rgba(250, 70, 22, 0.14) 0px 10px 26px -6px;
 
   /* === Motion Curves === */
   --pc-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --pc-ease-shear: cubic-bezier(0.65, 0, 0.35, 1);
-  --pc-spring-stamp: cubic-bezier(0.22, 1.4, 0.36, 1);
-}
-
-/* Scoped deep sapphire surface strictly for the atmospheric hero section */
-.pc-hero {
-  background:
-    radial-gradient(65% 60% at 78% 36%, rgba(37, 99, 235, 0.28), transparent 70%),
-    radial-gradient(50% 45% at 18% 22%, rgba(56, 189, 248, 0.12), transparent 68%),
-    linear-gradient(168deg, #040814 0%, #081229 44%, #0C1B3D 82%, #091530 100%);
-  color: var(--pc-hero-ink);
+  --pc-ease-fast: cubic-bezier(0.22, 1, 0.36, 1);
 }

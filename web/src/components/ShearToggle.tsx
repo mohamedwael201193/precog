@@ -17,14 +17,14 @@ export function ShearToggle({
   metricScope = "case",
   onScopeChange,
   compact = false,
-  totalCases = 8,
+  totalCases = 19,
 }: ShearToggleProps) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div
         role="group"
         aria-label="Context window comparison mode"
-        className="inline-flex rounded-full border border-[#E4E4E7] bg-[#F4F4F5] p-1"
+        className="inline-flex rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] p-1"
       >
         <button
           type="button"
@@ -34,10 +34,10 @@ export function ShearToggle({
             compact
               ? "min-h-[32px] px-2.5 py-1 text-[11px]"
               : "min-h-[36px] px-3.5 py-1.5 text-xs"
-          } rounded-full font-mono font-semibold transition-all pc-num ${
+          } rounded-[6px] font-mono font-semibold transition-all pc-num ${
             !sheared
-              ? "bg-[#1D4ED8] text-white shadow-sm"
-              : "text-[#3F3F46] hover:text-[#09090B]"
+              ? "bg-[#1A1A1A] text-white shadow-sm"
+              : "text-[#4A5565] hover:text-[#101828]"
           }`}
         >
           {compact ? "Whole 866K" : "Whole Compiler (866K · 1 Pass)"}
@@ -50,10 +50,10 @@ export function ShearToggle({
             compact
               ? "min-h-[32px] px-2.5 py-1 text-[11px]"
               : "min-h-[36px] px-3.5 py-1.5 text-xs"
-          } rounded-full font-mono font-semibold transition-all pc-num ${
+          } rounded-[6px] font-mono font-semibold transition-all pc-num ${
             sheared
               ? "bg-[#B91C1C] text-white shadow-sm"
-              : "text-[#3F3F46] hover:text-[#09090B]"
+              : "text-[#4A5565] hover:text-[#101828]"
           }`}
         >
           {compact ? "128K Grep" : "128K Grep Baseline"}
@@ -64,15 +64,15 @@ export function ShearToggle({
         <div
           role="group"
           aria-label="Gauge scope"
-          className="inline-flex items-center gap-1 rounded-full border border-[#E4E4E7] bg-[#F4F4F5] p-0.5 text-[11px] font-mono"
+          className="inline-flex items-center gap-1 rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] p-0.5 text-[11px] font-mono"
         >
           <button
             type="button"
             onClick={() => onScopeChange("case")}
-            className={`rounded-full px-2.5 py-1 transition-colors ${
+            className={`rounded-[6px] px-2.5 py-1 transition-colors ${
               metricScope === "case"
-                ? "bg-white font-semibold text-[#09090B] shadow-sm"
-                : "text-[#71717A] hover:text-[#09090B]"
+                ? "bg-white font-semibold text-[#101828] shadow-sm"
+                : "text-[#676767] hover:text-[#101828]"
             }`}
           >
             This Case
@@ -80,10 +80,10 @@ export function ShearToggle({
           <button
             type="button"
             onClick={() => onScopeChange("aggregate")}
-            className={`rounded-full px-2.5 py-1 transition-colors ${
+            className={`rounded-[6px] px-2.5 py-1 transition-colors ${
               metricScope === "aggregate"
-                ? "bg-white font-semibold text-[#09090B] shadow-sm"
-                : "text-[#71717A] hover:text-[#09090B]"
+                ? "bg-white font-semibold text-[#101828] shadow-sm"
+                : "text-[#676767] hover:text-[#101828]"
             }`}
           >
             All {totalCases} Cases

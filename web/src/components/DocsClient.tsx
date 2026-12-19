@@ -29,14 +29,14 @@ export function DocsClient({ data }: DocsClientProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F8FC] text-[#0B1120]">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#1A1A1A]">
       <Navbar oracleCases={data.corpus.oracle_cases} />
 
-      <main className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <main className="mx-auto max-w-[1240px] px-4 pt-24 pb-20 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
           {/* Left Sticky Jump Rail */}
-          <aside className="lg:col-span-3 lg:sticky lg:top-20 space-y-1.5">
-            <div className="font-sans text-xs font-semibold uppercase tracking-[0.04em] text-[#1D4ED8] mb-3 px-3">
+          <aside className="space-y-1.5 lg:sticky lg:top-24 lg:col-span-3 lg:border-r lg:border-[#E5E5E5] lg:pr-6">
+            <div className="mb-3 px-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FA4616]">
               Documentation
             </div>
             {[
@@ -49,7 +49,7 @@ export function DocsClient({ data }: DocsClientProps) {
               <a
                 key={href}
                 href={href}
-                className="block rounded-lg border border-transparent px-3 py-2 font-mono text-xs text-[#3F3F46] hover:border-[#E4E4E7] hover:bg-white hover:text-[#09090B] transition-colors"
+                className="block rounded-[8px] border border-transparent px-3 py-2 font-mono text-xs text-[#4A5565] hover:border-[#FECBC0] hover:bg-[#FFF4F1] hover:text-[#101828] transition-colors"
               >
                 {label}
               </a>
@@ -57,15 +57,15 @@ export function DocsClient({ data }: DocsClientProps) {
           </aside>
 
           {/* Right Reading Column */}
-          <article className="lg:col-span-9 max-w-[780px] space-y-12">
-            <header className="pb-6 border-b border-[#E4E4E7]">
-              <div className="font-sans text-xs font-semibold uppercase tracking-[0.04em] text-[#1D4ED8]">
-                Architecture, Methodology &amp; Reproducibility
+          <article className="max-w-[780px] space-y-12 lg:col-span-9">
+            <header className="border-b border-[#E5E5E5] pb-6">
+              <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4A5565]">
+                ARCHITECTURE, METHODOLOGY &amp; REPRODUCIBILITY
               </div>
-              <h1 className="mt-2 font-display text-[40px] sm:text-[50px] leading-[1.05] tracking-[-0.02em] text-[#09090B]">
+              <h1 className="mt-2 font-display text-[36px] font-normal leading-[1.06] tracking-[-0.025em] text-[#101828] sm:text-[48px]">
                 PRECOG Technical Reference
               </h1>
-              <p className="mt-3 text-base text-[#3F3F46] leading-relaxed">
+              <p className="mt-3 text-[16px] leading-relaxed text-[#4A5565]">
                 How PRECOG packs an entire 186-file SQL compiler into a single
                 SubQ Savant 1.4 prefix, eliminates retrieval blind spots, and
                 verifies every prediction against{" "}
@@ -75,40 +75,70 @@ export function DocsClient({ data }: DocsClientProps) {
             </header>
 
             {/* 01 Architecture */}
-            <section id="architecture" className="scroll-mt-20 space-y-4">
-              <h2 className="font-sans text-2xl font-semibold text-[#09090B]">
+            <section id="architecture" className="scroll-mt-24 space-y-4">
+              <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-[#101828]">
                 01 · System Architecture
               </h2>
-              <p className="text-[15px] leading-relaxed text-[#3F3F46]">
+              <p className="text-[15px] leading-relaxed text-[#4A5565]">
                 Rather than chunking code through lexical BM25 or iterative grep
-                calls—which break on dynamic dispatch like{" "}
-                <code className="rounded bg-[#F1F5F9] border border-slate-200 px-1.5 py-0.5 font-mono text-xs text-[#0B1120]">
+                calls — which break on dynamic dispatch like{" "}
+                <code className="rounded-[6px] border border-[#E5E5E5] bg-[#F5F5F5] px-1.5 py-0.5 font-mono text-xs text-[#101828]">
                   getattr(self, f&quot;&#123;key&#125;_sql&quot;)
-                </code>
-                —PRECOG loads all {data.corpus.files} source files of{" "}
-                <code className="font-mono text-xs text-[#09090B]">sqlglot</code>{" "}
+                </code>{" "}
+                — PRECOG loads all {data.corpus.files} source files of{" "}
+                <code className="font-mono text-xs text-[#101828]">sqlglot</code>{" "}
                 into one immutable static prefix (
                 {fmtNum(data.ribbon.prompt_tokens_full)} tokens — the full
                 natural size of all 186 files of{" "}
-                <code className="font-mono text-xs text-[#09090B]">sqlglot</code>{" "}
-                with zero chunking). Subsequent edits reuse 99.8% of the cached
-                KV prefix.
+                <code className="font-mono text-xs text-[#101828]">sqlglot</code>{" "}
+                with zero chunking). Subsequent edits reuse up to 99.8% of the
+                cached KV prefix.
               </p>
 
-              {/* Hairline SVG Pipeline Diagram */}
-              <div className="rounded-xl border border-[#E4E4E7] bg-white p-5 shadow-[var(--pc-shadow-card)] overflow-x-auto">
+              {/* Hairline SVG Pipeline Diagram (Monochrome + #FA4616 + #047857) */}
+              <div className="overflow-x-auto rounded-[8px] border border-[#E5E5E5] bg-[#FFFFFF] p-5 shadow-subtle">
                 <svg
                   viewBox="0 0 720 112"
-                  className="w-full min-w-[580px] h-auto font-mono"
+                  className="h-auto w-full min-w-[580px] font-mono"
                   role="img"
                   aria-label="PRECOG architecture pipeline from 186 sqlglot files to hashed deterministic oracle receipt"
                 >
                   {[
-                    { x: 10, title: "sqlglot Corpus", sub: "186 files · 3.43M chars", accent: "#D4D4D8" },
-                    { x: 152, title: "Static Prefix", sub: "866K tok · 0 tests/", accent: "#1D4ED8" },
-                    { x: 294, title: "Savant 1.4", sub: "99.8% cached · 1 pass", accent: "#1D4ED8" },
-                    { x: 436, title: "json_schema", sub: "changes + new_output", accent: "#D4D4D8" },
-                    { x: 578, title: "SQL Oracle", sub: `${fmtNum(data.corpus.oracle_cases)} SQL · ${data.corpus.oracle_runtime_s} s`, accent: "#047857" },
+                    {
+                      x: 10,
+                      title: "sqlglot Corpus",
+                      sub: "186 files · 3.43M chars",
+                      accent: "#1A1A1A",
+                      fill: "#F5F5F5",
+                    },
+                    {
+                      x: 152,
+                      title: "Static Prefix",
+                      sub: "866K tok · 0 tests/",
+                      accent: "#FA4616",
+                      fill: "#FFF4F1",
+                    },
+                    {
+                      x: 294,
+                      title: "Savant 1.4",
+                      sub: "99.8% cached · 1 pass",
+                      accent: "#FA4616",
+                      fill: "#FFF4F1",
+                    },
+                    {
+                      x: 436,
+                      title: "json_schema",
+                      sub: "changes + new_output",
+                      accent: "#1A1A1A",
+                      fill: "#F5F5F5",
+                    },
+                    {
+                      x: 578,
+                      title: "SQL Oracle",
+                      sub: `${fmtNum(data.corpus.oracle_cases)} SQL · ${data.corpus.oracle_runtime_s} s`,
+                      accent: "#047857",
+                      fill: "#ECFDF5",
+                    },
                   ].map((box, idx) => (
                     <g key={box.title}>
                       <rect
@@ -117,7 +147,7 @@ export function DocsClient({ data }: DocsClientProps) {
                         width={126}
                         height={68}
                         rx={8}
-                        fill="#F8FAFC"
+                        fill={box.fill}
                         stroke={box.accent}
                         strokeWidth="1.4"
                       />
@@ -125,7 +155,7 @@ export function DocsClient({ data }: DocsClientProps) {
                         x={box.x + 63}
                         y={50}
                         textAnchor="middle"
-                        fill="#09090B"
+                        fill="#101828"
                         style={{ fontSize: "11px", fontWeight: 700 }}
                       >
                         {box.title}
@@ -134,7 +164,7 @@ export function DocsClient({ data }: DocsClientProps) {
                         x={box.x + 63}
                         y={70}
                         textAnchor="middle"
-                        fill="#71717A"
+                        fill="#4A5565"
                         style={{ fontSize: "9.5px" }}
                       >
                         {box.sub}
@@ -143,8 +173,8 @@ export function DocsClient({ data }: DocsClientProps) {
                         <path
                           d={`M ${box.x + 126} 56 L ${box.x + 148} 56 M ${box.x + 143} 51 L ${box.x + 149} 56 L ${box.x + 143} 61`}
                           fill="none"
-                          stroke="#1D4ED8"
-                          strokeWidth="1.4"
+                          stroke="#FA4616"
+                          strokeWidth="1.5"
                           strokeLinecap="round"
                           strokeLinejoin="round"
                         />
@@ -156,45 +186,45 @@ export function DocsClient({ data }: DocsClientProps) {
             </section>
 
             {/* 02 Corpus & Holdout */}
-            <section id="corpus" className="scroll-mt-20 space-y-3">
-              <h2 className="font-sans text-2xl font-semibold text-[#09090B]">
+            <section id="corpus" className="scroll-mt-24 space-y-3">
+              <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-[#101828]">
                 02 · Corpus Pin &amp; Holdout Discipline
               </h2>
-              <div className="rounded-xl border border-[#E4E4E7] bg-white p-5 shadow-[var(--pc-shadow-card)] font-mono text-xs space-y-2.5 pc-num">
-                <div className="flex flex-wrap justify-between gap-2 pb-2 border-b border-[#F0F0F3]">
-                  <span className="text-[#71717A]">Repository</span>
-                  <span className="font-semibold text-[#09090B]">
+              <div className="space-y-2.5 rounded-[8px] border border-[#E5E5E5] bg-[#FFFFFF] p-5 font-mono text-xs shadow-subtle pc-num">
+                <div className="flex flex-wrap justify-between gap-2 border-b border-[#E5E5E5] pb-2">
+                  <span className="text-[#676767]">Repository</span>
+                  <span className="font-semibold text-[#101828]">
                     {data.corpus.repo} ({data.corpus.license})
                   </span>
                 </div>
-                <div className="flex flex-wrap justify-between gap-2 pb-2 border-b border-[#F0F0F3]">
-                  <span className="text-[#71717A]">Commit</span>
-                  <span className="font-semibold text-[#1D4ED8]">
+                <div className="flex flex-wrap justify-between gap-2 border-b border-[#E5E5E5] pb-2">
+                  <span className="text-[#676767]">Commit</span>
+                  <span className="font-semibold text-[#FA4616]">
                     {data.corpus.commit}
                   </span>
                 </div>
-                <div className="flex flex-wrap justify-between gap-2 pb-2 border-b border-[#F0F0F3]">
-                  <span className="text-[#71717A]">Corpus SHA-256</span>
-                  <span className="font-semibold text-[#047857] break-all">
+                <div className="flex flex-wrap justify-between gap-2 border-b border-[#E5E5E5] pb-2">
+                  <span className="text-[#676767]">Corpus SHA-256</span>
+                  <span className="break-all font-semibold text-[#047857]">
                     {data.corpus.sha256}
                   </span>
                 </div>
-                <div className="flex flex-wrap justify-between gap-2 pb-2 border-b border-[#F0F0F3]">
-                  <span className="text-[#71717A]">Gate Private SHA-256</span>
-                  <span className="text-[#3F3F46] break-all">
+                <div className="flex flex-wrap justify-between gap-2 border-b border-[#E5E5E5] pb-2">
+                  <span className="text-[#676767]">Gate Private SHA-256</span>
+                  <span className="break-all text-[#364153]">
                     {data.freeze.gate_private_sha256}
                   </span>
                 </div>
-                <div className="flex flex-wrap justify-between gap-2 pb-2 border-b border-[#F0F0F3]">
-                  <span className="text-[#71717A]">Oracle Scope</span>
-                  <span className="text-[#09090B]">
+                <div className="flex flex-wrap justify-between gap-2 border-b border-[#E5E5E5] pb-2">
+                  <span className="text-[#676767]">Oracle Scope</span>
+                  <span className="text-[#101828]">
                     {fmtNum(data.corpus.oracle_cases)} HEAD-passing behaviors
-                    extracted from 18,328 tests/dialects assertions
+                    across 31 dialects
                   </span>
                 </div>
                 <div className="flex flex-wrap justify-between gap-2">
-                  <span className="text-[#71717A]">Holdout Rule</span>
-                  <span className="text-[#09090B]">
+                  <span className="text-[#676767]">Holdout Rule</span>
+                  <span className="text-[#101828]">
                     tests/ (3.35M chars) strictly excluded from every prompt
                   </span>
                 </div>
@@ -202,62 +232,66 @@ export function DocsClient({ data }: DocsClientProps) {
             </section>
 
             {/* 03 DEEP Methodology */}
-            <section id="methodology" className="scroll-mt-20 space-y-3">
-              <h2 className="font-sans text-2xl font-semibold text-[#09090B]">
+            <section id="methodology" className="scroll-mt-24 space-y-3">
+              <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-[#101828]">
                 03 · DEEP Stratum &amp; Coverage-Matched Decoys
               </h2>
-              <p className="text-[15px] leading-relaxed text-[#3F3F46]">
+              <p className="text-[15px] leading-relaxed text-[#4A5565]">
                 A candidate SQL behavior is classified as{" "}
-                <strong className="text-[#09090B]">DEEP</strong> before any
+                <strong className="text-[#101828]">DEEP</strong> before any
                 model call if and only if all three conditions hold:
               </p>
-              <ul className="list-disc pl-5 space-y-2 text-[15px] text-[#3F3F46]">
+              <ul className="list-disc space-y-2 pl-5 text-[15px] text-[#4A5565]">
                 <li>
-                  <strong className="text-[#09090B]">Zero lexical anchor:</strong>{" "}
+                  <strong className="text-[#101828]">
+                    Zero lexical anchor:
+                  </strong>{" "}
                   No identifier token overlaps between the mutated line/function
                   and the candidate SQL query.
                 </li>
                 <li>
-                  <strong className="text-[#09090B]">Cross-layer distance:</strong>{" "}
+                  <strong className="text-[#101828]">
+                    Cross-layer distance:
+                  </strong>{" "}
                   The mutated file is neither the source nor destination dialect
                   module.
                 </li>
                 <li>
-                  <strong className="text-[#09090B]">BM25 blind spot:</strong>{" "}
+                  <strong className="text-[#101828]">BM25 blind spot:</strong>{" "}
                   BM25 ranking over all 186 files places the mutated file worse
                   than rank #10 for the candidate SQL.
                 </li>
               </ul>
-              <p className="text-[15px] leading-relaxed text-[#3F3F46]">
+              <p className="text-[15px] leading-relaxed text-[#4A5565]">
                 Negative decoys are mined via{" "}
-                <code className="rounded bg-[#F1F5F9] border border-slate-200 px-1.5 py-0.5 font-mono text-xs text-[#0B1120]">
+                <code className="rounded-[6px] border border-[#E5E5E5] bg-[#F5F5F5] px-1.5 py-0.5 font-mono text-xs text-[#101828]">
                   sys.settrace
                 </code>{" "}
                 from behaviors that actually execute the mutated line yet stay
-                unchanged—defeating trivial coverage-only heuristics (Coverage
-                Control scores 42.0% F1, 0/34 non-exception exact).
+                unchanged — defeating trivial coverage-only heuristics (Coverage
+                Control scores 44.37% F1, 0/130 exact).
               </p>
             </section>
 
             {/* 04 Zero-Key Reproducibility */}
-            <section id="reproducibility" className="scroll-mt-20 space-y-3">
-              <h2 className="font-sans text-2xl font-semibold text-[#09090B]">
+            <section id="reproducibility" className="scroll-mt-24 space-y-3">
+              <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-[#101828]">
                 04 · Zero-Key Offline Verification
               </h2>
-              <p className="text-[15px] leading-relaxed text-[#3F3F46]">
+              <p className="text-[15px] leading-relaxed text-[#4A5565]">
                 Any judge can verify every SHA-256 hash, score metric, and
                 deterministic SQL oracle output offline in under 10 seconds with
-                zero API keys:
+                zero API keys (13/13 checks):
               </p>
-              <div className="relative rounded-xl border border-slate-200 bg-[#F1F5F9] p-4 font-mono text-xs text-[#0B1120]">
+              <div className="relative rounded-[8px] border border-[#262626] bg-[#0A0A0A] p-5 font-mono text-xs text-[#E5E5E5]">
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-lg border border-[#D4D4D8] bg-white px-2.5 py-1 text-[11px] font-medium text-[#3F3F46] hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition-colors"
+                  className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-[6px] bg-[#FA4616] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white hover:bg-[#E42B0C] transition-colors"
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-[#047857]" />
+                      <Check className="h-3.5 w-3.5" />
                       Copied
                     </>
                   ) : (
@@ -267,18 +301,24 @@ export function DocsClient({ data }: DocsClientProps) {
                     </>
                   )}
                 </button>
-                <pre className="overflow-x-auto pr-20">{VERIFY_CMD}</pre>
+                <pre className="overflow-x-auto pr-24 leading-relaxed">
+                  {VERIFY_CMD}
+                </pre>
+                <div className="mt-3 border-t border-white/10 pt-2.5 text-[11px] text-[#34D399]">
+                  Expected: 13/13 [PASS] · Corpus SHA-256, 57 receipts, Arm A
+                  95.58% F1, Arm D 83.93% F1
+                </div>
               </div>
-              <p className="text-xs text-[#71717A] leading-relaxed">
+              <p className="text-xs leading-relaxed text-[#676767]">
                 For full deterministic SQL oracle replay after fetching the
                 pinned{" "}
-                <code className="font-mono text-[#09090B]">sqlglot</code> commit
+                <code className="font-mono text-[#101828]">sqlglot</code> commit
                 (
-                <code className="font-mono text-[#09090B]">
+                <code className="font-mono text-[#101828]">
                   bash scripts/fetch_sqlglot.sh
                 </code>
                 ), run{" "}
-                <code className="font-mono font-semibold text-[#1D4ED8]">
+                <code className="font-mono font-semibold text-[#FA4616]">
                   python3 -m precog verify --oracle
                 </code>
                 .
@@ -286,46 +326,67 @@ export function DocsClient({ data }: DocsClientProps) {
             </section>
 
             {/* 05 Live Proxy API Contract */}
-            <section id="api" className="scroll-mt-20 space-y-3">
-              <h2 className="font-sans text-2xl font-semibold text-[#09090B]">
+            <section id="api" className="scroll-mt-24 space-y-3">
+              <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-[#101828]">
                 05 · Live Execution Proxy API Contract
               </h2>
-              <p className="text-[15px] leading-relaxed text-[#3F3F46]">
-                The <code className="font-mono text-xs text-[#09090B]">/live</code>{" "}
+              <p className="text-[15px] leading-relaxed text-[#4A5565]">
+                The{" "}
+                <code className="font-mono text-xs text-[#101828]">/live</code>{" "}
                 frontend communicates with the FastAPI proxy specified by{" "}
-                <code className="rounded bg-[#F1F5F9] border border-slate-200 px-1.5 py-0.5 font-mono text-xs text-[#1D4ED8]">
+                <code className="rounded-[6px] border border-[#FECBC0] bg-[#FFF4F1] px-1.5 py-0.5 font-mono text-xs text-[#E42B0C]">
                   NEXT_PUBLIC_API_URL
                 </code>
                 . All mutations are restricted to a server-validated AST
                 operator allowlist (zero arbitrary Python execution).
               </p>
-              <div className="rounded-xl border border-[#E4E4E7] bg-white shadow-[var(--pc-shadow-card)] divide-y divide-[#E4E4E7] font-mono text-xs">
+              <div className="divide-y divide-[#E5E5E5] rounded-[8px] border border-[#E5E5E5] bg-[#FFFFFF] font-mono text-xs shadow-subtle">
                 {[
-                  ["GET", "/health", "Returns proxy readiness, corpus SHA-256, and live key status."],
-                  ["GET", "/api/mutation-sites", "Lists 48 AST-validated safe operator swap sites (S01–S48) across sqlglot."],
-                  ["POST", "/api/oracle/run", `Runs the ${fmtNum(data.corpus.oracle_cases)}-SQL deterministic oracle (~5 s local / ~60 s free-tier API) for any site_id and new_op.`],
-                  ["POST", "/api/live/predict", "Runs Savant 1.4 forward prediction (Arm A or D) + parallel oracle grading."],
-                  ["POST", "/api/live/backtrace", "Accepts a masked case_id, localizes file:line, and verifies the patch."],
+                  [
+                    "GET",
+                    "/health",
+                    "Returns proxy readiness, corpus SHA-256, and live key status.",
+                  ],
+                  [
+                    "GET",
+                    "/api/mutation-sites",
+                    "Lists 48 AST-validated safe operator swap sites (S01–S48) across sqlglot.",
+                  ],
+                  [
+                    "POST",
+                    "/api/oracle/run",
+                    `Runs the ${fmtNum(data.corpus.oracle_cases)}-SQL deterministic oracle for any site_id and new_op.`,
+                  ],
+                  [
+                    "POST",
+                    "/api/live/predict",
+                    "Runs Savant 1.4 forward prediction (Arm A or D) + parallel oracle grading.",
+                  ],
+                  [
+                    "POST",
+                    "/api/live/backtrace",
+                    "Accepts a masked case_id, localizes file:line, and verifies the patch.",
+                  ],
                 ].map(([method, path, desc]) => (
                   <div
                     key={path}
-                    className="p-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4"
+                    className="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:gap-4"
                   >
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex shrink-0 items-center gap-2">
                       <span
-                        className={`rounded px-2 py-0.5 text-[10.5px] font-bold ${
+                        className={`rounded-[6px] px-2 py-0.5 text-[10.5px] font-bold ${
                           method === "GET"
-                            ? "bg-[#ECFDF5] border border-[#A7F3D0] text-[#047857]"
-                            : "bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8]"
+                            ? "border border-[#E5E5E5] bg-[#F5F5F5] text-[#1A1A1A]"
+                            : "border border-[#FECBC0] bg-[#FFF4F1] text-[#E42B0C]"
                         }`}
                       >
                         {method}
                       </span>
-                      <span className="text-[#09090B] font-semibold">
+                      <span className="font-semibold text-[#101828]">
                         {path}
                       </span>
                     </div>
-                    <span className="font-sans text-xs text-[#71717A]">
+                    <span className="font-sans text-xs text-[#676767]">
                       {desc}
                     </span>
                   </div>
@@ -336,10 +397,7 @@ export function DocsClient({ data }: DocsClientProps) {
         </div>
       </main>
 
-      <Footer
-        commit={data.corpus.commit}
-        corpusSha={data.corpus.sha256}
-      />
+      <Footer corpusSha256={data.corpus.sha256} />
     </div>
   );
 }

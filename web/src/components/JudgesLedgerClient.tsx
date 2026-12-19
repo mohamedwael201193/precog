@@ -145,17 +145,17 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
   );
 
   return (
-    <div className="min-h-screen bg-[#F6F8FC] text-[#0B1120]">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#1A1A1A]">
       <Navbar oracleCases={data.corpus.oracle_cases} />
 
-      <main className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-10 space-y-12">
+      <main className="mx-auto max-w-[1240px] px-4 pt-24 pb-16 sm:px-6 lg:px-8 space-y-12">
         {/* Header Strip */}
-        <section className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between pb-6 border-b border-[#E4E4E7]">
+        <section className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between pb-6 border-b border-[#E5E5E5]">
           <div>
-            <div className="font-sans text-xs font-semibold uppercase tracking-[0.04em] text-[#1D4ED8]">
+            <div className="font-sans text-xs font-semibold uppercase tracking-[0.04em] text-[#FA4616]">
               3-Stop Verification Ledger · {data.dataset_label}
             </div>
-            <h1 className="mt-1.5 font-display text-[40px] sm:text-[50px] leading-[1.05] tracking-[-0.02em] text-[#09090B]">
+            <h1 className="mt-1.5 font-display text-[36px] sm:text-[48px] font-normal leading-[1.06] tracking-[-0.025em] text-[#101828]">
               Judges Proof Ledger
             </h1>
             <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-[#71717A] pc-num">
@@ -176,26 +176,26 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
           <div className="flex flex-wrap items-center gap-2">
             <a
               href="#ablation"
-              className="rounded-full border border-[#E4E4E7] bg-white px-3.5 py-1.5 font-mono text-xs text-[#3F3F46] hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition-colors"
+              className="rounded-full border border-[#E5E5E5] bg-white px-3.5 py-1.5 font-mono text-xs text-[#3F3F46] hover:border-[#FA4616] hover:text-[#FA4616] transition-colors"
             >
               01 · Ablation
             </a>
             <a
               href="#cases"
-              className="rounded-full border border-[#E4E4E7] bg-white px-3.5 py-1.5 font-mono text-xs text-[#3F3F46] hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition-colors"
+              className="rounded-full border border-[#E5E5E5] bg-white px-3.5 py-1.5 font-mono text-xs text-[#3F3F46] hover:border-[#FA4616] hover:text-[#FA4616] transition-colors"
             >
               02 · Ties &amp; Losses
             </a>
             <a
               href="#receipts"
-              className="rounded-full border border-[#E4E4E7] bg-white px-3.5 py-1.5 font-mono text-xs text-[#3F3F46] hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition-colors"
+              className="rounded-full border border-[#E5E5E5] bg-white px-3.5 py-1.5 font-mono text-xs text-[#3F3F46] hover:border-[#FA4616] hover:text-[#FA4616] transition-colors"
             >
               03 · Receipts
             </a>
             <button
               type="button"
               onClick={handleDownloadBenchmark}
-              className="pc-btn-luminous min-h-[36px] rounded-full px-4 py-1.5 font-mono text-xs font-semibold"
+              className="pc-btn-sheen pc-btn-vermillion min-h-[38px] px-4 py-2 text-xs uppercase"
             >
               <Download className="h-3.5 w-3.5" />
               benchmark.json
@@ -206,7 +206,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
         {/* STOP 1: 5-ARM ABLATION TABLE & BAR CHART */}
         <section id="ablation" className="scroll-mt-20 space-y-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="font-sans text-2xl font-semibold text-[#09090B]">
+            <h2 className="font-sans text-2xl font-semibold text-[#101828]">
               01 · 5-Arm Ablation Table
             </h2>
             <span className="font-mono text-xs text-[#71717A]">
@@ -214,10 +214,10 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
             </span>
           </div>
 
-          <div className="rounded-xl border border-[#E4E4E7] bg-white shadow-[var(--pc-shadow-card)] overflow-x-auto">
+          <div className="rounded-[8px] border border-[#E5E5E5] bg-white shadow-subtle overflow-x-auto">
             <table className="w-full text-left border-collapse font-mono text-xs pc-num">
               <thead>
-                <tr className="border-b border-slate-200 bg-[#F8FAFC] text-[#64748B]">
+                <tr className="border-b border-slate-200 bg-[#FAFAFA] text-[#64748B]">
                   <th className="py-3 px-4 font-semibold">Arm</th>
                   <th className="py-3 px-3 text-right">Overall P / R</th>
                   <th className="py-3 px-3 text-right">Overall F1</th>
@@ -230,18 +230,18 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                   <th className="py-3 px-4 text-right">Median Latency</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E4E4E7]">
+              <tbody className="divide-y divide-[#E5E5E5]">
                 {armRows.map((row) => (
                   <tr
                     key={row.key}
                     className={
                       row.highlight
-                        ? "bg-[#EFF6FF]/60 border-l-2 border-l-[#1D4ED8]"
-                        : "hover:bg-[#F8FAFC]"
+                        ? "bg-[#FFF4F1]/60 border-l-2 border-l-[#FA4616]"
+                        : "hover:bg-[#FAFAFA]"
                     }
                   >
                     <td className="py-3.5 px-4">
-                      <div className="font-sans text-sm font-semibold text-[#09090B]">
+                      <div className="font-sans text-sm font-semibold text-[#101828]">
                         {row.label}
                       </div>
                       <div className="text-[11px] text-[#71717A]">
@@ -257,7 +257,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                         </td>
                         <td
                           className={`py-3.5 px-3 text-right font-bold ${
-                            row.highlight ? "text-[#047857]" : "text-[#09090B]"
+                            row.highlight ? "text-[#047857]" : "text-[#101828]"
                           }`}
                         >
                           {fmtPct(row.stats.overall.f1)}
@@ -268,7 +268,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                         </td>
                         <td
                           className={`py-3.5 px-3 text-right font-semibold ${
-                            row.highlight ? "text-[#1D4ED8]" : "text-[#3F3F46]"
+                            row.highlight ? "text-[#FA4616]" : "text-[#3F3F46]"
                           }`}
                         >
                           {fmtPct(row.stats.deep.recall)}
@@ -276,7 +276,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                         <td className="py-3.5 px-3 text-right text-[#3F3F46]">
                           {fmtPct(row.stats.deep.f1)}
                         </td>
-                        <td className="py-3.5 px-3 text-right font-semibold text-[#09090B]">
+                        <td className="py-3.5 px-3 text-right font-semibold text-[#101828]">
                           {row.stats.exact_non_exc_hits} /{" "}
                           {row.stats.exact_non_exc_total}
                         </td>
@@ -311,14 +311,14 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
           {/* Paired Sign Test + SVG Charts Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Chart A: F1 & DEEP Recall SVG Bar Chart */}
-            <div className="rounded-xl border border-[#E4E4E7] bg-white p-5 shadow-[var(--pc-shadow-card)]">
+            <div className="rounded-[8px] border border-[#E5E5E5] bg-white p-5 shadow-subtle">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-sans text-sm font-semibold text-[#09090B]">
+                <h3 className="font-sans text-sm font-semibold text-[#101828]">
                   Overall F1 vs DEEP Recall by Arm
                 </h3>
                 <div className="flex items-center gap-3 font-mono text-[11px] text-[#71717A]">
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-sm bg-[#1D4ED8]" />
+                    <span className="h-2.5 w-2.5 rounded-sm bg-[#FA4616]" />
                     Overall F1
                   </span>
                   <span className="inline-flex items-center gap-1.5">
@@ -385,7 +385,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                         width={Math.max(2, f1W)}
                         height={12}
                         rx={2}
-                        fill="#1D4ED8"
+                        fill="#FA4616"
                       />
                       <text
                         x={120 + f1W}
@@ -419,14 +419,14 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
             </div>
 
             {/* Chart B: Latency & Cache Distribution SVG Chart */}
-            <div className="rounded-xl border border-[#E4E4E7] bg-white p-5 shadow-[var(--pc-shadow-card)]">
+            <div className="rounded-[8px] border border-[#E5E5E5] bg-white p-5 shadow-subtle">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-sans text-sm font-semibold text-[#09090B]">
+                <h3 className="font-sans text-sm font-semibold text-[#101828]">
                   Per-Mutant Latency: Arm A (99.8% Cached) vs Arm D (128K)
                 </h3>
                 <div className="flex items-center gap-3 font-mono text-[11px] text-[#71717A]">
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-sm bg-[#1D4ED8]" />
+                    <span className="h-2.5 w-2.5 rounded-sm bg-[#FA4616]" />
                     Arm A
                   </span>
                   <span className="inline-flex items-center gap-1.5">
@@ -486,7 +486,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                         width={barW}
                         height={Math.max(2, aH)}
                         rx={2}
-                        fill="#1D4ED8"
+                        fill="#FA4616"
                       />
                       <rect
                         x={xCenter + 1}
@@ -523,7 +523,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
         <section id="cases" className="scroll-mt-20 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="font-sans text-2xl font-semibold text-[#09090B]">
+              <h2 className="font-sans text-2xl font-semibold text-[#101828]">
                 02 · Per-Case Breakdown (Honest Wins, Ties &amp; Misses)
               </h2>
               <p className="mt-1 text-sm text-[#71717A]">
@@ -547,8 +547,8 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                   onClick={() => setCaseFilter(mode)}
                   className={`min-h-[34px] rounded-full border px-3 py-1 font-mono text-xs transition-colors ${
                     caseFilter === mode
-                      ? "border-[#1D4ED8] bg-[#EFF6FF] text-[#1D4ED8] font-semibold"
-                      : "border-[#E4E4E7] bg-white text-[#3F3F46] hover:border-[#D4D4D8] hover:text-[#09090B]"
+                      ? "border-[#FA4616] bg-[#FFF4F1] text-[#FA4616] font-semibold"
+                      : "border-[#E5E5E5] bg-white text-[#3F3F46] hover:border-[#D4D4D8] hover:text-[#101828]"
                   }`}
                 >
                   {label}
@@ -557,7 +557,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#E4E4E7] bg-white shadow-[var(--pc-shadow-card)] divide-y divide-[#E4E4E7] overflow-hidden">
+          <div className="rounded-[8px] border border-[#E5E5E5] bg-white shadow-subtle divide-y divide-[#E5E5E5] overflow-hidden">
             {filteredCases.map((c) => {
               const a = c.arm_a_summary;
               const d = c.arm_d_summary;
@@ -582,10 +582,10 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                     onClick={() =>
                       setExpandedCaseId(isExpanded ? null : c.id)
                     }
-                    className="w-full text-left px-4 py-3.5 sm:px-5 hover:bg-[#F8FAFC] transition-colors flex flex-wrap items-center justify-between gap-3 font-mono text-xs pc-num"
+                    className="w-full text-left px-4 py-3.5 sm:px-5 hover:bg-[#FAFAFA] transition-colors flex flex-wrap items-center justify-between gap-3 font-mono text-xs pc-num"
                   >
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="font-bold text-[#09090B]">{c.id}</span>
+                      <span className="font-bold text-[#101828]">{c.id}</span>
                       <span className="text-[#3F3F46]">
                         {c.file.replace("sqlglot/", "")}:{c.line}
                       </span>
@@ -595,7 +595,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                             ? "border-[#A7F3D0] bg-[#ECFDF5] text-[#047857]"
                             : isLoss
                               ? "border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]"
-                              : "border-[#E4E4E7] bg-[#F4F4F5] text-[#71717A]"
+                              : "border-[#E5E5E5] bg-[#F5F5F5] text-[#71717A]"
                         }`}
                       >
                         {isWin ? "ARM A WIN" : isLoss ? "ARM A LOSS" : "F1 TIE"}
@@ -608,7 +608,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-4 text-[11.5px]">
-                      <span className="font-semibold text-[#1D4ED8]">
+                      <span className="font-semibold text-[#FA4616]">
                         A: {fmtPct(a.overall.f1)} ({a.overall.tp}/{a.overall.pos} ·{" "}
                         {a.exact_hits} exact · {c.receipt_a.total_s.toFixed(1)}s)
                       </span>
@@ -626,8 +626,8 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                   </button>
 
                   {isExpanded && (
-                    <div className="bg-[#F8FAFC] px-4 py-4 sm:px-5 border-t border-slate-200 space-y-3 font-mono text-xs">
-                      <div className="rounded-lg border border-slate-200 bg-[#F1F5F9] p-3">
+                    <div className="bg-[#FAFAFA] px-4 py-4 sm:px-5 border-t border-slate-200 space-y-3 font-mono text-xs">
+                      <div className="rounded-[8px] border border-slate-200 bg-[#F5F5F5] p-3">
                         <div className="text-[#B91C1C] font-medium">
                           - {c.diff_removed.trim()}
                         </div>
@@ -642,10 +642,10 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                           .map((cand) => (
                             <div
                               key={cand.id}
-                              className="rounded-lg border border-[#E4E4E7] bg-white p-3 space-y-1.5 text-[11px]"
+                              className="rounded-[8px] border border-[#E5E5E5] bg-white p-3 space-y-1.5 text-[11px]"
                             >
                               <div className="flex flex-wrap items-center justify-between gap-2">
-                                <span className="text-[#09090B] font-bold">
+                                <span className="text-[#101828] font-bold">
                                   {cand.id} · {cand.src}→{cand.dst} · {cand.sql}
                                 </span>
                                 <div className="flex items-center gap-2">
@@ -666,7 +666,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                                   <span
                                     className={`rounded px-1.5 py-0.5 font-semibold ${
                                       cand.arm_d.pred_changed
-                                        ? "bg-[#F4F4F5] border border-[#E4E4E7] text-[#3F3F46]"
+                                        ? "bg-[#F5F5F5] border border-[#E5E5E5] text-[#3F3F46]"
                                         : "bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C]"
                                     }`}
                                   >
@@ -697,7 +697,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
         <section id="receipts" className="scroll-mt-20 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="font-sans text-2xl font-semibold text-[#09090B]">
+              <h2 className="font-sans text-2xl font-semibold text-[#101828]">
                 03 · Raw Savant 1.4 API Receipts ({allReceipts.length})
               </h2>
               <p className="mt-1 text-sm text-[#71717A]">
@@ -714,15 +714,15 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                 onChange={(e) => setReceiptQuery(e.target.value)}
                 placeholder="Filter by label or request_id…"
                 aria-label="Filter raw receipts"
-                className="w-full min-h-[40px] rounded-lg border border-[#E4E4E7] bg-white pl-9 pr-3 py-1.5 font-mono text-xs text-[#09090B] placeholder:text-[#A1A1AA] focus:border-[#1D4ED8] focus:outline-none"
+                className="w-full min-h-[40px] rounded-[8px] border border-[#E5E5E5] bg-white pl-9 pr-3 py-1.5 font-mono text-xs text-[#101828] placeholder:text-[#A1A1AA] focus:border-[#FA4616] focus:outline-none"
               />
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#E4E4E7] bg-white shadow-[var(--pc-shadow-card)] overflow-x-auto">
+          <div className="rounded-[8px] border border-[#E5E5E5] bg-white shadow-subtle overflow-x-auto">
             <table className="w-full text-left border-collapse font-mono text-xs pc-num">
               <thead>
-                <tr className="border-b border-slate-200 bg-[#F8FAFC] text-[#64748B]">
+                <tr className="border-b border-slate-200 bg-[#FAFAFA] text-[#64748B]">
                   <th className="py-3 px-4">Label</th>
                   <th className="py-3 px-3">Arm</th>
                   <th className="py-3 px-3">x-request-id</th>
@@ -733,7 +733,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                   <th className="py-3 px-4 text-right">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E4E4E7]">
+              <tbody className="divide-y divide-[#E5E5E5]">
                 {allReceipts.map((r) => {
                   const isOpen = expandedReceiptId === r.request_id;
                   return (
@@ -742,13 +742,13 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                         onClick={() =>
                           setExpandedReceiptId(isOpen ? null : r.request_id)
                         }
-                        className="cursor-pointer hover:bg-[#F8FAFC]"
+                        className="cursor-pointer hover:bg-[#FAFAFA]"
                       >
-                        <td className="py-2.5 px-4 font-semibold text-[#09090B]">
+                        <td className="py-2.5 px-4 font-semibold text-[#101828]">
                           {r.label}
                         </td>
                         <td className="py-2.5 px-3 text-[#71717A]">{r.arm}</td>
-                        <td className="py-2.5 px-3 text-[#1D4ED8]">
+                        <td className="py-2.5 px-3 text-[#FA4616]">
                           {r.request_id}
                         </td>
                         <td className="py-2.5 px-3 text-right text-[#3F3F46]">
@@ -769,7 +769,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                       </tr>
                       {isOpen && (
                         <tr>
-                          <td colSpan={8} className="bg-[#F8FAFC] p-4 border-t border-slate-200">
+                          <td colSpan={8} className="bg-[#FAFAFA] p-4 border-t border-slate-200">
                             <div className="flex items-center justify-between mb-2">
                               <span className="text-[11px] font-sans font-medium text-[#71717A]">
                                 Raw Receipt Payload
@@ -780,7 +780,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                                   e.stopPropagation();
                                   handleCopyJson(r.request_id, r);
                                 }}
-                                className="inline-flex items-center gap-1 rounded-lg border border-[#E4E4E7] bg-white px-2.5 py-1 text-[11px] text-[#3F3F46] hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
+                                className="inline-flex items-center gap-1 rounded-[8px] border border-[#E5E5E5] bg-white px-2.5 py-1 text-[11px] text-[#3F3F46] hover:border-[#FA4616] hover:text-[#FA4616]"
                               >
                                 {copiedId === r.request_id ? (
                                   <>
@@ -795,7 +795,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                                 )}
                               </button>
                             </div>
-                            <pre className="overflow-x-auto rounded-lg border border-[#E4E4E7] bg-white p-3 text-[11px] text-[#09090B]">
+                            <pre className="overflow-x-auto rounded-[8px] border border-[#E5E5E5] bg-white p-3 text-[11px] text-[#101828]">
                               {JSON.stringify(r, null, 2)}
                             </pre>
                           </td>
@@ -810,10 +810,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
         </section>
       </main>
 
-      <Footer
-        commit={data.corpus.commit}
-        corpusSha={data.corpus.sha256}
-      />
+      <Footer corpusSha256={data.corpus.sha256} />
     </div>
   );
 }

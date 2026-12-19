@@ -4,310 +4,310 @@
 
 @import "../styles/tokens.css";
 
-@property --pc-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: rgba(250, 70, 22, 0.16);
+    color: #101828;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-  background-color: #F6F8FC;
-}
-
-html,
-body {
-  overflow-x: clip;
-  background-color: var(--pc-ground);
-  color: var(--pc-ink);
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-.pc-num,
-time,
-code,
-pre,
-.font-mono,
-.pc-mono {
+.pc-num {
   font-variant-numeric: tabular-nums;
-  font-variant-ligatures: none;
-  font-feature-settings: "liga" 0, "calt" 0;
 }
 
-/* ============================================================================
- * Crisp Elevated Cards (White cards popping cleanly off #F6F8FC ice-slate)
- * ========================================================================== */
-.pc-card {
-  background: var(--pc-surface);
-  border: 1px solid var(--pc-line);
-  border-radius: var(--pc-r-card);
-  box-shadow: var(--pc-shadow-card);
-  transition:
-    transform 0.28s var(--pc-ease),
-    box-shadow 0.28s var(--pc-ease),
-    border-color 0.28s var(--pc-ease);
-}
-
-.pc-card-interactive:hover {
-  transform: translateY(-2px);
-  border-color: rgba(29, 78, 216, 0.22);
-  box-shadow: var(--pc-shadow-card-hover);
-}
-
-/* Subtle architectural hairline grid background */
-.pc-hairline-grid {
+/* Architectural 1px hairline grid background */
+.pc-arch-grid {
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, rgba(229, 229, 229, 0.72) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(229, 229, 229, 0.72) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.pc-dark-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
 /* ============================================================================
- * PayOnce-Grade Luminous Buttons (Specular highlight + light-sweep + spring)
- * ========================================================================== */
-.pc-btn-luminous {
+   PayOnce-Grade Luminous Specular Light-Sweep Sheen Buttons (Universal 8px)
+   ============================================================================ */
+.pc-btn-sheen {
   position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  overflow: hidden;
-  isolation: isolate;
-  color: #FFFFFF;
-  background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
-  border: 1px solid rgba(96, 165, 250, 0.45);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
-    inset 0 -1px 0 rgba(15, 23, 42, 0.22),
-    0 1px 2px rgba(15, 23, 42, 0.14),
-    0 10px 26px -8px rgba(29, 78, 216, 0.55);
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  cursor: pointer;
   transition:
-    transform 0.22s var(--pc-ease),
-    box-shadow 0.26s var(--pc-ease),
-    filter 0.22s var(--pc-ease);
+    transform 0.18s var(--pc-ease),
+    box-shadow 0.22s var(--pc-ease),
+    filter 0.18s var(--pc-ease),
+    border-color 0.18s var(--pc-ease),
+    background-color 0.18s var(--pc-ease);
 }
 
-.pc-btn-luminous::after {
+.pc-btn-sheen::after {
   content: "";
   position: absolute;
   inset: -2px;
   z-index: 1;
   pointer-events: none;
   background: linear-gradient(
-    112deg,
-    transparent 26%,
-    rgba(255, 255, 255, 0.42) 48%,
-    rgba(255, 255, 255, 0.06) 58%,
-    transparent 70%
+    105deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0.1) 58%,
+    transparent 68%
   );
   transform: translateX(-135%);
-  transition: transform 0.65s var(--pc-ease);
+  transition: transform 0.68s var(--pc-ease);
 }
 
-.pc-btn-luminous:hover {
-  transform: translateY(-1.5px);
-  filter: brightness(1.04);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -1px 0 rgba(15, 23, 42, 0.22),
-    0 4px 12px rgba(29, 78, 216, 0.28),
-    0 16px 34px -8px rgba(29, 78, 216, 0.62);
-}
-
-.pc-btn-luminous:hover::after {
+.pc-btn-sheen:hover::after {
   transform: translateX(135%);
 }
 
-.pc-btn-luminous:active {
-  transform: translateY(0) scale(0.98);
+.pc-btn-sheen:active {
+  transform: translateY(1px) scale(0.985);
 }
 
-/* Luminous white hero CTA */
-.pc-btn-white-luminous {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  overflow: hidden;
-  isolation: isolate;
-  color: #0B1120;
-  background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+.pc-btn-sheen:focus-visible {
+  outline: 2px solid var(--color-ink-black);
+  outline-offset: 2px;
+}
+
+/* 1. Navbar Sole Sunset Flux Conversion CTA */
+.pc-btn-sunset {
+  background: var(--color-vermillion-signal);
+  color: #ffffff;
+  border: 1px solid rgba(180, 22, 4, 0.45);
   box-shadow:
-    inset 0 1px 0 #FFFFFF,
-    0 0 0 4px rgba(59, 130, 246, 0.16),
-    0 14px 32px -10px rgba(2, 6, 23, 0.65),
-    0 0 36px -6px rgba(96, 165, 250, 0.42);
-  transition:
-    transform 0.22s var(--pc-ease),
-    box-shadow 0.26s var(--pc-ease);
+    inset 0 1px 0 rgba(255, 255, 255, 0.44),
+    inset 0 -2px 5px rgba(138, 20, 4, 0.38),
+    0 6px 18px -6px rgba(250, 70, 22, 0.48),
+    0 1px 2px rgba(0, 0, 0, 0.12);
+  text-shadow: 0 1px 1px rgba(138, 20, 4, 0.25);
 }
 
-.pc-btn-white-luminous::after {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(
-    112deg,
-    transparent 26%,
-    rgba(37, 99, 235, 0.18) 48%,
-    rgba(255, 255, 255, 0.65) 54%,
-    transparent 70%
-  );
-  transform: translateX(-135%);
-  animation: pc-glare-sweep 4.2s ease-in-out 1.4s infinite;
-}
-
-.pc-btn-white-luminous:hover {
+.pc-btn-sunset:hover {
+  filter: brightness(1.06);
   transform: translateY(-1.5px);
   box-shadow:
-    inset 0 1px 0 #FFFFFF,
-    0 0 0 5px rgba(96, 165, 250, 0.26),
-    0 18px 40px -10px rgba(2, 6, 23, 0.72),
-    0 0 48px -4px rgba(96, 165, 250, 0.58);
+    inset 0 1px 0 rgba(255, 255, 255, 0.54),
+    inset 0 -2px 5px rgba(138, 20, 4, 0.38),
+    0 12px 26px -6px rgba(250, 70, 22, 0.56),
+    0 2px 4px rgba(0, 0, 0, 0.14);
 }
 
-.pc-btn-white-luminous:active {
-  transform: translateY(0) scale(0.98);
-}
-
-/* Crisp elevated secondary button on light canvas */
-.pc-btn-secondary {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: #FFFFFF;
-  color: #0B1120;
-  border: 1px solid rgba(15, 23, 42, 0.12);
+/* 2. Primary Vermillion Action CTA (Hero, Cards, Workbench, Live Lab) */
+.pc-btn-vermillion {
+  background: linear-gradient(180deg, #ff5424 0%, #fa4616 55%, #e42b0c 100%);
+  color: #ffffff;
+  border: 1px solid #c9260a;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 1px 2px rgba(15, 23, 42, 0.05);
-  transition:
-    transform 0.2s var(--pc-ease),
-    border-color 0.2s var(--pc-ease),
-    box-shadow 0.2s var(--pc-ease),
-    background-color 0.2s var(--pc-ease);
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -2px 5px rgba(138, 24, 4, 0.4),
+    0 8px 20px -6px rgba(250, 70, 22, 0.42),
+    0 1px 2px rgba(0, 0, 0, 0.1);
+  text-shadow: 0 1px 1px rgba(138, 24, 4, 0.24);
 }
 
-.pc-btn-secondary:hover {
-  transform: translateY(-1px);
-  background: #F8FAFC;
-  border-color: rgba(29, 78, 216, 0.3);
+.pc-btn-vermillion:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1.5px);
   box-shadow:
-    inset 0 1px 0 #FFFFFF,
-    0 6px 18px -6px rgba(15, 23, 42, 0.12);
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -2px 5px rgba(138, 24, 4, 0.4),
+    0 14px 28px -6px rgba(250, 70, 22, 0.52),
+    0 2px 4px rgba(0, 0, 0, 0.14);
 }
 
-.pc-btn-secondary:active {
-  transform: translateY(0) scale(0.98);
+/* 3. Carbon Dark Secondary CTA */
+.pc-btn-carbon {
+  background: linear-gradient(180deg, #272727 0%, #1a1a1a 60%, #0a0a0a 100%);
+  color: #ffffff;
+  border: 1px solid #000000;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 1px 3px rgba(0, 0, 0, 0.16);
 }
 
-/* Luminous spinning conic border for Hero Mini-Simulator window (PayOnce .hx-frame motif) */
-.pc-frame-conic {
-  position: relative;
-  border-radius: 20px;
-}
-
-.pc-frame-conic::before {
-  content: "";
-  position: absolute;
-  inset: -1.5px;
-  z-index: 0;
-  border-radius: 21.5px;
-  background: conic-gradient(
-    from var(--pc-angle),
-    rgba(59, 130, 246, 0.18),
-    rgba(147, 197, 253, 0.85) 10%,
-    rgba(59, 130, 246, 0.22) 24%,
-    rgba(255, 255, 255, 0.14) 50%,
-    rgba(56, 189, 248, 0.45) 75%,
-    rgba(59, 130, 246, 0.18) 100%
+.pc-btn-carbon::after {
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 64%
   );
-  animation: pc-conic-spin 7s linear infinite;
+}
+
+.pc-btn-carbon:hover {
+  transform: translateY(-1.5px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 10px 24px -8px rgba(0, 0, 0, 0.35);
+}
+
+/* 4. Stark Paper CTA (inside #0A0A0A Dark Stats section) */
+.pc-btn-paper {
+  background: #ffffff;
+  color: #0a0a0a;
+  border: 1px solid #ffffff;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.pc-btn-paper::after {
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(250, 70, 22, 0.18) 50%,
+    transparent 64%
+  );
+}
+
+.pc-btn-paper:hover {
+  transform: translateY(-1.5px);
+  background: #f5f5f5;
+}
+
+/* Feature Card Hover Glow (#E5E5E5 -> #FA4616 + radial orange-red bloom) */
+.pc-feature-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid var(--color-hairline);
+  border-radius: 8px;
+  box-shadow: var(--shadow-subtle);
+  overflow: hidden;
+  transition:
+    border-color 0.24s var(--pc-ease),
+    box-shadow 0.28s var(--pc-ease),
+    transform 0.24s var(--pc-ease);
+}
+
+.pc-feature-card:hover {
+  border-color: var(--color-signal);
+  box-shadow: var(--shadow-card-signal);
+  transform: translateY(-2px);
+}
+
+.pc-feature-card__glow {
+  position: absolute;
+  inset: 0;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.32s var(--pc-ease);
+  background: radial-gradient(
+    320px circle at 50% 82%,
+    rgba(250, 70, 22, 0.15),
+    transparent 70%
+  );
 }
 
-@keyframes pc-conic-spin {
-  to {
-    --pc-angle: 360deg;
-  }
+.pc-feature-card:hover .pc-feature-card__glow {
+  opacity: 1;
 }
 
-@keyframes pc-glare-sweep {
-  0% {
-    transform: translateX(-135%);
-  }
-  42%,
-  100% {
-    transform: translateX(135%);
-  }
-}
-
-/* Subtle dash flow for causal arcs */
+/* Optical signal ray dash flow */
 @keyframes pc-dash-flow {
   to {
-    stroke-dashoffset: -22;
+    stroke-dashoffset: -44;
   }
 }
 
 .pc-arc-flow {
-  animation: pc-dash-flow 1.3s linear infinite;
+  animation: pc-dash-flow 2.2s linear infinite;
 }
 
-/* Hairline architectural dash sweep */
-@keyframes pc-hairline-sweep {
-  from {
-    stroke-dashoffset: 180;
+/* Monochrome 31-Dialect Marquee */
+@keyframes pc-marquee {
+  0% {
+    transform: translateX(0%);
   }
-  to {
-    stroke-dashoffset: 0;
+  100% {
+    transform: translateX(-50%);
   }
 }
 
-.pc-hairline-anim {
-  stroke-dasharray: 6 6;
-  animation: pc-hairline-sweep 6s linear infinite;
+.pc-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: pc-marquee 42s linear infinite;
 }
 
-/* Clean cool slate scrollbars */
-::-webkit-scrollbar {
+.pc-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle pulsing status dot */
+@keyframes pc-pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.65;
+  }
+}
+
+.pc-pulse-dot {
+  animation: pc-pulse-dot 2s ease-in-out infinite;
+}
+
+/* Scrollbar refinement */
+.pc-scroll::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
-::-webkit-scrollbar-track {
-  background: #F6F8FC;
+.pc-scroll::-webkit-scrollbar-track {
+  background: #f5f5f5;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
-  border-radius: 999px;
+.pc-scroll::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+  border-radius: 4px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+.pc-scroll::-webkit-scrollbar-thumb:hover {
+  background: #8a8a8a;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .pc-marquee-track,
   .pc-arc-flow,
-  .pc-hairline-anim,
-  .pc-frame-conic::before,
-  .pc-btn-white-luminous::after {
-    animation: none;
+  .pc-pulse-dot {
+    animation: none !important;
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  .pc-btn-sheen::after {
+    display: none !important;
   }
 }
