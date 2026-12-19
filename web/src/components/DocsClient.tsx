@@ -29,7 +29,7 @@ export function DocsClient({ data }: DocsClientProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#09090B]">
+    <div className="min-h-screen bg-[#F6F8FC] text-[#0B1120]">
       <Navbar oracleCases={data.corpus.oracle_cases} />
 
       <main className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 lg:px-10">
@@ -82,7 +82,7 @@ export function DocsClient({ data }: DocsClientProps) {
               <p className="text-[15px] leading-relaxed text-[#3F3F46]">
                 Rather than chunking code through lexical BM25 or iterative grep
                 calls—which break on dynamic dispatch like{" "}
-                <code className="rounded bg-[#F0EEEA] border border-[#E4E4E7] px-1.5 py-0.5 font-mono text-xs text-[#09090B]">
+                <code className="rounded bg-[#F1F5F9] border border-slate-200 px-1.5 py-0.5 font-mono text-xs text-[#0B1120]">
                   getattr(self, f&quot;&#123;key&#125;_sql&quot;)
                 </code>
                 —PRECOG loads all {data.corpus.files} source files of{" "}
@@ -117,7 +117,7 @@ export function DocsClient({ data }: DocsClientProps) {
                         width={126}
                         height={68}
                         rx={8}
-                        fill="#FAF9F6"
+                        fill="#F8FAFC"
                         stroke={box.accent}
                         strokeWidth="1.4"
                       />
@@ -230,7 +230,7 @@ export function DocsClient({ data }: DocsClientProps) {
               </ul>
               <p className="text-[15px] leading-relaxed text-[#3F3F46]">
                 Negative decoys are mined via{" "}
-                <code className="rounded bg-[#F0EEEA] border border-[#E4E4E7] px-1.5 py-0.5 font-mono text-xs text-[#09090B]">
+                <code className="rounded bg-[#F1F5F9] border border-slate-200 px-1.5 py-0.5 font-mono text-xs text-[#0B1120]">
                   sys.settrace
                 </code>{" "}
                 from behaviors that actually execute the mutated line yet stay
@@ -249,7 +249,7 @@ export function DocsClient({ data }: DocsClientProps) {
                 deterministic SQL oracle output offline in under 10 seconds with
                 zero API keys:
               </p>
-              <div className="relative rounded-xl border border-[#E4E4E7] bg-[#F0EEEA] p-4 font-mono text-xs text-[#09090B]">
+              <div className="relative rounded-xl border border-slate-200 bg-[#F1F5F9] p-4 font-mono text-xs text-[#0B1120]">
                 <button
                   type="button"
                   onClick={handleCopy}
@@ -293,7 +293,7 @@ export function DocsClient({ data }: DocsClientProps) {
               <p className="text-[15px] leading-relaxed text-[#3F3F46]">
                 The <code className="font-mono text-xs text-[#09090B]">/live</code>{" "}
                 frontend communicates with the FastAPI proxy specified by{" "}
-                <code className="rounded bg-[#F0EEEA] border border-[#E4E4E7] px-1.5 py-0.5 font-mono text-xs text-[#1D4ED8]">
+                <code className="rounded bg-[#F1F5F9] border border-slate-200 px-1.5 py-0.5 font-mono text-xs text-[#1D4ED8]">
                   NEXT_PUBLIC_API_URL
                 </code>
                 . All mutations are restricted to a server-validated AST

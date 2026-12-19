@@ -297,12 +297,12 @@ export function IsometricCompilerMonolith({
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.1 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="rounded-2xl border border-[#E4E4E7] bg-white shadow-[var(--pc-shadow-panel)] overflow-hidden"
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        className="pc-card overflow-hidden"
       >
         {/* Header */}
-        <div className="border-b border-[#E4E4E7] bg-[#FAF9F6] px-5 py-4 sm:px-6 flex items-center justify-between">
+        <div className="border-b border-slate-900/[0.08] bg-[#F8FAFC] px-5 py-4 sm:px-6 flex items-center justify-between">
           <div>
             <div className="font-sans text-xs font-semibold uppercase tracking-[0.04em] text-[#1D4ED8]">
               Compiler Architecture
@@ -343,7 +343,7 @@ export function IsometricCompilerMonolith({
         </div>
 
         {/* Bottom stats strip */}
-        <div className="border-t border-[#E4E4E7] bg-[#FAF9F6] px-5 py-3 sm:px-6">
+        <div className="border-t border-slate-900/[0.08] bg-[#F8FAFC] px-5 py-3 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] pc-num">
             <span className="text-[#3F3F46]">
               Summed: <strong className="text-[#09090B]">{fmtNum(TOTAL_TOKENS)}</strong> prompt tokens

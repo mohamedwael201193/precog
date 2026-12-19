@@ -58,9 +58,9 @@ export function Navbar({
       } z-50 transition-all duration-300 ${
         isDarkHeroMode
           ? isHeroScrolled
-            ? "py-2.5 bg-[#05070B]/85 backdrop-blur-xl border-b border-white/[0.08]"
+            ? "py-2.5 bg-[#060B1A]/85 backdrop-blur-xl border-b border-white/[0.08]"
             : "py-4 bg-transparent"
-          : "py-2.5 bg-white/95 backdrop-blur-xl border-b border-[#E4E4E7]"
+          : "py-2.5 bg-white/92 backdrop-blur-xl border-b border-slate-900/[0.08] shadow-[0_1px_12px_rgba(15,23,42,0.04)]"
       }`}
     >
       <div className="mx-auto flex max-w-[1360px] items-center justify-between px-4 sm:px-6 lg:px-10">
@@ -72,8 +72,8 @@ export function Navbar({
           <span
             className={`flex h-8 w-8 items-center justify-center rounded-lg border transition-colors ${
               isDarkHeroMode
-                ? "border-white/15 bg-[#0B101B]/80"
-                : "border-[#E4E4E7] bg-white shadow-sm"
+                ? "border-white/15 bg-[#0C152B]/80 shadow-[0_0_18px_rgba(59,130,246,0.22)]"
+                : "border-slate-900/[0.08] bg-white shadow-sm"
             }`}
           >
             <PrecogMark size={19} />
@@ -92,8 +92,8 @@ export function Navbar({
           aria-label="Primary"
           className={`hidden md:flex items-center gap-1 rounded-full border p-1 transition-all ${
             isDarkHeroMode
-              ? "border-white/[0.14] bg-[#0B101B]/70 backdrop-blur-xl"
-              : "border-[#E4E4E7] bg-[#F4F4F5]"
+              ? "border-white/[0.14] bg-[#0C152B]/70 backdrop-blur-xl"
+              : "border-slate-900/[0.08] bg-[#F1F5F9]"
           }`}
         >
           {NAV_LINKS.map((item) => {
@@ -127,13 +127,13 @@ export function Navbar({
           <div
             className={`flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[11px] pc-num transition-colors ${
               isDarkHeroMode
-                ? "border-white/[0.12] bg-[#0B101B]/75 text-[#CBD5E1] backdrop-blur-xl"
-                : "border-[#E4E4E7] bg-[#F4F4F5] text-[#3F3F46]"
+                ? "border-white/[0.12] bg-[#0C152B]/75 text-[#CBD5E1] backdrop-blur-xl"
+                : "border-slate-900/[0.08] bg-[#F1F5F9] text-[#334155]"
             }`}
           >
-            <span className="inline-flex h-2 w-2 rounded-full bg-[#047857]" />
+            <span className="inline-flex h-2 w-2 rounded-full bg-[#10B981] shadow-[0_0_8px_rgba(16,185,129,0.7)]" />
             <span>Oracle: {oracleCases.toLocaleString("en-US")} SQL</span>
-            <span className={isDarkHeroMode ? "text-white/25" : "text-[#D4D4D8]"}>
+            <span className={isDarkHeroMode ? "text-white/25" : "text-slate-300"}>
               ·
             </span>
             <span
@@ -147,10 +147,10 @@ export function Navbar({
 
           <Link
             href="/live"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#1D4ED8] px-4 py-1.5 text-[13px] font-semibold text-white hover:bg-[#1E40AF] transition-colors"
+            className="pc-btn-luminous rounded-full px-4 py-1.5 text-[13px] font-semibold group"
           >
             <span>Run Live</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
         </div>
 

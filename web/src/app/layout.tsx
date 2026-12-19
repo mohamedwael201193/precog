@@ -75,7 +75,7 @@ export default function RootLayout({
       lang="en"
       className={`${instrumentSerif.variable} ${interTight.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen antialiased bg-[#FAF9F6] text-[#09090B]">{children}</body>
+      <body className="min-h-screen antialiased bg-[#F6F8FC] text-[#0B1120]">{children}</body>
     </html>
   );
 }

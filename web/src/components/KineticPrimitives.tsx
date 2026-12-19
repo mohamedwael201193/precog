@@ -56,7 +56,7 @@ export function SpotlightCard({
 }: SpotlightCardProps) {
   return (
     <div
-      className={`rounded-xl border border-[#E4E4E7] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04),0_1px_2px_rgba(0,0,0,0.06)] ${className}`}
+      className={`pc-card pc-card-interactive ${className}`}
     >
       {children}
     </div>

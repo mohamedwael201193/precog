@@ -361,7 +361,7 @@ export function ThermalReceipt({
           <button
             type="button"
             onClick={handleDownloadPng}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1E40AF] transition-colors"
+            className="pc-btn-luminous min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold"
           >
             <Download className="h-3.5 w-3.5" />
             Download 2× PNG

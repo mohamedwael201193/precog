@@ -145,7 +145,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
   );
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#09090B]">
+    <div className="min-h-screen bg-[#F6F8FC] text-[#0B1120]">
       <Navbar oracleCases={data.corpus.oracle_cases} />
 
       <main className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-10 space-y-12">
@@ -195,7 +195,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
             <button
               type="button"
               onClick={handleDownloadBenchmark}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#1D4ED8] px-4 py-1.5 font-mono text-xs font-semibold text-white hover:bg-[#1E40AF] transition-colors"
+              className="pc-btn-luminous min-h-[36px] rounded-full px-4 py-1.5 font-mono text-xs font-semibold"
             >
               <Download className="h-3.5 w-3.5" />
               benchmark.json
@@ -217,7 +217,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
           <div className="rounded-xl border border-[#E4E4E7] bg-white shadow-[var(--pc-shadow-card)] overflow-x-auto">
             <table className="w-full text-left border-collapse font-mono text-xs pc-num">
               <thead>
-                <tr className="border-b border-[#E4E4E7] bg-[#FAF9F6] text-[#71717A]">
+                <tr className="border-b border-slate-200 bg-[#F8FAFC] text-[#64748B]">
                   <th className="py-3 px-4 font-semibold">Arm</th>
                   <th className="py-3 px-3 text-right">Overall P / R</th>
                   <th className="py-3 px-3 text-right">Overall F1</th>
@@ -237,7 +237,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                     className={
                       row.highlight
                         ? "bg-[#EFF6FF]/60 border-l-2 border-l-[#1D4ED8]"
-                        : "hover:bg-[#FAF9F6]"
+                        : "hover:bg-[#F8FAFC]"
                     }
                   >
                     <td className="py-3.5 px-4">
@@ -582,7 +582,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                     onClick={() =>
                       setExpandedCaseId(isExpanded ? null : c.id)
                     }
-                    className="w-full text-left px-4 py-3.5 sm:px-5 hover:bg-[#FAF9F6] transition-colors flex flex-wrap items-center justify-between gap-3 font-mono text-xs pc-num"
+                    className="w-full text-left px-4 py-3.5 sm:px-5 hover:bg-[#F8FAFC] transition-colors flex flex-wrap items-center justify-between gap-3 font-mono text-xs pc-num"
                   >
                     <div className="flex flex-wrap items-center gap-2.5">
                       <span className="font-bold text-[#09090B]">{c.id}</span>
@@ -626,8 +626,8 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                   </button>
 
                   {isExpanded && (
-                    <div className="bg-[#FAF9F6] px-4 py-4 sm:px-5 border-t border-[#E4E4E7] space-y-3 font-mono text-xs">
-                      <div className="rounded-lg border border-[#E4E4E7] bg-[#F0EEEA] p-3">
+                    <div className="bg-[#F8FAFC] px-4 py-4 sm:px-5 border-t border-slate-200 space-y-3 font-mono text-xs">
+                      <div className="rounded-lg border border-slate-200 bg-[#F1F5F9] p-3">
                         <div className="text-[#B91C1C] font-medium">
                           - {c.diff_removed.trim()}
                         </div>
@@ -722,7 +722,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
           <div className="rounded-xl border border-[#E4E4E7] bg-white shadow-[var(--pc-shadow-card)] overflow-x-auto">
             <table className="w-full text-left border-collapse font-mono text-xs pc-num">
               <thead>
-                <tr className="border-b border-[#E4E4E7] bg-[#FAF9F6] text-[#71717A]">
+                <tr className="border-b border-slate-200 bg-[#F8FAFC] text-[#64748B]">
                   <th className="py-3 px-4">Label</th>
                   <th className="py-3 px-3">Arm</th>
                   <th className="py-3 px-3">x-request-id</th>
@@ -742,7 +742,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                         onClick={() =>
                           setExpandedReceiptId(isOpen ? null : r.request_id)
                         }
-                        className="cursor-pointer hover:bg-[#FAF9F6]"
+                        className="cursor-pointer hover:bg-[#F8FAFC]"
                       >
                         <td className="py-2.5 px-4 font-semibold text-[#09090B]">
                           {r.label}
@@ -769,7 +769,7 @@ export function JudgesLedgerClient({ data }: JudgesLedgerClientProps) {
                       </tr>
                       {isOpen && (
                         <tr>
-                          <td colSpan={8} className="bg-[#FAF9F6] p-4 border-t border-[#E4E4E7]">
+                          <td colSpan={8} className="bg-[#F8FAFC] p-4 border-t border-slate-200">
                             <div className="flex items-center justify-between mb-2">
                               <span className="text-[11px] font-sans font-medium text-[#71717A]">
                                 Raw Receipt Payload

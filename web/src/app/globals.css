@@ -4,9 +4,15 @@
 
 @import "../styles/tokens.css";
 
+@property --pc-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
 html {
   scroll-behavior: smooth;
-  background-color: #FAF9F6;
+  background-color: #F6F8FC;
 }
 
 html,
@@ -30,11 +36,218 @@ pre,
   font-feature-settings: "liga" 0, "calt" 0;
 }
 
+/* ============================================================================
+ * Crisp Elevated Cards (White cards popping cleanly off #F6F8FC ice-slate)
+ * ========================================================================== */
 .pc-card {
   background: var(--pc-surface);
   border: 1px solid var(--pc-line);
   border-radius: var(--pc-r-card);
   box-shadow: var(--pc-shadow-card);
+  transition:
+    transform 0.28s var(--pc-ease),
+    box-shadow 0.28s var(--pc-ease),
+    border-color 0.28s var(--pc-ease);
+}
+
+.pc-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(29, 78, 216, 0.22);
+  box-shadow: var(--pc-shadow-card-hover);
+}
+
+/* Subtle architectural hairline grid background */
+.pc-hairline-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ============================================================================
+ * PayOnce-Grade Luminous Buttons (Specular highlight + light-sweep + spring)
+ * ========================================================================== */
+.pc-btn-luminous {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  isolation: isolate;
+  color: #FFFFFF;
+  background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.22),
+    0 1px 2px rgba(15, 23, 42, 0.14),
+    0 10px 26px -8px rgba(29, 78, 216, 0.55);
+  transition:
+    transform 0.22s var(--pc-ease),
+    box-shadow 0.26s var(--pc-ease),
+    filter 0.22s var(--pc-ease);
+}
+
+.pc-btn-luminous::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 26%,
+    rgba(255, 255, 255, 0.42) 48%,
+    rgba(255, 255, 255, 0.06) 58%,
+    transparent 70%
+  );
+  transform: translateX(-135%);
+  transition: transform 0.65s var(--pc-ease);
+}
+
+.pc-btn-luminous:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.22),
+    0 4px 12px rgba(29, 78, 216, 0.28),
+    0 16px 34px -8px rgba(29, 78, 216, 0.62);
+}
+
+.pc-btn-luminous:hover::after {
+  transform: translateX(135%);
+}
+
+.pc-btn-luminous:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Luminous white hero CTA */
+.pc-btn-white-luminous {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  isolation: isolate;
+  color: #0B1120;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 0 0 4px rgba(59, 130, 246, 0.16),
+    0 14px 32px -10px rgba(2, 6, 23, 0.65),
+    0 0 36px -6px rgba(96, 165, 250, 0.42);
+  transition:
+    transform 0.22s var(--pc-ease),
+    box-shadow 0.26s var(--pc-ease);
+}
+
+.pc-btn-white-luminous::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 26%,
+    rgba(37, 99, 235, 0.18) 48%,
+    rgba(255, 255, 255, 0.65) 54%,
+    transparent 70%
+  );
+  transform: translateX(-135%);
+  animation: pc-glare-sweep 4.2s ease-in-out 1.4s infinite;
+}
+
+.pc-btn-white-luminous:hover {
+  transform: translateY(-1.5px);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 0 0 5px rgba(96, 165, 250, 0.26),
+    0 18px 40px -10px rgba(2, 6, 23, 0.72),
+    0 0 48px -4px rgba(96, 165, 250, 0.58);
+}
+
+.pc-btn-white-luminous:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Crisp elevated secondary button on light canvas */
+.pc-btn-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #FFFFFF;
+  color: #0B1120;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(15, 23, 42, 0.05);
+  transition:
+    transform 0.2s var(--pc-ease),
+    border-color 0.2s var(--pc-ease),
+    box-shadow 0.2s var(--pc-ease),
+    background-color 0.2s var(--pc-ease);
+}
+
+.pc-btn-secondary:hover {
+  transform: translateY(-1px);
+  background: #F8FAFC;
+  border-color: rgba(29, 78, 216, 0.3);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 6px 18px -6px rgba(15, 23, 42, 0.12);
+}
+
+.pc-btn-secondary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Luminous spinning conic border for Hero Mini-Simulator window (PayOnce .hx-frame motif) */
+.pc-frame-conic {
+  position: relative;
+  border-radius: 20px;
+}
+
+.pc-frame-conic::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  z-index: 0;
+  border-radius: 21.5px;
+  background: conic-gradient(
+    from var(--pc-angle),
+    rgba(59, 130, 246, 0.18),
+    rgba(147, 197, 253, 0.85) 10%,
+    rgba(59, 130, 246, 0.22) 24%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(56, 189, 248, 0.45) 75%,
+    rgba(59, 130, 246, 0.18) 100%
+  );
+  animation: pc-conic-spin 7s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes pc-conic-spin {
+  to {
+    --pc-angle: 360deg;
+  }
+}
+
+@keyframes pc-glare-sweep {
+  0% {
+    transform: translateX(-135%);
+  }
+  42%,
+  100% {
+    transform: translateX(135%);
+  }
 }
 
 /* Subtle dash flow for causal arcs */
@@ -63,28 +276,30 @@ pre,
   animation: pc-hairline-sweep 6s linear infinite;
 }
 
-/* Clean light editorial scrollbars */
+/* Clean cool slate scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAF9F6;
+  background: #F6F8FC;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D4D4D8;
+  background: #CBD5E1;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #A1A1AA;
+  background: #94A3B8;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .pc-arc-flow,
-  .pc-hairline-anim {
+  .pc-hairline-anim,
+  .pc-frame-conic::before,
+  .pc-btn-white-luminous::after {
     animation: none;
   }
   *,

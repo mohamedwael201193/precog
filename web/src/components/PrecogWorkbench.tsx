@@ -228,7 +228,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#09090B]">
+    <div className="min-h-screen bg-[#F6F8FC] text-[#0B1120]">
       <Navbar floating oracleCases={data.corpus.oracle_cases} />
 
       {/* =====================================================================
@@ -243,9 +243,9 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
       />
 
       {/* =====================================================================
-          SECTION 2: PROOF STRIP — 3 GLANCEABLE KPI CARDS (BRIGHT ALABASTER)
+          SECTION 2: PROOF STRIP — 3 GLANCEABLE KPI CARDS (CRISP ICE-SLATE)
          ===================================================================== */}
-      <section className="bg-[#FAF9F6] pt-8 pb-16 lg:pt-12 lg:pb-20">
+      <section className="bg-[#F6F8FC] pt-8 pb-16 lg:pt-12 lg:pb-20">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
@@ -267,19 +267,20 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
             ].map((kpi, i) => (
               <motion.div
                 key={kpi.label}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.15 }}
-                transition={{ duration: 0.5, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="rounded-xl border border-[#E4E4E7] bg-white p-6 shadow-[var(--pc-shadow-card)]"
+                viewport={{ once: true, amount: 0.05 }}
+                transition={{ duration: 0.5, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="pc-card pc-card-interactive p-6"
               >
-                <div className="font-sans text-xs font-semibold uppercase tracking-[0.04em] text-[#1D4ED8]">
+                <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#1D4ED8]">
+                  <span className="h-1.5 w-1.5 rounded-[2px] rotate-45 bg-[#1D4ED8]" />
                   {kpi.label}
                 </div>
-                <div className="mt-2 font-sans text-[44px] sm:text-[48px] font-bold leading-none tracking-[-0.03em] text-[#09090B] pc-num">
+                <div className="mt-2.5 font-sans text-[44px] sm:text-[48px] font-bold leading-none tracking-[-0.03em] text-[#0B1120] pc-num">
                   {kpi.value}
                 </div>
-                <p className="mt-3 text-[15px] leading-relaxed text-[#71717A]">
+                <p className="mt-3 text-[15px] leading-relaxed text-[#64748B]">
                   {kpi.desc}
                 </p>
               </motion.div>
@@ -289,11 +290,11 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
       </section>
 
       {/* =====================================================================
-          SECTION 3: INTERACTIVE WORKBENCH (BRIGHT EDITORIAL INSTRUMENT SURFACE)
+          SECTION 3: INTERACTIVE WORKBENCH (CRISP INSTRUMENT SURFACE)
          ===================================================================== */}
       <section
         id="workbench"
-        className="scroll-mt-20 bg-[#F5F3EE] border-y border-[#E4E4E7] py-16 lg:py-24"
+        className="scroll-mt-20 bg-[#EEF2F8] border-y border-slate-900/[0.08] py-16 lg:py-24"
       >
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
           <div className="mb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
@@ -332,7 +333,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
 
           <div className="rounded-2xl border border-[#E4E4E7] bg-white shadow-[var(--pc-shadow-panel)] overflow-hidden">
             {/* Case Selector Rail */}
-            <div className="border-b border-[#E4E4E7] bg-[#FAF9F6] px-4 py-3.5 sm:px-6">
+            <div className="border-b border-slate-900/[0.08] bg-[#F8FAFC] px-4 py-3.5 sm:px-6">
               <div className="flex flex-wrap items-center gap-2">
                 {data.cases.map((c) => {
                   const isActive = c.id === activeCase.id;
@@ -367,7 +368,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
 
             {/* 1-Line Diff Strip + Shear Toggle Bar */}
             <div className="border-b border-[#E4E4E7] px-4 py-4 sm:px-6 space-y-3.5 bg-white">
-              <div className="rounded-xl border border-[#E4E4E7] bg-[#F0EEEA] px-4 py-3 font-mono text-xs overflow-x-auto pc-num">
+              <div className="rounded-xl border border-slate-200 bg-[#F1F5F9] px-4 py-3 font-mono text-xs overflow-x-auto pc-num">
                 <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#71717A]">
                   <span>
                     {activeCase.file}:{activeCase.line}
@@ -421,7 +422,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
                           className={`rounded-lg border px-2.5 py-1 ${
                             hop.is_dispatch
                               ? "border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8] font-semibold"
-                              : "border-[#E4E4E7] bg-[#FAF9F6] text-[#09090B]"
+                              : "border-slate-200 bg-[#F8FAFC] text-[#0B1120]"
                           }`}
                         >
                           {hop.label}
@@ -436,14 +437,14 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
               </div>
 
               {/* Right: Action Theatre & Stamped Candidates */}
-              <div className="lg:col-span-6 p-5 sm:p-6 flex flex-col bg-[#FAF9F6]/60">
+              <div className="lg:col-span-6 p-5 sm:p-6 flex flex-col bg-[#F8FAFC]/80">
                 {/* Oracle Trigger Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[#E4E4E7]">
                   <button
                     type="button"
                     disabled={oracleRunning}
                     onClick={runOracleReplay}
-                    className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#1D4ED8] px-5 py-2 text-xs font-mono font-bold tracking-wide text-white hover:bg-[#1E40AF] disabled:opacity-60 transition-colors"
+                    className="pc-btn-luminous min-h-[40px] rounded-full px-5 py-2 text-xs font-mono font-bold tracking-wide disabled:opacity-60"
                   >
                     <Play className="h-3.5 w-3.5 fill-current" />
                     {oracleRunning
@@ -555,7 +556,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
                           onClick={() =>
                             setExpandedCandId(isExpanded ? null : cand.id)
                           }
-                          className="w-full text-left flex items-start justify-between gap-2 hover:bg-[#FAF9F6] rounded-lg px-2 py-1.5 transition-colors"
+                          className="w-full text-left flex items-start justify-between gap-2 hover:bg-[#F1F5F9] rounded-lg px-2 py-1.5 transition-colors"
                         >
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
@@ -594,7 +595,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
 
                         {/* Expandable SQL Byte-Diff Viewer */}
                         {isExpanded && (
-                          <div className="mt-2 mx-1.5 rounded-xl border border-[#E4E4E7] bg-[#F5F3EE] p-3.5 font-mono text-[11.5px] space-y-2.5">
+                          <div className="mt-2 mx-1.5 rounded-xl border border-slate-200 bg-[#F1F5F9] p-3.5 font-mono text-[11.5px] space-y-2.5">
                             <div>
                               <div className="text-[10px] font-sans font-medium text-[#71717A] mb-1">
                                 Input SQL ({cand.src} → {cand.dst})
@@ -672,32 +673,32 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
       </section>
 
       {/* =====================================================================
-          SECTION 4: THE 6-LAYER PRISM + REVERSE MODE BACKTRACE (BRIGHT ALABASTER)
+          SECTION 4: THE 6-LAYER PRISM + REVERSE MODE BACKTRACE (ICE-SLATE)
          ===================================================================== */}
-      <section className="bg-[#FAF9F6] py-16 lg:py-24">
+      <section className="bg-[#F6F8FC] py-16 lg:py-24">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10 space-y-10">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.15 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-[780px]"
           >
             <div className="font-sans text-xs font-semibold uppercase tracking-[0.04em] text-[#1D4ED8]">
               The 6-Layer Prism
             </div>
-            <h2 className="mt-2 font-sans text-[28px] sm:text-[36px] lg:text-[40px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#09090B]">
+            <h2 className="mt-2 font-sans text-[28px] sm:text-[36px] lg:text-[40px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#0B1120]">
               One operator swap refracts through 31 dialects. 128K retrieval
               sees {(data.ribbon.baseline_share * 100).toFixed(1)}% of the
               prism.
             </h2>
-            <p className="mt-3 text-[15px] sm:text-base leading-[1.6] text-[#3F3F46]">
+            <p className="mt-3 text-[15px] sm:text-base leading-[1.6] text-[#334155]">
               sqlglot&apos;s dynamic{" "}
-              <code className="rounded bg-[#F0EEEA] border border-[#E4E4E7] px-1.5 py-0.5 font-mono text-[13px] text-[#09090B]">
+              <code className="rounded bg-[#EEF2F8] border border-slate-200 px-1.5 py-0.5 font-mono text-[13px] text-[#0B1120]">
                 getattr(self, f&quot;&#123;key&#125;_sql&quot;)
               </code>{" "}
               dispatch means a change in{" "}
-              <code className="rounded bg-[#F0EEEA] border border-[#E4E4E7] px-1.5 py-0.5 font-mono text-[13px] text-[#09090B]">
+              <code className="rounded bg-[#EEF2F8] border border-slate-200 px-1.5 py-0.5 font-mono text-[13px] text-[#0B1120]">
                 optimizer/simplify.py
               </code>{" "}
               can alter SQL output in Spark, Snowflake, Presto, and 28 others.
@@ -717,13 +718,13 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
           {/* Interactive Grep vs Whole Compiler Side-by-Side Simulation */}
           <GrepVsWholeCompilerSim />
 
-          {/* Absorbed Reverse-Mode BACKTRACE Sub-Panel (cohesive bright editorial card) */}
+          {/* Absorbed Reverse-Mode BACKTRACE Sub-Panel */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.15 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="rounded-2xl border border-[#E4E4E7] bg-white p-6 sm:p-8 lg:p-10 shadow-[var(--pc-shadow-panel)]"
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            className="pc-card p-6 sm:p-8 lg:p-10"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               <div className="lg:col-span-6 space-y-4">
@@ -731,17 +732,17 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
                   Reverse Mode · BACKTRACE
                 </div>
 
-                <h3 className="font-sans text-[26px] sm:text-[32px] font-semibold leading-[1.15] tracking-[-0.02em] text-[#09090B]">
+                <h3 className="font-sans text-[26px] sm:text-[32px] font-semibold leading-[1.15] tracking-[-0.02em] text-[#0B1120]">
                   8 SQL outputs broke. 186 files. Zero stack trace. One cached
                   prefix finds the line.
                 </h3>
 
-                <p className="text-[15px] leading-[1.65] text-[#3F3F46]">
+                <p className="text-[15px] leading-[1.65] text-[#334155]">
                   Give SubQ Savant 1.4 only the broken SQL symptom pairs—with
                   the diff completely hidden. Reusing the exact same 866K cached
                   compiler prefix, BACKTRACE walks backward through generator,
                   optimizer, and parser to pinpoint the exact{" "}
-                  <code className="rounded bg-[#F0EEEA] border border-[#E4E4E7] px-1.5 py-0.5 font-mono text-[13px] font-semibold text-[#09090B]">
+                  <code className="rounded bg-[#EEF2F8] border border-slate-200 px-1.5 py-0.5 font-mono text-[13px] font-semibold text-[#0B1120]">
                     file:line
                   </code>{" "}
                   and verify a minimal operator patch against all{" "}
@@ -751,14 +752,14 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <Link
                     href="/live?mode=backtrace"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#1D4ED8] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#1E40AF] transition-colors"
+                    className="pc-btn-luminous min-h-[44px] rounded-full px-6 py-2.5 text-sm font-semibold group"
                   >
-                    Run BACKTRACE Live
-                    <ArrowRight className="h-4 w-4" />
+                    <span>Run BACKTRACE Live</span>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                   </Link>
                   <Link
                     href="/judges"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-5 py-2.5 text-sm font-semibold text-[#09090B] hover:border-[#D4D4D8] hover:bg-[#FAF9F6] transition-colors"
+                    className="pc-btn-secondary min-h-[44px] rounded-full px-5 py-2.5 text-sm font-semibold"
                   >
                     Inspect Proof Ledger
                   </Link>
@@ -767,7 +768,7 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
 
               {/* Right: Architectural Reverse-Causality Convergence Diagram */}
               <div className="lg:col-span-6">
-                <div className="rounded-xl border border-[#E4E4E7] bg-[#FAF9F6] p-5">
+                <div className="rounded-xl border border-slate-900/[0.08] bg-[#F8FAFC] p-5">
                   <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-2.5 mb-3 font-mono text-[11px] text-[#71717A] pc-num">
                     <span className="font-semibold text-[#09090B]">
                       M13 BACKTRACE CONVERGENCE
@@ -883,11 +884,11 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
       </section>
 
       {/* =====================================================================
-          SECTION 5: THERMAL RECEIPT VERIFICATION STUDIO (BRIGHT PROOF ROOM)
+          SECTION 5: THERMAL RECEIPT VERIFICATION STUDIO (COOL PROOF ROOM)
          ===================================================================== */}
       <section
         id="receipt"
-        className="scroll-mt-20 bg-[#F5F3EE] border-t border-[#E4E4E7] py-16 lg:py-24"
+        className="scroll-mt-20 bg-[#EEF2F8] border-t border-slate-900/[0.08] py-16 lg:py-24"
       >
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -919,45 +920,45 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="rounded-xl border border-[#E4E4E7] bg-white p-5 shadow-[var(--pc-shadow-card)]">
+                <div className="pc-card pc-card-interactive p-5">
                   <div className="font-sans text-xs font-semibold uppercase tracking-[0.04em] text-[#1D4ED8]">
                     One Pass
                   </div>
-                  <div className="mt-2 font-sans text-[28px] font-bold leading-none text-[#09090B] pc-num">
+                  <div className="mt-2 font-sans text-[28px] font-bold leading-none text-[#0B1120] pc-num">
                     {fmtPct(armA.warm_cache_pct)}
                   </div>
-                  <p className="mt-2 text-sm text-[#71717A] leading-relaxed">
+                  <p className="mt-2 text-sm text-[#64748B] leading-relaxed">
                     Warm prefix cache hit over all{" "}
                     {fmtNum(data.ribbon.prompt_tokens_full)} tokens of{" "}
-                    <code className="font-mono text-xs text-[#09090B]">sqlglot</code>.
+                    <code className="font-mono text-xs text-[#0B1120]">sqlglot</code>.
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#E4E4E7] bg-white p-5 shadow-[var(--pc-shadow-card)]">
+                <div className="pc-card pc-card-interactive p-5">
                   <div className="font-sans text-xs font-semibold uppercase tracking-[0.04em] text-[#047857]">
                     Exact SQL
                   </div>
-                  <div className="mt-2 font-sans text-[28px] font-bold leading-none text-[#09090B] pc-num">
+                  <div className="mt-2 font-sans text-[28px] font-bold leading-none text-[#0B1120] pc-num">
                     {armA.exact_non_exc_hits} / {armA.exact_non_exc_total}
                   </div>
-                  <p className="mt-2 text-sm text-[#71717A] leading-relaxed">
+                  <p className="mt-2 text-sm text-[#64748B] leading-relaxed">
                     Byte-identical predicted SQL outputs vs{" "}
                     {armD.exact_non_exc_hits}/{armD.exact_non_exc_total} on 128K
                     Grep.
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#E4E4E7] bg-white p-5 shadow-[var(--pc-shadow-card)]">
+                <div className="pc-card pc-card-interactive p-5">
                   <div className="font-sans text-xs font-semibold uppercase tracking-[0.04em] text-[#A16207]">
                     Zero Leakage
                   </div>
-                  <div className="mt-2 font-sans text-[28px] font-bold leading-none text-[#09090B] pc-num">
+                  <div className="mt-2 font-sans text-[28px] font-bold leading-none text-[#0B1120] pc-num">
                     {fmtNum(data.corpus.oracle_cases)}
                   </div>
-                  <p className="mt-2 text-sm text-[#71717A] leading-relaxed">
+                  <p className="mt-2 text-sm text-[#64748B] leading-relaxed">
                     Executable oracle behaviors in {data.corpus.oracle_runtime_s}{" "}
                     s;{" "}
-                    <code className="font-mono text-xs text-[#09090B]">tests/</code>{" "}
+                    <code className="font-mono text-xs text-[#0B1120]">tests/</code>{" "}
                     strictly held out.
                   </p>
                 </div>
@@ -966,14 +967,14 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <Link
                   href="/judges"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1E40AF] transition-colors"
+                  className="pc-btn-luminous min-h-[44px] rounded-full px-5 py-2.5 text-sm font-semibold group"
                 >
-                  Open Judges Proof Ledger
-                  <ArrowRight className="h-4 w-4" />
+                  <span>Open Judges Proof Ledger</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href="/docs"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-5 py-2.5 text-sm font-semibold text-[#09090B] hover:border-[#D4D4D8] hover:bg-[#FAF9F6] transition-colors"
+                  className="pc-btn-secondary min-h-[44px] rounded-full px-5 py-2.5 text-sm font-semibold"
                 >
                   Read Docs &amp; Reproducibility
                 </Link>
@@ -984,28 +985,28 @@ export function PrecogWorkbench({ data }: PrecogWorkbenchProps) {
       </section>
 
       {/* =====================================================================
-          SECTION 6: CLOSING CTA BAND (FULL-BLEED DISCIPLINED COBALT)
+          SECTION 6: CLOSING CTA BAND (LUMINOUS DEEP SAPPHIRE-COBALT)
          ===================================================================== */}
-      <section className="bg-[#1D4ED8] text-white py-16 lg:py-20">
-        <div className="mx-auto max-w-[720px] px-4 sm:px-6 text-center">
-          <h2 className="font-sans text-[30px] sm:text-[36px] font-bold leading-[1.15] tracking-[-0.02em] text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#071436] via-[#153BA8] to-[#2563EB] text-white py-16 lg:py-22">
+        <div className="relative z-10 mx-auto max-w-[720px] px-4 sm:px-6 text-center">
+          <h2 className="font-sans text-[30px] sm:text-[38px] font-bold leading-[1.12] tracking-[-0.025em] text-white">
             Run it on your own mutation.
           </h2>
-          <p className="mt-3 text-[16px] sm:text-[17px] leading-relaxed text-white/85">
+          <p className="mt-3 text-[16px] sm:text-[17px] leading-relaxed text-blue-100/90">
             Pick a file, change a line, and watch the whole compiler predict
             every output change in one pass. No API key required.
           </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
             <Link
               href="/live"
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-[#09090B] hover:bg-[#F4F4F5] transition-colors"
+              className="pc-btn-white-luminous min-h-[48px] rounded-full px-6 py-2.5 text-sm font-semibold group"
             >
-              Open Live Lab
-              <ArrowRight className="h-4 w-4" />
+              <span>Open Live Lab</span>
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
             <Link
               href="/docs"
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-white/35 bg-transparent px-6 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/35 bg-white/[0.08] px-6 py-2.5 text-sm font-semibold text-white backdrop-blur-md hover:bg-white/[0.16] transition-all"
             >
               Read the Docs
             </Link>
