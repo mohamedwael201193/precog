@@ -1,0 +1,501 @@
+{
+  "benchmark": "leap1_3m_cross_repo_ecosystem_prediction",
+  "generated_at": "2026-12-19T04:06:56Z",
+  "model": "subq-savant-1.4",
+  "endpoint": "https://api.subq.ai/v1/chat/completions",
+  "repos": {
+    "upstream": {
+      "repo": "tobymao/sqlglot",
+      "commit": "092da63c78b32888f75e9f1cabc6673193370f35"
+    },
+    "downstream": {
+      "repo": "TobikoData/sqlmesh",
+      "commit": "6f9be7255be178cfa9c362fbb69e94510753e4d6"
+    }
+  },
+  "corpus": {
+    "counts": {
+      "sqlglot/sqlglot": 186,
+      "sqlmesh/sqlmesh": 248,
+      "sqlmesh/tests": 190
+    },
+    "total_files": 624,
+    "total_chars": 12104570,
+    "total_bytes": 12110832,
+    "sha256": "d592e32a1acd2efd8de7f14767baa93d5ccb5434796f7195d1357d020106215d",
+    "sqlglot_commit": "092da63c78b32888f75e9f1cabc6673193370f35",
+    "sqlmesh_commit": "6f9be7255be178cfa9c362fbb69e94510753e4d6"
+  },
+  "baseline_pytest": {
+    "total_tests": 69,
+    "passed": 69,
+    "failed": 0,
+    "elapsed_s": 1.918
+  },
+  "test_suite": [
+    "tests/core/test_dialect.py::test_format_model_expressions",
+    "tests/core/test_dialect.py::test_format_audit_expressions_meta_render_policy",
+    "tests/core/test_dialect.py::test_format_model_expressions_kind_time_column_dialect",
+    "tests/core/test_dialect.py::test_format_model_expressions_macro_property_comments_preserved_with_dialect",
+    "tests/core/test_dialect.py::test_format_model_expressions_array_property_no_dialect_unchanged",
+    "tests/core/test_dialect.py::test_format_model_expressions_table_properties_alias_render_policy",
+    "tests/core/test_dialect.py::test_format_model_expressions_normalize_functions",
+    "tests/core/test_dialect.py::test_format_config_normalize_functions_false",
+    "tests/core/test_dialect.py::test_format_config_normalize_functions_none",
+    "tests/core/test_dialect.py::test_macro_format",
+    "tests/core/test_dialect.py::test_format_body_macros",
+    "tests/core/test_dialect.py::test_text_diff",
+    "tests/core/test_dialect.py::test_parse",
+    "tests/core/test_dialect.py::test_parse_jinja_with_semicolons",
+    "tests/core/test_dialect.py::test_seed",
+    "tests/core/test_dialect.py::test_select_from_values_for_batch_range_json",
+    "tests/core/test_dialect.py::test_select_from_values_that_include_null",
+    "tests/core/test_dialect.py::test_model_normalization_quote_flexibility",
+    "tests/core/test_dialect.py::test_macro_parse",
+    "tests/core/test_dialect.py::test_conditional_statement",
+    "tests/core/test_dialect.py::test_tsql_alter_column_nullability",
+    "tests/core/test_dialect.py::test_snowflake_alter_session_parameters_are_not_quoted",
+    "tests/core/test_dialect.py::test_model_name_cannot_be_string",
+    "tests/core/test_dialect.py::test_parse_snowflake_create_schema_ddl",
+    "tests/core/test_dialect.py::test_format_model_expressions_clustered_by",
+    "tests/core/test_dialect.py::test_connected_identifier",
+    "tests/core/test_dialect.py::test_pipe_syntax",
+    "tests/core/test_dialect.py::test_extend_sqlglot_is_idempotent",
+    "tests/core/test_dialect.py::test_duckdb_safe_division_rendering",
+    "tests/core/test_dialect.py::test_extend_sqlglot_at_sign_macro_postgres",
+    "tests/core/test_dialect.py::test_extend_sqlglot_at_sign_macro_redshift",
+    "tests/core/test_dialect.py::test_snowflake_at_if_macro_copy_into",
+    "tests/core/test_dialect.py::test_make_drop_exp_includes_object_name",
+    "tests/core/test_schema_diff.py::test_schema_diff_calculate",
+    "tests/core/test_schema_diff.py::test_schema_diff_drop_cascade",
+    "tests/core/test_schema_diff.py::test_schema_diff_calculate_type_transitions",
+    "tests/core/test_schema_diff.py::test_schema_diff_calculate_duckdb",
+    "tests/core/test_schema_diff.py::test_schema_diff_alter_op_column",
+    "tests/core/test_schema_diff.py::test_ignore_destructive_compare_columns",
+    "tests/core/test_schema_diff.py::test_ignore_destructive_nested_struct_without_support",
+    "tests/core/test_schema_diff.py::test_get_schema_differ",
+    "tests/core/test_schema_diff.py::test_snowflake_integer_synonyms_real_type_change",
+    "tests/core/test_schema_diff.py::test_ignore_destructive_edge_cases",
+    "tests/core/test_schema_diff.py::test_ignore_additive_edge_cases",
+    "tests/core/test_schema_diff.py::test_ignore_both_destructive_and_additive",
+    "tests/core/test_schema_diff.py::test_ignore_additive_array_operations",
+    "tests/core/test_schema_diff.py::test_drop_operation_missing_column_error",
+    "tests/core/test_macros.py::test_star",
+    "tests/core/test_macros.py::test_start_no_column_types",
+    "tests/core/test_macros.py::test_case",
+    "tests/core/test_macros.py::test_macro_var",
+    "tests/core/test_macros.py::test_macro_str_replace",
+    "tests/core/test_macros.py::test_macro_custom",
+    "tests/core/test_macros.py::test_ast_correctness",
+    "tests/core/test_macros.py::test_macro_returns_none",
+    "tests/core/test_macros.py::test_transform_no_template",
+    "tests/core/test_macros.py::test_macro_coercion",
+    "tests/core/test_macros.py::test_positional_follows_kwargs",
+    "tests/core/test_macros.py::test_macro_parameter_resolution",
+    "tests/core/test_macros.py::test_macro_metadata_flag",
+    "tests/core/test_macros.py::test_macro_first_value_ignore_respect_nulls",
+    "tests/core/test_macros.py::test_deduplicate_error_handling",
+    "tests/core/test_macros.py::test_date_spine_error_handling",
+    "tests/core/test_macros.py::test_macro_union",
+    "tests/core/test_macros.py::test_resolve_template_literal",
+    "tests/core/test_macros.py::test_resolve_template_table",
+    "tests/core/test_macros.py::test_resolve_template_subquery",
+    "tests/core/test_macros.py::test_macro_with_spaces",
+    "tests/core/test_macros.py::test_macro_coerce_literal_type"
+  ],
+  "summary": {
+    "arm_A": {
+      "cases": 3,
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "micro_precision": 1.0,
+      "micro_recall": 1.0,
+      "micro_f1": 1.0,
+      "macro_f1": 1.0,
+      "exact_matches": 3,
+      "exact_match_rate": 1.0,
+      "avg_prompt_tokens": 3005450,
+      "total_prompt_tokens": 9016351,
+      "total_cached_tokens": 6007552,
+      "overall_cache_hit_rate": 0.6663,
+      "warm_calls_cache_hit_rate": 0.9994,
+      "total_completion_tokens": 33817,
+      "avg_latency_ms": 179366,
+      "total_latency_ms": 538097,
+      "total_est_cost_usd": 0.377864
+    },
+    "arm_D": {
+      "cases": 3,
+      "tp": 9,
+      "fp": 5,
+      "fn": 3,
+      "micro_precision": 0.6429,
+      "micro_recall": 0.75,
+      "micro_f1": 0.6923,
+      "macro_f1": 0.7556,
+      "exact_matches": 1,
+      "exact_match_rate": 0.3333,
+      "avg_prompt_tokens": 119165,
+      "total_prompt_tokens": 357495,
+      "total_cached_tokens": 0,
+      "overall_cache_hit_rate": 0.0,
+      "warm_calls_cache_hit_rate": 0.0,
+      "total_completion_tokens": 61308,
+      "avg_latency_ms": 233450,
+      "total_latency_ms": 700350,
+      "total_est_cost_usd": 0.066404
+    },
+    "f1_delta_A_minus_D_pts": 30.77,
+    "recall_delta_A_minus_D_pts": 25.0
+  },
+  "cases": [
+    {
+      "id": "E01",
+      "title": "Generator.TYPE_MAPPING maps DType.INT to INTEGER",
+      "rel": "sqlglot/generator.py",
+      "symbol": "TYPE_MAPPING",
+      "line_hint": 696,
+      "diff": "diff --git a/sqlglot/generator.py b/sqlglot/generator.py\nindex 5af500a..9c73436 100644\n--- a/sqlglot/generator.py\n+++ b/sqlglot/generator.py\n@@ -694,6 +694,7 @@ class Generator:\n     SUPPORTS_DROP_ALTER_ICEBERG_PROPERTY = True\n \n     TYPE_MAPPING: t.ClassVar = {\n+        exp.DType.INT: \"INTEGER\",\n         exp.DType.DATETIME2: \"TIMESTAMP\",\n         exp.DType.NCHAR: \"CHAR\",\n         exp.DType.NVARCHAR: \"VARCHAR\",",
+      "actual_failing_tests": [
+        "tests/core/test_dialect.py::test_extend_sqlglot_is_idempotent",
+        "tests/core/test_dialect.py::test_format_body_macros",
+        "tests/core/test_dialect.py::test_format_model_expressions",
+        "tests/core/test_dialect.py::test_select_from_values_for_batch_range_json",
+        "tests/core/test_schema_diff.py::test_schema_diff_calculate",
+        "tests/core/test_schema_diff.py::test_schema_diff_calculate_type_transitions"
+      ],
+      "n_flips": 6,
+      "pytest_elapsed_s": 1.987,
+      "arms": {
+        "A": {
+          "ok": true,
+          "score": {
+            "predicted_failing_tests": [
+              "tests/core/test_dialect.py::test_extend_sqlglot_is_idempotent",
+              "tests/core/test_dialect.py::test_format_body_macros",
+              "tests/core/test_dialect.py::test_format_model_expressions",
+              "tests/core/test_dialect.py::test_select_from_values_for_batch_range_json",
+              "tests/core/test_schema_diff.py::test_schema_diff_calculate",
+              "tests/core/test_schema_diff.py::test_schema_diff_calculate_type_transitions"
+            ],
+            "out_of_suite_predictions": [],
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": true
+          },
+          "receipt": {
+            "label": "A_E01",
+            "attempt": 1,
+            "model": "subq-savant-1.4",
+            "reasoning_effort": "low",
+            "session_id": "leap1-eco-A-d592e32a",
+            "request_id": "req_proxy_mxtvknjw_a1wchv",
+            "http_status": 200,
+            "prompt_tokens": 3005434,
+            "cached_tokens": 0,
+            "cache_hit_rate": 0.0,
+            "completion_tokens": 17327,
+            "reasoning_tokens": 17211,
+            "ttfb_ms": 16914,
+            "ttft_ms": 302072,
+            "latency_ms": 302820,
+            "est_cost_usd": 0.309207,
+            "done_seen": true,
+            "finish_reason": "stop",
+            "error": null,
+            "request_bytes": 12679199,
+            "started_at": "2026-12-19T03:46:17Z"
+          },
+          "ctx_meta": {
+            "total_files": 624,
+            "total_chars": 12104570,
+            "corpus_sha256": "d592e32a1acd2efd8de7f14767baa93d5ccb5434796f7195d1357d020106215d"
+          }
+        },
+        "D": {
+          "ok": true,
+          "score": {
+            "predicted_failing_tests": [
+              "tests/core/test_dialect.py::test_extend_sqlglot_is_idempotent",
+              "tests/core/test_dialect.py::test_format_body_macros",
+              "tests/core/test_schema_diff.py::test_schema_diff_alter_op_column",
+              "tests/core/test_schema_diff.py::test_schema_diff_calculate",
+              "tests/core/test_schema_diff.py::test_schema_diff_calculate_duckdb",
+              "tests/core/test_schema_diff.py::test_schema_diff_calculate_type_transitions"
+            ],
+            "out_of_suite_predictions": [],
+            "tp": 4,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.6667,
+            "recall": 0.6667,
+            "f1": 0.6667,
+            "exact_match": false
+          },
+          "receipt": {
+            "label": "D_E01",
+            "attempt": 1,
+            "model": "subq-savant-1.4",
+            "reasoning_effort": "low",
+            "session_id": "leap1-eco-D-E01",
+            "request_id": "req_proxy_mxtvw6wp_8ncpcd",
+            "http_status": 200,
+            "prompt_tokens": 126224,
+            "cached_tokens": 0,
+            "cache_hit_rate": 0.0,
+            "completion_tokens": 15576,
+            "reasoning_tokens": 15461,
+            "ttfb_ms": 3669,
+            "ttft_ms": 218256,
+            "latency_ms": 219217,
+            "est_cost_usd": 0.02041,
+            "done_seen": true,
+            "finish_reason": "stop",
+            "error": null,
+            "request_bytes": 423032,
+            "started_at": "2026-12-19T03:55:15Z"
+          },
+          "ctx_meta": {
+            "char_budget": 400000,
+            "chars_used": 399656,
+            "files_touched": 104,
+            "grep_symbol": "TYPE_MAPPING",
+            "grep_hits_included": 49,
+            "bm25_chunks_added": 176
+          }
+        }
+      }
+    },
+    {
+      "id": "E02",
+      "title": "Dialect.NORMALIZE_FUNCTIONS defaults to 'lower' instead of 'upper'",
+      "rel": "sqlglot/dialects/dialect.py",
+      "symbol": "NORMALIZE_FUNCTIONS",
+      "line_hint": 479,
+      "diff": "diff --git a/sqlglot/dialects/dialect.py b/sqlglot/dialects/dialect.py\nindex 8fd377a..b70dca9 100644\n--- a/sqlglot/dialects/dialect.py\n+++ b/sqlglot/dialects/dialect.py\n@@ -476,7 +476,7 @@ class Dialect(metaclass=_Dialect):\n     COPY_PARAMS_ARE_CSV = True\n     \"\"\"Separator of COPY statement parameters.\"\"\"\n \n-    NORMALIZE_FUNCTIONS: bool | str = \"upper\"\n+    NORMALIZE_FUNCTIONS: bool | str = \"lower\"\n     \"\"\"\n     Determines how function names are going to be normalized.\n     Possible values:",
+      "actual_failing_tests": [
+        "tests/core/test_dialect.py::test_format_model_expressions_normalize_functions",
+        "tests/core/test_dialect.py::test_macro_format",
+        "tests/core/test_dialect.py::test_macro_parse",
+        "tests/core/test_dialect.py::test_select_from_values_for_batch_range_json"
+      ],
+      "n_flips": 4,
+      "pytest_elapsed_s": 2.012,
+      "arms": {
+        "A": {
+          "ok": true,
+          "score": {
+            "predicted_failing_tests": [
+              "tests/core/test_dialect.py::test_format_model_expressions_normalize_functions",
+              "tests/core/test_dialect.py::test_macro_format",
+              "tests/core/test_dialect.py::test_macro_parse",
+              "tests/core/test_dialect.py::test_select_from_values_for_batch_range_json"
+            ],
+            "out_of_suite_predictions": [],
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": true
+          },
+          "receipt": {
+            "label": "A_E02",
+            "attempt": 1,
+            "model": "subq-savant-1.4",
+            "reasoning_effort": "low",
+            "session_id": "leap1-eco-A-d592e32a",
+            "request_id": "req_proxy_mxtvr50m_vnr3po",
+            "http_status": 200,
+            "prompt_tokens": 3005465,
+            "cached_tokens": 3003776,
+            "cache_hit_rate": 0.999438,
+            "completion_tokens": 9162,
+            "reasoning_tokens": 9086,
+            "ttfb_ms": 11382,
+            "ttft_ms": 128344,
+            "latency_ms": 129027,
+            "est_cost_usd": 0.034788,
+            "done_seen": true,
+            "finish_reason": "stop",
+            "error": null,
+            "request_bytes": 12679312,
+            "started_at": "2026-12-19T03:51:20Z"
+          },
+          "ctx_meta": {
+            "total_files": 624,
+            "total_chars": 12104570,
+            "corpus_sha256": "d592e32a1acd2efd8de7f14767baa93d5ccb5434796f7195d1357d020106215d"
+          }
+        },
+        "D": {
+          "ok": true,
+          "score": {
+            "predicted_failing_tests": [
+              "tests/core/test_dialect.py::test_conditional_statement",
+              "tests/core/test_dialect.py::test_format_model_expressions_normalize_functions",
+              "tests/core/test_dialect.py::test_macro_format",
+              "tests/core/test_dialect.py::test_macro_parse",
+              "tests/core/test_dialect.py::test_snowflake_at_if_macro_copy_into",
+              "tests/core/test_dialect.py::test_tsql_alter_column_nullability"
+            ],
+            "out_of_suite_predictions": [],
+            "tp": 3,
+            "fp": 3,
+            "fn": 1,
+            "precision": 0.5,
+            "recall": 0.75,
+            "f1": 0.6,
+            "exact_match": false
+          },
+          "receipt": {
+            "label": "D_E02",
+            "attempt": 1,
+            "model": "subq-savant-1.4",
+            "reasoning_effort": "low",
+            "session_id": "leap1-eco-D-E02",
+            "request_id": "req_proxy_mxtw0wa7_l4lkyk",
+            "http_status": 200,
+            "prompt_tokens": 119915,
+            "cached_tokens": 0,
+            "cache_hit_rate": 0.0,
+            "completion_tokens": 23006,
+            "reasoning_tokens": 22894,
+            "ttfb_ms": 3414,
+            "ttft_ms": 239605,
+            "latency_ms": 239974,
+            "est_cost_usd": 0.023495,
+            "done_seen": true,
+            "finish_reason": "stop",
+            "error": null,
+            "request_bytes": 423035,
+            "started_at": "2026-12-19T03:58:55Z"
+          },
+          "ctx_meta": {
+            "char_budget": 400000,
+            "chars_used": 400000,
+            "files_touched": 96,
+            "grep_symbol": "NORMALIZE_FUNCTIONS",
+            "grep_hits_included": 5,
+            "bm25_chunks_added": 179
+          }
+        }
+      }
+    },
+    {
+      "id": "E03",
+      "title": "expressions.alias_ always quotes the alias identifier",
+      "rel": "sqlglot/expressions/core.py",
+      "symbol": "alias_",
+      "line_hint": 3124,
+      "diff": "diff --git a/sqlglot/expressions/core.py b/sqlglot/expressions/core.py\nindex 3a77db8..6ff9ad3 100644\n--- a/sqlglot/expressions/core.py\n+++ b/sqlglot/expressions/core.py\n@@ -3121,7 +3121,7 @@ def alias_(\n         Alias: the aliased expression\n     \"\"\"\n     exp = maybe_parse(expression, dialect=dialect, copy=copy, **opts)\n-    alias = to_identifier(alias, quoted=quoted)\n+    alias = to_identifier(alias, quoted=True)\n \n     if table:\n         from sqlglot.expressions.query import TableAlias as _TableAlias",
+      "actual_failing_tests": [
+        "tests/core/test_dialect.py::test_select_from_values_for_batch_range_json",
+        "tests/core/test_dialect.py::test_select_from_values_that_include_null"
+      ],
+      "n_flips": 2,
+      "pytest_elapsed_s": 1.954,
+      "arms": {
+        "A": {
+          "ok": true,
+          "score": {
+            "predicted_failing_tests": [
+              "tests/core/test_dialect.py::test_select_from_values_for_batch_range_json",
+              "tests/core/test_dialect.py::test_select_from_values_that_include_null"
+            ],
+            "out_of_suite_predictions": [],
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": true
+          },
+          "receipt": {
+            "label": "A_E03",
+            "attempt": 1,
+            "model": "subq-savant-1.4",
+            "reasoning_effort": "low",
+            "session_id": "leap1-eco-A-d592e32a",
+            "request_id": "req_proxy_mxtvtwl2_bxf5yc",
+            "http_status": 200,
+            "prompt_tokens": 3005452,
+            "cached_tokens": 3003776,
+            "cache_hit_rate": 0.999442,
+            "completion_tokens": 7328,
+            "reasoning_tokens": 7281,
+            "ttfb_ms": 10336,
+            "ttft_ms": 105733,
+            "latency_ms": 106250,
+            "est_cost_usd": 0.033869,
+            "done_seen": true,
+            "finish_reason": "stop",
+            "error": null,
+            "request_bytes": 12679300,
+            "started_at": "2026-12-19T03:53:29Z"
+          },
+          "ctx_meta": {
+            "total_files": 624,
+            "total_chars": 12104570,
+            "corpus_sha256": "d592e32a1acd2efd8de7f14767baa93d5ccb5434796f7195d1357d020106215d"
+          }
+        },
+        "D": {
+          "ok": true,
+          "score": {
+            "predicted_failing_tests": [
+              "tests/core/test_dialect.py::test_select_from_values_for_batch_range_json",
+              "tests/core/test_dialect.py::test_select_from_values_that_include_null"
+            ],
+            "out_of_suite_predictions": [],
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": true
+          },
+          "receipt": {
+            "label": "D_E03",
+            "attempt": 1,
+            "model": "subq-savant-1.4",
+            "reasoning_effort": "low",
+            "session_id": "leap1-eco-D-E03",
+            "request_id": "req_proxy_mxtw61sw_9ucvpf",
+            "http_status": 200,
+            "prompt_tokens": 111356,
+            "cached_tokens": 0,
+            "cache_hit_rate": 0.0,
+            "completion_tokens": 22726,
+            "reasoning_tokens": 22679,
+            "ttfb_ms": 3745,
+            "ttft_ms": 241091,
+            "latency_ms": 241159,
+            "est_cost_usd": 0.022499,
+            "done_seen": true,
+            "finish_reason": "stop",
+            "error": null,
+            "request_bytes": 421164,
+            "started_at": "2026-12-19T04:02:55Z"
+          },
+          "ctx_meta": {
+            "char_budget": 400000,
+            "chars_used": 400000,
+            "files_touched": 53,
+            "grep_symbol": "alias_",
+            "grep_hits_included": 68,
+            "bm25_chunks_added": 125
+          }
+        }
+      }
+    }
+  ]
+}
