@@ -1,0 +1,383 @@
+{
+  "ok": true,
+  "predictions": [
+    {
+      "id": "C01",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C02",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C03",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C04",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C05",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C06",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C07",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C08",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C09",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C10",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C11",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C12",
+      "changes": true,
+      "new_output": "SELECT CAST(x AS DOUBLE)"
+    },
+    {
+      "id": "C13",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C14",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C15",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C16",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C17",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C18",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C19",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C20",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C21",
+      "changes": true,
+      "new_output": "SELECT CAST(FOO() AS VARCHAR)"
+    },
+    {
+      "id": "C22",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C23",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C24",
+      "changes": false,
+      "new_output": null
+    }
+  ],
+  "receipt": {
+    "prompt_tokens": 22377,
+    "cached_tokens": 17152,
+    "completion_tokens": 3081,
+    "reasoning_tokens": 2149,
+    "label": "E_M05",
+    "rounds": 7,
+    "request_ids": [
+      "req_proxy_mxtv8zzr_rvs43n",
+      "req_proxy_mxtv91je_jyscn2",
+      "req_proxy_mxtv93lp_b7b6ff",
+      "req_proxy_mxtv95oj_opyc8g",
+      "req_proxy_mxtv97uw_p89tav",
+      "req_proxy_mxtv9h9x_msorbs",
+      "req_proxy_mxtv9iwr_r6anqi"
+    ],
+    "request_id": "req_proxy_mxtv9iwr_r6anqi",
+    "total_s": 36.851,
+    "ttft_s": 1.58,
+    "est_cost_usd": 0.002235,
+    "done_seen": true,
+    "http_status": 200,
+    "finish_reason": "stop"
+  },
+  "receipts": [
+    {
+      "label": "E_M05_r0",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M05",
+      "request_id": "req_proxy_mxtv8zzr_rvs43n",
+      "http_status": 200,
+      "prompt_tokens": 1784,
+      "cached_tokens": 0,
+      "completion_tokens": 70,
+      "reasoning_tokens": 10,
+      "ttfb_s": 1.202,
+      "ttft_s": 1.58,
+      "total_s": 2.001,
+      "est_cost_usd": 0.000213,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 5217,
+      "started_at": "2026-12-19T03:37:13Z"
+    },
+    {
+      "label": "E_M05_r1",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M05",
+      "request_id": "req_proxy_mxtv91je_jyscn2",
+      "http_status": 200,
+      "prompt_tokens": 1945,
+      "cached_tokens": 1664,
+      "completion_tokens": 80,
+      "reasoning_tokens": 0,
+      "ttfb_s": 1.194,
+      "ttft_s": 1.292,
+      "total_s": 2.508,
+      "est_cost_usd": 8.5e-05,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 5805,
+      "started_at": "2026-12-19T03:37:15Z"
+    },
+    {
+      "label": "E_M05_r2",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M05",
+      "request_id": "req_proxy_mxtv93lp_b7b6ff",
+      "http_status": 200,
+      "prompt_tokens": 2578,
+      "cached_tokens": 1920,
+      "completion_tokens": 91,
+      "reasoning_tokens": 32,
+      "ttfb_s": 1.763,
+      "ttft_s": 2.391,
+      "total_s": 2.915,
+      "est_cost_usd": 0.000131,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 8144,
+      "started_at": "2026-12-19T03:37:18Z"
+    },
+    {
+      "label": "E_M05_r3",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M05",
+      "request_id": "req_proxy_mxtv95oj_opyc8g",
+      "http_status": 200,
+      "prompt_tokens": 2815,
+      "cached_tokens": 2560,
+      "completion_tokens": 156,
+      "reasoning_tokens": 0,
+      "ttfb_s": 1.043,
+      "ttft_s": 1.17,
+      "total_s": 2.592,
+      "est_cost_usd": 0.000129,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 9033,
+      "started_at": "2026-12-19T03:37:21Z"
+    },
+    {
+      "label": "E_M05_r4",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M05",
+      "request_id": "req_proxy_mxtv97uw_p89tav",
+      "http_status": 200,
+      "prompt_tokens": 3736,
+      "cached_tokens": 2688,
+      "completion_tokens": 1158,
+      "reasoning_tokens": 1004,
+      "ttfb_s": 1.599,
+      "ttft_s": 11.007,
+      "total_s": 12.45,
+      "est_cost_usd": 0.000711,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 12524,
+      "started_at": "2026-12-19T03:37:23Z"
+    },
+    {
+      "label": "E_M05_r5",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M05",
+      "request_id": "req_proxy_mxtv9h9x_msorbs",
+      "http_status": 200,
+      "prompt_tokens": 4670,
+      "cached_tokens": 3712,
+      "completion_tokens": 137,
+      "reasoning_tokens": 71,
+      "ttfb_s": 0.952,
+      "ttft_s": 1.685,
+      "total_s": 2.119,
+      "est_cost_usd": 0.000201,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 15986,
+      "started_at": "2026-12-19T03:37:36Z"
+    },
+    {
+      "label": "E_M05_final",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M05",
+      "request_id": "req_proxy_mxtv9iwr_r6anqi",
+      "http_status": 200,
+      "prompt_tokens": 4849,
+      "cached_tokens": 4608,
+      "completion_tokens": 1389,
+      "reasoning_tokens": 1032,
+      "ttfb_s": 0.85,
+      "ttft_s": 10.66,
+      "total_s": 12.266,
+      "est_cost_usd": 0.000765,
+      "done_seen": true,
+      "finish_reason": "stop",
+      "error": null,
+      "request_bytes": 17107,
+      "started_at": "2026-12-19T03:37:38Z"
+    }
+  ],
+  "ctx_meta": {
+    "tool_calls": 8,
+    "tool_context_tokens": 2166,
+    "trace": [
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "def build_cast",
+          "max_results": 10
+        },
+        "out_chars": 280
+      },
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/parser.py",
+          "start_line": 11355,
+          "end_line": 11395
+        },
+        "out_chars": 1964
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "max_results": 40,
+          "pattern": "requires_string"
+        },
+        "out_chars": 567
+      },
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/generators/duckdb.py",
+          "start_line": 4905,
+          "end_line": 4935
+        },
+        "out_chars": 1521
+      },
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/generators/snowflake.py",
+          "start_line": 765,
+          "end_line": 790
+        },
+        "out_chars": 1266
+      },
+      {
+        "tool": "read_file",
+        "args": {
+          "end_line": 1530,
+          "path": "sqlglot/parsers/snowflake.py",
+          "start_line": 1500
+        },
+        "out_chars": 1580
+      },
+      {
+        "tool": "read_file",
+        "args": {
+          "end_line": 180,
+          "path": "sqlglot/parsers/hive.py",
+          "start_line": 155
+        },
+        "out_chars": 1184
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "max_results": 10,
+          "pattern": "TRY_CAST_REQUIRES_STRING"
+        },
+        "out_chars": 252
+      }
+    ]
+  },
+  "source": "leap23_arm_e_run",
+  "wall_s": 36.89,
+  "finished_at": "2026-12-19T03:37:50Z"
+}

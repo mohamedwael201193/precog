@@ -1,0 +1,379 @@
+{
+  "ok": true,
+  "predictions": [
+    {
+      "id": "C01",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C02",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C03",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C04",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C05",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C06",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C07",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C08",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C09",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C10",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C11",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C12",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C13",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C14",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C15",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C16",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C17",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C18",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C19",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C20",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C21",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C22",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C23",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C24",
+      "changes": false,
+      "new_output": null
+    }
+  ],
+  "receipt": {
+    "prompt_tokens": 35619,
+    "cached_tokens": 27136,
+    "completion_tokens": 2109,
+    "reasoning_tokens": 1267,
+    "label": "E_M02",
+    "rounds": 7,
+    "request_ids": [
+      "req_proxy_mxtv7opo_uk7xlz",
+      "req_proxy_mxtv7t44_5u4fdx",
+      "req_proxy_mxtv7zic_vkn6xb",
+      "req_proxy_mxtv8496_mm65dp",
+      "req_proxy_mxtv87as_4xbzg5",
+      "req_proxy_mxtv89n6_g00d76",
+      "req_proxy_mxtv8btx_8979oy"
+    ],
+    "request_id": "req_proxy_mxtv8btx_8979oy",
+    "total_s": 34.145,
+    "ttft_s": 4.412,
+    "est_cost_usd": 0.002173,
+    "done_seen": true,
+    "http_status": 200,
+    "finish_reason": "stop"
+  },
+  "receipts": [
+    {
+      "label": "E_M02_r0",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M02",
+      "request_id": "req_proxy_mxtv7opo_uk7xlz",
+      "http_status": 200,
+      "prompt_tokens": 2050,
+      "cached_tokens": 0,
+      "completion_tokens": 466,
+      "reasoning_tokens": 337,
+      "ttfb_s": 1.03,
+      "ttft_s": 4.412,
+      "total_s": 5.838,
+      "est_cost_usd": 0.000438,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 5776,
+      "started_at": "2026-12-19T03:36:12Z"
+    },
+    {
+      "label": "E_M02_r1",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M02",
+      "request_id": "req_proxy_mxtv7t44_5u4fdx",
+      "http_status": 200,
+      "prompt_tokens": 3867,
+      "cached_tokens": 2048,
+      "completion_tokens": 502,
+      "reasoning_tokens": 459,
+      "ttfb_s": 1.5,
+      "ttft_s": 7.902,
+      "total_s": 8.188,
+      "est_cost_usd": 0.000453,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 12026,
+      "started_at": "2026-12-19T03:36:18Z"
+    },
+    {
+      "label": "E_M02_r2",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M02",
+      "request_id": "req_proxy_mxtv7zic_vkn6xb",
+      "http_status": 200,
+      "prompt_tokens": 4025,
+      "cached_tokens": 3840,
+      "completion_tokens": 320,
+      "reasoning_tokens": 276,
+      "ttfb_s": 1.695,
+      "ttft_s": 5.861,
+      "total_s": 6.134,
+      "est_cost_usd": 0.000217,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 12634,
+      "started_at": "2026-12-19T03:36:26Z"
+    },
+    {
+      "label": "E_M02_r3",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M02",
+      "request_id": "req_proxy_mxtv8496_mm65dp",
+      "http_status": 200,
+      "prompt_tokens": 4399,
+      "cached_tokens": 3968,
+      "completion_tokens": 173,
+      "reasoning_tokens": 20,
+      "ttfb_s": 1.014,
+      "ttft_s": 1.577,
+      "total_s": 4.044,
+      "est_cost_usd": 0.000169,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 13944,
+      "started_at": "2026-12-19T03:36:32Z"
+    },
+    {
+      "label": "E_M02_r4",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M02",
+      "request_id": "req_proxy_mxtv87as_4xbzg5",
+      "http_status": 200,
+      "prompt_tokens": 6081,
+      "cached_tokens": 4352,
+      "completion_tokens": 185,
+      "reasoning_tokens": 116,
+      "ttfb_s": 1.045,
+      "ttft_s": 2.188,
+      "total_s": 2.939,
+      "est_cost_usd": 0.000309,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 20410,
+      "started_at": "2026-12-19T03:36:36Z"
+    },
+    {
+      "label": "E_M02_r5",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M02",
+      "request_id": "req_proxy_mxtv89n6_g00d76",
+      "http_status": 200,
+      "prompt_tokens": 6962,
+      "cached_tokens": 6016,
+      "completion_tokens": 101,
+      "reasoning_tokens": 41,
+      "ttfb_s": 1.065,
+      "ttft_s": 1.679,
+      "total_s": 2.757,
+      "est_cost_usd": 0.000205,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 23107,
+      "started_at": "2026-12-19T03:36:39Z"
+    },
+    {
+      "label": "E_M02_final",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M02",
+      "request_id": "req_proxy_mxtv8btx_8979oy",
+      "http_status": 200,
+      "prompt_tokens": 8235,
+      "cached_tokens": 6912,
+      "completion_tokens": 362,
+      "reasoning_tokens": 18,
+      "ttfb_s": 2.247,
+      "ttft_s": 2.509,
+      "total_s": 4.245,
+      "est_cost_usd": 0.000382,
+      "done_seen": true,
+      "finish_reason": "stop",
+      "error": null,
+      "request_bytes": 27324,
+      "started_at": "2026-12-19T03:36:42Z"
+    }
+  ],
+  "ctx_meta": {
+    "tool_calls": 8,
+    "tool_context_tokens": 4573,
+    "trace": [
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "range",
+          "max_results": 40
+        },
+        "out_chars": 3240
+      },
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/optimizer/simplify.py",
+          "start_line": 360,
+          "end_line": 420
+        },
+        "out_chars": 2317
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "eval_boolean"
+        },
+        "out_chars": 322
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "simplify\\("
+        },
+        "out_chars": 1015
+      },
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/generator.py",
+          "start_line": 5960,
+          "end_line": 5985
+        },
+        "out_chars": 1253
+      },
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/optimizer/simplify.py",
+          "start_line": 1380,
+          "end_line": 1470
+        },
+        "out_chars": 4469
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "_range_sql|def range_sql|RANGE",
+          "max_results": 30
+        },
+        "out_chars": 2328
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "SEQUENCE",
+          "max_results": 40
+        },
+        "out_chars": 3237
+      }
+    ]
+  },
+  "source": "leap23_arm_e_run",
+  "wall_s": 34.22,
+  "finished_at": "2026-12-19T03:36:46Z"
+}

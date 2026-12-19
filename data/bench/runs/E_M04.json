@@ -1,0 +1,376 @@
+{
+  "ok": true,
+  "predictions": [
+    {
+      "id": "C01",
+      "changes": true,
+      "new_output": "EXCEPTION: ParseError"
+    },
+    {
+      "id": "C02",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C03",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C04",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C05",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C06",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C07",
+      "changes": true,
+      "new_output": "EXCEPTION: ParseError"
+    },
+    {
+      "id": "C08",
+      "changes": true,
+      "new_output": "SELECT 1.2 AS e3_4"
+    },
+    {
+      "id": "C09",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C10",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C11",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C12",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C13",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C14",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C15",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C16",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C17",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C18",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C19",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C20",
+      "changes": true,
+      "new_output": "SELECT 1e AS _5"
+    },
+    {
+      "id": "C21",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C22",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C23",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C24",
+      "changes": true,
+      "new_output": "SELECT 10e AS _5"
+    }
+  ],
+  "receipt": {
+    "prompt_tokens": 34543,
+    "cached_tokens": 27264,
+    "completion_tokens": 15592,
+    "reasoning_tokens": 14680,
+    "label": "E_M04",
+    "rounds": 7,
+    "request_ids": [
+      "req_proxy_mxtv8f6b_kypekw",
+      "req_proxy_mxtv8h51_c0hn93",
+      "req_proxy_mxtv8pw6_s3trxq",
+      "req_proxy_mxtv8ro3_ze9c3r",
+      "req_proxy_mxtv945u_eyl6zs",
+      "req_proxy_mxtv96pv_uudh0s",
+      "req_proxy_mxtva281_y2cfau"
+    ],
+    "request_id": "req_proxy_mxtva281_y2cfau",
+    "total_s": 200.714,
+    "ttft_s": 2.002,
+    "est_cost_usd": 0.008797,
+    "done_seen": true,
+    "http_status": 200,
+    "finish_reason": "stop"
+  },
+  "receipts": [
+    {
+      "label": "E_M04_r0",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M04",
+      "request_id": "req_proxy_mxtv8f6b_kypekw",
+      "http_status": 200,
+      "prompt_tokens": 2429,
+      "cached_tokens": 0,
+      "completion_tokens": 104,
+      "reasoning_tokens": 21,
+      "ttfb_s": 1.345,
+      "ttft_s": 2.002,
+      "total_s": 2.693,
+      "est_cost_usd": 0.000295,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 6562,
+      "started_at": "2026-12-19T03:36:46Z"
+    },
+    {
+      "label": "E_M04_r1",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M04",
+      "request_id": "req_proxy_mxtv8h51_c0hn93",
+      "http_status": 200,
+      "prompt_tokens": 3448,
+      "cached_tokens": 2304,
+      "completion_tokens": 763,
+      "reasoning_tokens": 641,
+      "ttfb_s": 1.041,
+      "ttft_s": 10.032,
+      "total_s": 11.404,
+      "est_cost_usd": 0.000519,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 10484,
+      "started_at": "2026-12-19T03:36:49Z"
+    },
+    {
+      "label": "E_M04_r2",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M04",
+      "request_id": "req_proxy_mxtv8pw6_s3trxq",
+      "http_status": 200,
+      "prompt_tokens": 4654,
+      "cached_tokens": 3328,
+      "completion_tokens": 83,
+      "reasoning_tokens": 29,
+      "ttfb_s": 1.359,
+      "ttft_s": 1.868,
+      "total_s": 2.232,
+      "est_cost_usd": 0.000207,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 14740,
+      "started_at": "2026-12-19T03:37:00Z"
+    },
+    {
+      "label": "E_M04_r3",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M04",
+      "request_id": "req_proxy_mxtv8ro3_ze9c3r",
+      "http_status": 200,
+      "prompt_tokens": 5062,
+      "cached_tokens": 4608,
+      "completion_tokens": 1128,
+      "reasoning_tokens": 1037,
+      "ttfb_s": 1.126,
+      "ttft_s": 14.929,
+      "total_s": 15.977,
+      "est_cost_usd": 0.000655,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 15946,
+      "started_at": "2026-12-19T03:37:03Z"
+    },
+    {
+      "label": "E_M04_r4",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M04",
+      "request_id": "req_proxy_mxtv945u_eyl6zs",
+      "http_status": 200,
+      "prompt_tokens": 5388,
+      "cached_tokens": 4992,
+      "completion_tokens": 80,
+      "reasoning_tokens": 0,
+      "ttfb_s": 2.299,
+      "ttft_s": 2.518,
+      "total_s": 3.495,
+      "est_cost_usd": 0.00013,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 17103,
+      "started_at": "2026-12-19T03:37:19Z"
+    },
+    {
+      "label": "E_M04_r5",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M04",
+      "request_id": "req_proxy_mxtv96pv_uudh0s",
+      "http_status": 200,
+      "prompt_tokens": 6661,
+      "cached_tokens": 5376,
+      "completion_tokens": 3057,
+      "reasoning_tokens": 2955,
+      "ttfb_s": 1.332,
+      "ttft_s": 39.136,
+      "total_s": 40.855,
+      "est_cost_usd": 0.001711,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 21609,
+      "started_at": "2026-12-19T03:37:22Z"
+    },
+    {
+      "label": "E_M04_final",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M04",
+      "request_id": "req_proxy_mxtva281_y2cfau",
+      "http_status": 200,
+      "prompt_tokens": 6901,
+      "cached_tokens": 6656,
+      "completion_tokens": 10377,
+      "reasoning_tokens": 9997,
+      "ttfb_s": 1.448,
+      "ttft_s": 122.21,
+      "total_s": 124.058,
+      "est_cost_usd": 0.00528,
+      "done_seen": true,
+      "finish_reason": "stop",
+      "error": null,
+      "request_bytes": 23069,
+      "started_at": "2026-12-19T03:38:03Z"
+    }
+  ],
+  "ctx_meta": {
+    "tool_calls": 8,
+    "tool_context_tokens": 3255,
+    "trace": [
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/tokenizer_core.py",
+          "start_line": 1070,
+          "end_line": 1145
+        },
+        "out_chars": 3494
+      },
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/tokenizer_core.py",
+          "start_line": 1144,
+          "end_line": 1210
+        },
+        "out_chars": 2958
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "numbers_can_be_underscore_separated"
+        },
+        "out_chars": 631
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "NUMBERS_CAN_BE_UNDERSCORE_SEPARATED"
+        },
+        "out_chars": 890
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "IDENTIFIERS_CAN_START_WITH_DIGIT"
+        },
+        "out_chars": 513
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "def _parse_number|def _parse_numeric"
+        },
+        "out_chars": 85
+      },
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/parser.py",
+          "start_line": 9685,
+          "end_line": 9770
+        },
+        "out_chars": 4094
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "NUMERIC_PARSERS"
+        },
+        "out_chars": 275
+      }
+    ]
+  },
+  "source": "leap23_arm_e_run",
+  "wall_s": 200.77,
+  "finished_at": "2026-12-19T03:40:07Z"
+}

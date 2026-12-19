@@ -1,0 +1,238 @@
+{
+  "ok": true,
+  "predictions": [
+    {
+      "id": "C01",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C02",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C03",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C04",
+      "changes": true,
+      "new_output": "SELECT n, source, inter FROM (SELECT toFloat32(number % 10) AS n, 'original' AS source, number AS inter FROM numbers(10) WHERE number % 3 = 1) ORDER BY n WITH FILL FROM 0 TO 5.51 STEP 0.5"
+    },
+    {
+      "id": "C05",
+      "changes": true,
+      "new_output": "SELECT CAST(1730098800 AS DateTime64) AS DATETIME, 'test' AS interp ORDER BY DATETIME WITH FILL FROM toDateTime64(1730098800, 3) - INTERVAL '7' HOUR TO toDateTime64(1730185140, 3) - INTERVAL '7' HOUR STEP toIntervalSecond(900)"
+    },
+    {
+      "id": "C06",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C07",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C08",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C09",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C10",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C11",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C12",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C13",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C14",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C15",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C16",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C17",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C18",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C19",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C20",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C21",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C22",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C23",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C24",
+      "changes": false,
+      "new_output": null
+    }
+  ],
+  "receipt": {
+    "prompt_tokens": 8866,
+    "cached_tokens": 5376,
+    "completion_tokens": 1844,
+    "reasoning_tokens": 1230,
+    "label": "E_M08",
+    "rounds": 3,
+    "request_ids": [
+      "req_proxy_mxtvb59r_03j0tq",
+      "req_proxy_mxtvbabe_t7iv5r",
+      "req_proxy_mxtvblx0_y12zl3"
+    ],
+    "request_id": "req_proxy_mxtvblx0_y12zl3",
+    "total_s": 27.438,
+    "ttft_s": 4.609,
+    "est_cost_usd": 0.001325,
+    "done_seen": true,
+    "http_status": 200,
+    "finish_reason": "stop"
+  },
+  "receipts": [
+    {
+      "label": "E_M08_r0",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M08",
+      "request_id": "req_proxy_mxtvb59r_03j0tq",
+      "http_status": 200,
+      "prompt_tokens": 2395,
+      "cached_tokens": 0,
+      "completion_tokens": 215,
+      "reasoning_tokens": 135,
+      "ttfb_s": 2.863,
+      "ttft_s": 4.609,
+      "total_s": 6.415,
+      "est_cost_usd": 0.000347,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 7234,
+      "started_at": "2026-12-19T03:38:54Z"
+    },
+    {
+      "label": "E_M08_r1",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M08",
+      "request_id": "req_proxy_mxtvbabe_t7iv5r",
+      "http_status": 200,
+      "prompt_tokens": 3169,
+      "cached_tokens": 2304,
+      "completion_tokens": 985,
+      "reasoning_tokens": 935,
+      "ttfb_s": 1.787,
+      "ttft_s": 14.289,
+      "total_s": 15.194,
+      "est_cost_usd": 0.000602,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 9925,
+      "started_at": "2026-12-19T03:39:00Z"
+    },
+    {
+      "label": "E_M08_r2",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M08",
+      "request_id": "req_proxy_mxtvblx0_y12zl3",
+      "http_status": 200,
+      "prompt_tokens": 3302,
+      "cached_tokens": 3072,
+      "completion_tokens": 644,
+      "reasoning_tokens": 160,
+      "ttfb_s": 1.478,
+      "ttft_s": 2.872,
+      "total_s": 5.829,
+      "est_cost_usd": 0.000376,
+      "done_seen": true,
+      "finish_reason": "stop",
+      "error": null,
+      "request_bytes": 10468,
+      "started_at": "2026-12-19T03:39:15Z"
+    }
+  ],
+  "ctx_meta": {
+    "tool_calls": 2,
+    "tool_context_tokens": 629,
+    "trace": [
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/generator.py",
+          "start_line": 3360,
+          "end_line": 3400
+        },
+        "out_chars": 2267
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "withfill_sql|\"interpolate\""
+        },
+        "out_chars": 234
+      }
+    ]
+  },
+  "source": "leap23_arm_e_run",
+  "wall_s": 27.46,
+  "finished_at": "2026-12-19T03:39:21Z"
+}

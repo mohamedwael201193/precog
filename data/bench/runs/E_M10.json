@@ -1,0 +1,355 @@
+{
+  "ok": true,
+  "predictions": [
+    {
+      "id": "C01",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C02",
+      "changes": true,
+      "new_output": "EXCEPTION: ParseError"
+    },
+    {
+      "id": "C03",
+      "changes": true,
+      "new_output": "EXCEPTION: ParseError"
+    },
+    {
+      "id": "C04",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C05",
+      "changes": true,
+      "new_output": "EXCEPTION: ParseError"
+    },
+    {
+      "id": "C06",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C07",
+      "changes": true,
+      "new_output": "EXCEPTION: ParseError"
+    },
+    {
+      "id": "C08",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C09",
+      "changes": true,
+      "new_output": "EXCEPTION: ParseError"
+    },
+    {
+      "id": "C10",
+      "changes": true,
+      "new_output": "EXCEPTION: ParseError"
+    },
+    {
+      "id": "C11",
+      "changes": true,
+      "new_output": "EXCEPTION: ParseError"
+    },
+    {
+      "id": "C12",
+      "changes": true,
+      "new_output": "EXCEPTION: ParseError"
+    },
+    {
+      "id": "C13",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C14",
+      "changes": true,
+      "new_output": "EXCEPTION: ParseError"
+    },
+    {
+      "id": "C15",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C16",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C17",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C18",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C19",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C20",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C21",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C22",
+      "changes": true,
+      "new_output": "EXCEPTION: ParseError"
+    },
+    {
+      "id": "C23",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C24",
+      "changes": false,
+      "new_output": null
+    }
+  ],
+  "receipt": {
+    "prompt_tokens": 21782,
+    "cached_tokens": 16384,
+    "completion_tokens": 5724,
+    "reasoning_tokens": 4815,
+    "label": "E_M10",
+    "rounds": 6,
+    "request_ids": [
+      "req_proxy_mxtvbqf2_3o2s1y",
+      "req_proxy_mxtvbstj_o3kdtj",
+      "req_proxy_mxtvbwc7_ouq28v",
+      "req_proxy_mxtvbygy_jdjpd3",
+      "req_proxy_mxtvc1ce_uud0zo",
+      "req_proxy_mxtvc3g1_k04g8t"
+    ],
+    "request_id": "req_proxy_mxtvc3g1_k04g8t",
+    "total_s": 62.469,
+    "ttft_s": 2.46,
+    "est_cost_usd": 0.003566,
+    "done_seen": true,
+    "http_status": 200,
+    "finish_reason": "stop"
+  },
+  "receipts": [
+    {
+      "label": "E_M10_r0",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M10",
+      "request_id": "req_proxy_mxtvbqf2_3o2s1y",
+      "http_status": 200,
+      "prompt_tokens": 2033,
+      "cached_tokens": 0,
+      "completion_tokens": 152,
+      "reasoning_tokens": 72,
+      "ttfb_s": 1.167,
+      "ttft_s": 2.46,
+      "total_s": 3.159,
+      "est_cost_usd": 0.000279,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 6476,
+      "started_at": "2026-12-19T03:39:21Z"
+    },
+    {
+      "label": "E_M10_r1",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M10",
+      "request_id": "req_proxy_mxtvbstj_o3kdtj",
+      "http_status": 200,
+      "prompt_tokens": 2856,
+      "cached_tokens": 1920,
+      "completion_tokens": 408,
+      "reasoning_tokens": 329,
+      "ttfb_s": 0.905,
+      "ttft_s": 3.576,
+      "total_s": 4.307,
+      "est_cost_usd": 0.000317,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 9557,
+      "started_at": "2026-12-19T03:39:24Z"
+    },
+    {
+      "label": "E_M10_r2",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M10",
+      "request_id": "req_proxy_mxtvbwc7_ouq28v",
+      "http_status": 200,
+      "prompt_tokens": 3028,
+      "cached_tokens": 2816,
+      "completion_tokens": 149,
+      "reasoning_tokens": 0,
+      "ttfb_s": 1.315,
+      "ttft_s": 1.515,
+      "total_s": 2.95,
+      "est_cost_usd": 0.000124,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 10312,
+      "started_at": "2026-12-19T03:39:28Z"
+    },
+    {
+      "label": "E_M10_r3",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M10",
+      "request_id": "req_proxy_mxtvbygy_jdjpd3",
+      "http_status": 200,
+      "prompt_tokens": 4329,
+      "cached_tokens": 2944,
+      "completion_tokens": 240,
+      "reasoning_tokens": 158,
+      "ttfb_s": 1.247,
+      "ttft_s": 3.217,
+      "total_s": 3.651,
+      "est_cost_usd": 0.000288,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 14970,
+      "started_at": "2026-12-19T03:39:31Z"
+    },
+    {
+      "label": "E_M10_r4",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M10",
+      "request_id": "req_proxy_mxtvc1ce_uud0zo",
+      "http_status": 200,
+      "prompt_tokens": 4547,
+      "cached_tokens": 4224,
+      "completion_tokens": 127,
+      "reasoning_tokens": 12,
+      "ttfb_s": 1.172,
+      "ttft_s": 1.428,
+      "total_s": 2.644,
+      "est_cost_usd": 0.000138,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 15867,
+      "started_at": "2026-12-19T03:39:35Z"
+    },
+    {
+      "label": "E_M10_final",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M10",
+      "request_id": "req_proxy_mxtvc3g1_k04g8t",
+      "http_status": 200,
+      "prompt_tokens": 4989,
+      "cached_tokens": 4480,
+      "completion_tokens": 4648,
+      "reasoning_tokens": 4244,
+      "ttfb_s": 1.065,
+      "ttft_s": 43.866,
+      "total_s": 45.758,
+      "est_cost_usd": 0.00242,
+      "done_seen": true,
+      "finish_reason": "stop",
+      "error": null,
+      "request_bytes": 18032,
+      "started_at": "2026-12-19T03:39:38Z"
+    }
+  ],
+  "ctx_meta": {
+    "tool_calls": 8,
+    "tool_context_tokens": 2060,
+    "trace": [
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/parser.py",
+          "start_line": 5270,
+          "end_line": 5330
+        },
+        "out_chars": 2686
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "def _parse_function\\b"
+        },
+        "out_chars": 172
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "def _parse_csv"
+        },
+        "out_chars": 57
+      },
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/parser.py",
+          "start_line": 7920,
+          "end_line": 8000
+        },
+        "out_chars": 3308
+      },
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/parser.py",
+          "start_line": 9761,
+          "end_line": 9775
+        },
+        "out_chars": 654
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "withtablehint"
+        },
+        "out_chars": 111
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "_parse_table_hints|tablehints"
+        },
+        "out_chars": 254
+      },
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/generator.py",
+          "start_line": 2585,
+          "end_line": 2600
+        },
+        "out_chars": 947
+      }
+    ]
+  },
+  "source": "leap23_arm_e_run",
+  "wall_s": 62.53,
+  "finished_at": "2026-12-19T03:40:23Z"
+}

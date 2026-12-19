@@ -1,0 +1,373 @@
+{
+  "ok": true,
+  "predictions": [
+    {
+      "id": "C01",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C02",
+      "changes": true,
+      "new_output": "WITH RECURSIVE search_graph(id, link, data, depth) AS (SELECT g.id, g.link, g.data, 1 FROM graph AS g UNION ALL SELECT g.id, g.link, g.data, sg.depth + 1 FROM graph AS g, search_graph AS sg WHERE g.id = sg.link) SEARCH CYCLE FIRST BY id SET is_cycle TO 'Y' DEFAULT 'N' USING path SELECT * FROM search_graph"
+    },
+    {
+      "id": "C03",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C04",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C05",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C06",
+      "changes": true,
+      "new_output": "WITH dup_hiredate(eid, emp_last, mgr_id, reportLevel, hire_date, job_id) AS (SELECT employee_id, last_name, manager_id, 0 AS reportLevel, hire_date, job_id FROM employees WHERE manager_id IS NULL UNION ALL SELECT e.employee_id, e.last_name, e.manager_id, r.reportLevel + 1 AS reportLevel, e.hire_date, e.job_id FROM dup_hiredate r, employees e WHERE r.eid = e.manager_id) SEARCH CYCLE FIRST BY hire_date SET is_cycle TO 'Y' DEFAULT 'N' SELECT LPAD(' ', 2 * reportLevel) || emp_last AS emp_name, eid, mgr_id, hire_date, job_id, is_cycle FROM dup_hiredate"
+    },
+    {
+      "id": "C07",
+      "changes": true,
+      "new_output": "WITH RECURSIVE search_tree(id, link, data) AS (SELECT t.id, t.link, t.data FROM tree AS t UNION ALL SELECT t.id, t.link, t.data FROM tree AS t, search_tree AS st WHERE t.id = st.link) DEPTH id SET ordercol SELECT * FROM search_tree ORDER BY ordercol"
+    },
+    {
+      "id": "C08",
+      "changes": true,
+      "new_output": "WITH RECURSIVE search_graph(id, link, data, depth) AS (SELECT g.id, g.link, g.data, 1 FROM graph AS g UNION ALL SELECT g.id, g.link, g.data, sg.depth + 1 FROM graph AS g, search_graph AS sg WHERE g.id = sg.link) DEPTH id SET ordercol SEARCH CYCLE FIRST BY id SET is_cycle USING path SELECT * FROM search_graph ORDER BY ordercol"
+    },
+    {
+      "id": "C09",
+      "changes": true,
+      "new_output": "WITH dup_hiredate(eid, emp_last, mgr_id, reportLevel, hire_date, job_id) AS (SELECT employee_id, last_name, manager_id, 0 AS reportLevel, hire_date, job_id FROM employees WHERE manager_id IS NULL UNION ALL SELECT e.employee_id, e.last_name, e.manager_id, r.reportLevel + 1 AS reportLevel, e.hire_date, e.job_id FROM dup_hiredate r, employees e WHERE r.eid = e.manager_id) DEPTH hire_date SET order1 SEARCH CYCLE FIRST BY hire_date SET is_cycle TO 'Y' DEFAULT 'N' SELECT LPAD(' ', 2 * reportLevel) || emp_last AS emp_name, eid, mgr_id, hire_date, job_id, is_cycle FROM dup_hiredate ORDER BY order1"
+    },
+    {
+      "id": "C10",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C11",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C12",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C13",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C14",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C15",
+      "changes": true,
+      "new_output": "WITH RECURSIVE search_tree(id, link, data) AS (SELECT t.id, t.link, t.data FROM tree AS t UNION ALL SELECT t.id, t.link, t.data FROM tree AS t, search_tree AS st WHERE t.id = st.link) BREADTH id SET ordercol SELECT * FROM search_tree ORDER BY ordercol"
+    },
+    {
+      "id": "C16",
+      "changes": true,
+      "new_output": "WITH dup_hiredate(eid, emp_last, mgr_id, reportLevel, hire_date, job_id) AS (SELECT employee_id, last_name, manager_id, 0 AS reportLevel, hire_date, job_id FROM employees WHERE manager_id IS NULL UNION ALL SELECT e.employee_id, e.last_name, e.manager_id, r.reportLevel + 1 AS reportLevel, e.hire_date, e.job_id FROM dup_hiredate r, employees e WHERE r.eid = e.manager_id) DEPTH hire_date SET order1 SELECT LPAD(' ', 2 * reportLevel) || emp_last AS emp_name, eid, mgr_id, hire_date, job_id FROM dup_hiredate ORDER BY order1"
+    },
+    {
+      "id": "C17",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C18",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C19",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C20",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C21",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C22",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C23",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C24",
+      "changes": true,
+      "new_output": "WITH RECURSIVE search_graph(id, link, data, depth) AS (SELECT g.id, g.link, g.data, 1 FROM graph AS g UNION ALL SELECT g.id, g.link, g.data, sg.depth + 1 FROM graph AS g, search_graph AS sg WHERE g.id = sg.link) SEARCH CYCLE FIRST BY id SET is_cycle USING path SELECT * FROM search_graph"
+    }
+  ],
+  "receipt": {
+    "prompt_tokens": 40111,
+    "cached_tokens": 32640,
+    "completion_tokens": 6205,
+    "reasoning_tokens": 4440,
+    "label": "E_M07",
+    "rounds": 7,
+    "request_ids": [
+      "req_proxy_mxtv9sjl_8zg250",
+      "req_proxy_mxtv9uej_pioutm",
+      "req_proxy_mxtv9xwp_t418dd",
+      "req_proxy_mxtvad0l_egyios",
+      "req_proxy_mxtvaia6_g3bof4",
+      "req_proxy_mxtvaleb_pss8fu",
+      "req_proxy_mxtvanzv_jfhr51"
+    ],
+    "request_id": "req_proxy_mxtvanzv_jfhr51",
+    "total_s": 63.189,
+    "ttft_s": 1.413,
+    "est_cost_usd": 0.004177,
+    "done_seen": true,
+    "http_status": 200,
+    "finish_reason": "stop"
+  },
+  "receipts": [
+    {
+      "label": "E_M07_r0",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M07",
+      "request_id": "req_proxy_mxtv9sjl_8zg250",
+      "http_status": 200,
+      "prompt_tokens": 3740,
+      "cached_tokens": 0,
+      "completion_tokens": 131,
+      "reasoning_tokens": 11,
+      "ttfb_s": 1.208,
+      "ttft_s": 1.413,
+      "total_s": 2.509,
+      "est_cost_usd": 0.00044,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 12078,
+      "started_at": "2026-12-19T03:37:50Z"
+    },
+    {
+      "label": "E_M07_r1",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M07",
+      "request_id": "req_proxy_mxtv9uej_pioutm",
+      "http_status": 200,
+      "prompt_tokens": 4861,
+      "cached_tokens": 3712,
+      "completion_tokens": 259,
+      "reasoning_tokens": 179,
+      "ttfb_s": 1.302,
+      "ttft_s": 3.726,
+      "total_s": 4.624,
+      "est_cost_usd": 0.000282,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 16221,
+      "started_at": "2026-12-19T03:37:53Z"
+    },
+    {
+      "label": "E_M07_r2",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M07",
+      "request_id": "req_proxy_mxtv9xwp_t418dd",
+      "http_status": 200,
+      "prompt_tokens": 5408,
+      "cached_tokens": 4736,
+      "completion_tokens": 2305,
+      "reasoning_tokens": 2234,
+      "ttfb_s": 1.217,
+      "ttft_s": 18.919,
+      "total_s": 19.55,
+      "est_cost_usd": 0.001267,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 18210,
+      "started_at": "2026-12-19T03:37:57Z"
+    },
+    {
+      "label": "E_M07_r3",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M07",
+      "request_id": "req_proxy_mxtvad0l_egyios",
+      "http_status": 200,
+      "prompt_tokens": 5950,
+      "cached_tokens": 5376,
+      "completion_tokens": 349,
+      "reasoning_tokens": 269,
+      "ttfb_s": 2.587,
+      "ttft_s": 5.663,
+      "total_s": 6.624,
+      "est_cost_usd": 0.000286,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 19825,
+      "started_at": "2026-12-19T03:38:17Z"
+    },
+    {
+      "label": "E_M07_r4",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M07",
+      "request_id": "req_proxy_mxtvaia6_g3bof4",
+      "http_status": 200,
+      "prompt_tokens": 6456,
+      "cached_tokens": 5888,
+      "completion_tokens": 235,
+      "reasoning_tokens": 164,
+      "ttfb_s": 1.689,
+      "ttft_s": 2.967,
+      "total_s": 4.055,
+      "est_cost_usd": 0.000233,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 21758,
+      "started_at": "2026-12-19T03:38:24Z"
+    },
+    {
+      "label": "E_M07_r5",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M07",
+      "request_id": "req_proxy_mxtvaleb_pss8fu",
+      "http_status": 200,
+      "prompt_tokens": 6606,
+      "cached_tokens": 6400,
+      "completion_tokens": 80,
+      "reasoning_tokens": 0,
+      "ttfb_s": 2.079,
+      "ttft_s": 2.823,
+      "total_s": 3.474,
+      "est_cost_usd": 0.000125,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 22328,
+      "started_at": "2026-12-19T03:38:28Z"
+    },
+    {
+      "label": "E_M07_r6",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M07",
+      "request_id": "req_proxy_mxtvanzv_jfhr51",
+      "http_status": 200,
+      "prompt_tokens": 7090,
+      "cached_tokens": 6528,
+      "completion_tokens": 2846,
+      "reasoning_tokens": 1583,
+      "ttfb_s": 1.022,
+      "ttft_s": 14.599,
+      "total_s": 22.353,
+      "est_cost_usd": 0.001544,
+      "done_seen": true,
+      "finish_reason": "stop",
+      "error": null,
+      "request_bytes": 24064,
+      "started_at": "2026-12-19T03:38:31Z"
+    }
+  ],
+  "ctx_meta": {
+    "tool_calls": 7,
+    "tool_context_tokens": 2356,
+    "trace": [
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/generator.py",
+          "start_line": 6740,
+          "end_line": 6800
+        },
+        "out_chars": 3071
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "recursivewithsearch_sql|RecursiveWithSearch"
+        },
+        "out_chars": 343
+      },
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/parser.py",
+          "start_line": 4540,
+          "end_line": 4575
+        },
+        "out_chars": 1611
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "CYCLE|RECURSIVE_CTE_SEARCH_KIND",
+          "max_results": 30
+        },
+        "out_chars": 1219
+      },
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/parser.py",
+          "start_line": 4580,
+          "end_line": 4620
+        },
+        "out_chars": 1560
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "def with_sql|search = self.sql|cycle = self.sql",
+          "max_results": 20
+        },
+        "out_chars": 225
+      },
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/generator.py",
+          "start_line": 1645,
+          "end_line": 1675
+        },
+        "out_chars": 1336
+      }
+    ]
+  },
+  "source": "leap23_arm_e_run",
+  "wall_s": 63.28,
+  "finished_at": "2026-12-19T03:38:54Z"
+}

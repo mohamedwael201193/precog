@@ -1,0 +1,358 @@
+{
+  "ok": true,
+  "predictions": [
+    {
+      "id": "C01",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C02",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C03",
+      "changes": true,
+      "new_output": "EXCEPTION: AttributeError"
+    },
+    {
+      "id": "C04",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C05",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C06",
+      "changes": true,
+      "new_output": "EXCEPTION: AttributeError"
+    },
+    {
+      "id": "C07",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C08",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C09",
+      "changes": true,
+      "new_output": "EXCEPTION: AttributeError"
+    },
+    {
+      "id": "C10",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C11",
+      "changes": true,
+      "new_output": "EXCEPTION: AttributeError"
+    },
+    {
+      "id": "C12",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C13",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C14",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C15",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C16",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C17",
+      "changes": true,
+      "new_output": "EXCEPTION: AttributeError"
+    },
+    {
+      "id": "C18",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C19",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C20",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C21",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C22",
+      "changes": true,
+      "new_output": "EXCEPTION: AttributeError"
+    },
+    {
+      "id": "C23",
+      "changes": true,
+      "new_output": "EXCEPTION: AttributeError"
+    },
+    {
+      "id": "C24",
+      "changes": true,
+      "new_output": "EXCEPTION: AttributeError"
+    }
+  ],
+  "receipt": {
+    "prompt_tokens": 26814,
+    "cached_tokens": 20480,
+    "completion_tokens": 5293,
+    "reasoning_tokens": 4303,
+    "label": "E_M01",
+    "rounds": 6,
+    "request_ids": [
+      "req_proxy_mxtv7olo_f3jhhj",
+      "req_proxy_mxtv7tqc_hu5adf",
+      "req_proxy_mxtv86pb_bn8n5f",
+      "req_proxy_mxtv8a93_3lvwa9",
+      "req_proxy_mxtv8bxc_7djwms",
+      "req_proxy_mxtv8ln1_5aaoim"
+    ],
+    "request_id": "req_proxy_mxtv8ln1_5aaoim",
+    "total_s": 66.723,
+    "ttft_s": 4.463,
+    "est_cost_usd": 0.003486,
+    "done_seen": true,
+    "http_status": 200,
+    "finish_reason": "stop"
+  },
+  "receipts": [
+    {
+      "label": "E_M01_r0",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M01",
+      "request_id": "req_proxy_mxtv7olo_f3jhhj",
+      "http_status": 200,
+      "prompt_tokens": 1904,
+      "cached_tokens": 0,
+      "completion_tokens": 392,
+      "reasoning_tokens": 253,
+      "ttfb_s": 1.349,
+      "ttft_s": 4.463,
+      "total_s": 6.533,
+      "est_cost_usd": 0.000386,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 5606,
+      "started_at": "2026-12-19T03:36:12Z"
+    },
+    {
+      "label": "E_M01_r1",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M01",
+      "request_id": "req_proxy_mxtv7tqc_hu5adf",
+      "http_status": 200,
+      "prompt_tokens": 3353,
+      "cached_tokens": 1792,
+      "completion_tokens": 1489,
+      "reasoning_tokens": 1344,
+      "ttfb_s": 1.37,
+      "ttft_s": 14.985,
+      "total_s": 16.887,
+      "est_cost_usd": 0.000919,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 10353,
+      "started_at": "2026-12-19T03:36:19Z"
+    },
+    {
+      "label": "E_M01_r2",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M01",
+      "request_id": "req_proxy_mxtv86pb_bn8n5f",
+      "http_status": 200,
+      "prompt_tokens": 4769,
+      "cached_tokens": 3328,
+      "completion_tokens": 271,
+      "reasoning_tokens": 156,
+      "ttfb_s": 0.996,
+      "ttft_s": 3.068,
+      "total_s": 4.533,
+      "est_cost_usd": 0.000313,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 15306,
+      "started_at": "2026-12-19T03:36:35Z"
+    },
+    {
+      "label": "E_M01_r3",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M01",
+      "request_id": "req_proxy_mxtv8a93_3lvwa9",
+      "http_status": 200,
+      "prompt_tokens": 5168,
+      "cached_tokens": 4736,
+      "completion_tokens": 82,
+      "reasoning_tokens": 0,
+      "ttfb_s": 1.082,
+      "ttft_s": 1.218,
+      "total_s": 1.96,
+      "est_cost_usd": 0.000132,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 16676,
+      "started_at": "2026-12-19T03:36:40Z"
+    },
+    {
+      "label": "E_M01_r4",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M01",
+      "request_id": "req_proxy_mxtv8bxc_7djwms",
+      "http_status": 200,
+      "prompt_tokens": 5554,
+      "cached_tokens": 5120,
+      "completion_tokens": 1002,
+      "reasoning_tokens": 885,
+      "ttfb_s": 1.329,
+      "ttft_s": 11.335,
+      "total_s": 12.682,
+      "est_cost_usd": 0.000596,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 17930,
+      "started_at": "2026-12-19T03:36:42Z"
+    },
+    {
+      "label": "E_M01_final",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M01",
+      "request_id": "req_proxy_mxtv8ln1_5aaoim",
+      "http_status": 200,
+      "prompt_tokens": 6066,
+      "cached_tokens": 5504,
+      "completion_tokens": 2057,
+      "reasoning_tokens": 1665,
+      "ttfb_s": 1.22,
+      "ttft_s": 22.291,
+      "total_s": 24.128,
+      "est_cost_usd": 0.00114,
+      "done_seen": true,
+      "finish_reason": "stop",
+      "error": null,
+      "request_bytes": 20140,
+      "started_at": "2026-12-19T03:36:55Z"
+    }
+  ],
+  "ctx_meta": {
+    "tool_calls": 8,
+    "tool_context_tokens": 2742,
+    "trace": [
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/generator.py",
+          "start_line": 5795,
+          "end_line": 5835
+        },
+        "out_chars": 1684
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "lastday_sql|LAST_DAY|EOMONTH",
+          "max_results": 60
+        },
+        "out_chars": 2353
+      },
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/generators/duckdb.py",
+          "start_line": 160,
+          "end_line": 230
+        },
+        "out_chars": 3083
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "def unsupported|def warn|unsupported_messages|raise UnsupportedError",
+          "max_results": 30
+        },
+        "out_chars": 1095
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "max_results": 20,
+          "pattern": "_build_eomonth"
+        },
+        "out_chars": 149
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "max_results": 20,
+          "pattern": "class LastDay|LastDay\\("
+        },
+        "out_chars": 642
+      },
+      {
+        "tool": "read_file",
+        "args": {
+          "end_line": 195,
+          "path": "sqlglot/parsers/tsql.py",
+          "start_line": 170
+        },
+        "out_chars": 892
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "max_results": 40,
+          "pattern": "last_day|lastday"
+        },
+        "out_chars": 1007
+      }
+    ]
+  },
+  "source": "leap23_arm_e_run",
+  "wall_s": 66.85,
+  "finished_at": "2026-12-19T03:37:19Z"
+}

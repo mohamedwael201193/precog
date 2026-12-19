@@ -1,0 +1,383 @@
+{
+  "ok": true,
+  "predictions": [
+    {
+      "id": "C01",
+      "changes": true,
+      "new_output": "SELECT e'atb'"
+    },
+    {
+      "id": "C02",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C03",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C04",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C05",
+      "changes": true,
+      "new_output": "SELECT e'\\n'"
+    },
+    {
+      "id": "C06",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C07",
+      "changes": true,
+      "new_output": "SELECT e't'"
+    },
+    {
+      "id": "C08",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C09",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C10",
+      "changes": true,
+      "new_output": "SELECT e't'"
+    },
+    {
+      "id": "C11",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C12",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C13",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C14",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C15",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C16",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C17",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C18",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C19",
+      "changes": true,
+      "new_output": "SELECT e'Hello\\nworld'"
+    },
+    {
+      "id": "C20",
+      "changes": true,
+      "new_output": "varPop(x)"
+    },
+    {
+      "id": "C21",
+      "changes": true,
+      "new_output": "SELECT 'atb'"
+    },
+    {
+      "id": "C22",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C23",
+      "changes": false,
+      "new_output": null
+    },
+    {
+      "id": "C24",
+      "changes": true,
+      "new_output": "SELECT e'n'"
+    }
+  ],
+  "receipt": {
+    "prompt_tokens": 27160,
+    "cached_tokens": 14720,
+    "completion_tokens": 3878,
+    "reasoning_tokens": 2916,
+    "label": "E_M03",
+    "rounds": 7,
+    "request_ids": [
+      "req_proxy_mxtv7om2_w65dmv",
+      "req_proxy_mxtv7qt7_augrgd",
+      "req_proxy_mxtv7sv3_hppjqi",
+      "req_proxy_mxtv7vh4_5b1adb",
+      "req_proxy_mxtv82ls_zil70l",
+      "req_proxy_mxtv8ad8_9bsi8o",
+      "req_proxy_mxtv8csi_9776r5"
+    ],
+    "request_id": "req_proxy_mxtv8csi_9776r5",
+    "total_s": 61.087,
+    "ttft_s": 1.839,
+    "est_cost_usd": 0.003331,
+    "done_seen": true,
+    "http_status": 200,
+    "finish_reason": "stop"
+  },
+  "receipts": [
+    {
+      "label": "E_M03_r0",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M03",
+      "request_id": "req_proxy_mxtv7om2_w65dmv",
+      "http_status": 200,
+      "prompt_tokens": 1697,
+      "cached_tokens": 0,
+      "completion_tokens": 146,
+      "reasoning_tokens": 64,
+      "ttfb_s": 0.599,
+      "ttft_s": 1.839,
+      "total_s": 2.534,
+      "est_cost_usd": 0.000243,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 5038,
+      "started_at": "2026-12-19T03:36:12Z"
+    },
+    {
+      "label": "E_M03_r1",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M03",
+      "request_id": "req_proxy_mxtv7qt7_augrgd",
+      "http_status": 200,
+      "prompt_tokens": 2491,
+      "cached_tokens": 1664,
+      "completion_tokens": 191,
+      "reasoning_tokens": 116,
+      "ttfb_s": 0.735,
+      "ttft_s": 1.916,
+      "total_s": 2.783,
+      "est_cost_usd": 0.000195,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 7751,
+      "started_at": "2026-12-19T03:36:15Z"
+    },
+    {
+      "label": "E_M03_r2",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M03",
+      "request_id": "req_proxy_mxtv7sv3_hppjqi",
+      "http_status": 200,
+      "prompt_tokens": 3004,
+      "cached_tokens": 2432,
+      "completion_tokens": 191,
+      "reasoning_tokens": 113,
+      "ttfb_s": 0.568,
+      "ttft_s": 2.383,
+      "total_s": 3.371,
+      "est_cost_usd": 0.000177,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 9219,
+      "started_at": "2026-12-19T03:36:18Z"
+    },
+    {
+      "label": "E_M03_r3",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M03",
+      "request_id": "req_proxy_mxtv7vh4_5b1adb",
+      "http_status": 200,
+      "prompt_tokens": 3612,
+      "cached_tokens": 2944,
+      "completion_tokens": 569,
+      "reasoning_tokens": 505,
+      "ttfb_s": 0.595,
+      "ttft_s": 8.475,
+      "total_s": 9.209,
+      "est_cost_usd": 0.000381,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 11226,
+      "started_at": "2026-12-19T03:36:21Z"
+    },
+    {
+      "label": "E_M03_r4",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M03",
+      "request_id": "req_proxy_mxtv82ls_zil70l",
+      "http_status": 200,
+      "prompt_tokens": 4163,
+      "cached_tokens": 3584,
+      "completion_tokens": 759,
+      "reasoning_tokens": 535,
+      "ttfb_s": 0.704,
+      "ttft_s": 7.511,
+      "total_s": 9.827,
+      "est_cost_usd": 0.000473,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 12823,
+      "started_at": "2026-12-19T03:36:30Z"
+    },
+    {
+      "label": "E_M03_r5",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M03",
+      "request_id": "req_proxy_mxtv8ad8_9bsi8o",
+      "http_status": 200,
+      "prompt_tokens": 5461,
+      "cached_tokens": 4096,
+      "completion_tokens": 229,
+      "reasoning_tokens": 167,
+      "ttfb_s": 0.844,
+      "ttft_s": 2.907,
+      "total_s": 3.32,
+      "est_cost_usd": 0.000292,
+      "done_seen": true,
+      "finish_reason": "tool_calls",
+      "error": null,
+      "request_bytes": 16778,
+      "started_at": "2026-12-19T03:36:40Z"
+    },
+    {
+      "label": "E_M03_final",
+      "attempt": 1,
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "low",
+      "session_id": "precog-E-M03",
+      "request_id": "req_proxy_mxtv8csi_9776r5",
+      "http_status": 200,
+      "prompt_tokens": 6732,
+      "cached_tokens": 0,
+      "completion_tokens": 1793,
+      "reasoning_tokens": 1416,
+      "ttfb_s": 0.792,
+      "ttft_s": 23.843,
+      "total_s": 30.043,
+      "est_cost_usd": 0.00157,
+      "done_seen": true,
+      "finish_reason": "stop",
+      "error": null,
+      "request_bytes": 20891,
+      "started_at": "2026-12-19T03:36:43Z"
+    }
+  ],
+  "ctx_meta": {
+    "tool_calls": 8,
+    "tool_context_tokens": 3059,
+    "trace": [
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/dialects/dialect.py",
+          "start_line": 360,
+          "end_line": 405
+        },
+        "out_chars": 2310
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "(STRING_ESCAPES|BYTE_STRING_ESCAPES)\\s*=",
+          "max_results": 80
+        },
+        "out_chars": 1062
+      },
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/tokens.py",
+          "start_line": 95,
+          "end_line": 120
+        },
+        "out_chars": 1648
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "UNESCAPED_SEQUENCES",
+          "max_results": 60
+        },
+        "out_chars": 1204
+      },
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/dialects/dialect.py",
+          "start_line": 80,
+          "end_line": 105
+        },
+        "out_chars": 694
+      },
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/dialects/postgres.py",
+          "start_line": 90,
+          "end_line": 120
+        },
+        "out_chars": 1198
+      },
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "sqlglot/dialects/duckdb.py",
+          "start_line": 130,
+          "end_line": 150
+        },
+        "out_chars": 916
+      },
+      {
+        "tool": "grep_repo",
+        "args": {
+          "pattern": "STRING_ESCAPES",
+          "max_results": 40
+        },
+        "out_chars": 3129
+      }
+    ]
+  },
+  "source": "leap23_arm_e_run",
+  "wall_s": 61.33,
+  "finished_at": "2026-12-19T03:37:13Z"
+}

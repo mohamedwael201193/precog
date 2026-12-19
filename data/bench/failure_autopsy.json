@@ -1,0 +1,402 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-19T03:58:27Z",
+  "cases": {
+    "M13": {
+      "case_id": "M13",
+      "file": "sqlglot/expressions/temporal.py",
+      "line": 186,
+      "function": "__init__",
+      "diff": "--- a/sqlglot/expressions/temporal.py\n+++ b/sqlglot/expressions/temporal.py\n@@ -183,7 +183,7 @@\n \n         unit = args.get(\"unit\")\n         if isinstance(unit, TimeUnit.VAR_LIKE) and not (\n-            isinstance(unit, Column) and len(unit.parts) != 1\n+            isinstance(unit, Column) and len(unit.parts) == 1\n         ):\n             unit_name = unit.name.upper()\n             if unabbreviate and unit_name in TimeUnit.UNABBREVIATED_UNIT_NAME:",
+      "n_candidates": 24,
+      "n_flips": 9,
+      "n_deep_flips": 8,
+      "arms": {
+        "A": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 9,
+          "tn": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_hits": 0,
+          "exact_total": 9,
+          "receipt": {
+            "request_id": "req_proxy_mxtjiw2k_kvnp1p",
+            "prompt_tokens": 866353,
+            "cached_tokens": 866304,
+            "completion_tokens": 1334,
+            "total_s": 20.054,
+            "est_cost_usd": 0.009335
+          },
+          "false_negatives": [
+            {
+              "id": "C01",
+              "deep": true,
+              "sql": "SELECT LAST_DAY_OF_MONTH(CAST('2008-11-25' AS DATE))",
+              "src": "presto",
+              "dst": "exasol",
+              "current_output": "SELECT CAST(ADD_DAYS(ADD_MONTHS(DATE_TRUNC('MONTH', DATE '2008-11-25'), 1), -1) AS DATE)",
+              "true_new_output": "SELECT CAST(ADD_DAYS(ADD_MONTHS(DATE_TRUNC(\"month\", DATE '2008-11-25'), 1), -1) AS DATE)",
+              "true_is_exception": false
+            },
+            {
+              "id": "C02",
+              "deep": true,
+              "sql": "DATE_TRUNC(CAST('2024-05-15' AS DATE), WEEK)",
+              "src": "bigquery",
+              "dst": "teradata",
+              "current_output": "TRUNC(CAST('2024-05-15' AS DATE), 'DAY')",
+              "true_new_output": "TRUNC(CAST('2024-05-15' AS DATE), WEEK)",
+              "true_is_exception": false
+            },
+            {
+              "id": "C03",
+              "deep": true,
+              "sql": "EOMONTH(GETDATE())",
+              "src": "tsql",
+              "dst": "postgres",
+              "current_output": "CAST(DATE_TRUNC('MONTH', CAST(CURRENT_TIMESTAMP AS DATE)) + INTERVAL '1 MONTH' - INTERVAL '1 DAY' AS DATE)",
+              "true_new_output": "CAST(DATE_TRUNC(month, CAST(CURRENT_TIMESTAMP AS DATE)) + INTERVAL '1 MONTH' - INTERVAL '1 DAY' AS DATE)",
+              "true_is_exception": false
+            },
+            {
+              "id": "C07",
+              "deep": true,
+              "sql": "DATE_TRUNC(CAST('2024-05-15' AS DATE), QUARTER)",
+              "src": "bigquery",
+              "dst": "teradata",
+              "current_output": "TRUNC(CAST('2024-05-15' AS DATE), 'Q')",
+              "true_new_output": "TRUNC(CAST('2024-05-15' AS DATE), QUARTER)",
+              "true_is_exception": false
+            },
+            {
+              "id": "C08",
+              "deep": true,
+              "sql": "SELECT LAST_DAY(CAST('2008-11-25' AS DATE))",
+              "src": "spark",
+              "dst": "exasol",
+              "current_output": "SELECT CAST(ADD_DAYS(ADD_MONTHS(DATE_TRUNC('MONTH', DATE '2008-11-25'), 1), -1) AS DATE)",
+              "true_new_output": "SELECT CAST(ADD_DAYS(ADD_MONTHS(DATE_TRUNC(\"month\", DATE '2008-11-25'), 1), -1) AS DATE)",
+              "true_is_exception": false
+            },
+            {
+              "id": "C15",
+              "deep": true,
+              "sql": "DATE_TRUNC(CAST('2024-05-15' AS DATE), DAY)",
+              "src": "bigquery",
+              "dst": "teradata",
+              "current_output": "TRUNC(CAST('2024-05-15' AS DATE), 'DD')",
+              "true_new_output": "TRUNC(CAST('2024-05-15' AS DATE), DAY)",
+              "true_is_exception": false
+            },
+            {
+              "id": "C19",
+              "deep": false,
+              "sql": "SELECT LAST_DAY(CAST('2008-11-25' AS DATE), MONTH)",
+              "src": "snowflake",
+              "dst": "exasol",
+              "current_output": "SELECT CAST(ADD_DAYS(ADD_MONTHS(DATE_TRUNC('MONTH', DATE '2008-11-25'), 1), -1) AS DATE)",
+              "true_new_output": "SELECT CAST(ADD_DAYS(ADD_MONTHS(DATE_TRUNC(\"month\", DATE '2008-11-25'), 1), -1) AS DATE)",
+              "true_is_exception": false
+            },
+            {
+              "id": "C20",
+              "deep": true,
+              "sql": "EOMONTH(GETDATE(), -1)",
+              "src": "tsql",
+              "dst": "postgres",
+              "current_output": "CAST(DATE_TRUNC('MONTH', CAST(CURRENT_TIMESTAMP AS DATE) + INTERVAL '-1 MONTH') + INTERVAL '1 MONTH' - INTERVAL '1 DAY' AS DATE)",
+              "true_new_output": "CAST(DATE_TRUNC(month, CAST(CURRENT_TIMESTAMP AS DATE) + INTERVAL '-1 MONTH') + INTERVAL '1 MONTH' - INTERVAL '1 DAY' AS DATE)",
+              "true_is_exception": false
+            },
+            {
+              "id": "C24",
+              "deep": true,
+              "sql": "SELECT LAST_DAY('2008-11-25')",
+              "src": "databricks",
+              "dst": "exasol",
+              "current_output": "SELECT CAST(ADD_DAYS(ADD_MONTHS(DATE_TRUNC('MONTH', DATE '2008-11-25'), 1), -1) AS DATE)",
+              "true_new_output": "SELECT CAST(ADD_DAYS(ADD_MONTHS(DATE_TRUNC(\"month\", DATE '2008-11-25'), 1), -1) AS DATE)",
+              "true_is_exception": false
+            }
+          ],
+          "false_positives": [],
+          "inexact_true_positives": []
+        },
+        "D": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 7,
+          "tn": 15,
+          "precision": 1.0,
+          "recall": 0.2222,
+          "f1": 0.3636,
+          "exact_hits": 2,
+          "exact_total": 9,
+          "receipt": {
+            "request_id": "req_proxy_mxtjwhml_lc8ynz",
+            "prompt_tokens": 122062,
+            "cached_tokens": 0,
+            "completion_tokens": 16224,
+            "total_s": 247.229,
+            "est_cost_usd": 0.020318
+          },
+          "false_negatives": null,
+          "false_positives": null,
+          "inexact_true_positives": null
+        },
+        "E": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 7,
+          "tn": 15,
+          "precision": 1.0,
+          "recall": 0.2222,
+          "f1": 0.3636,
+          "exact_hits": 2,
+          "exact_total": 9,
+          "receipt": {
+            "request_id": "req_proxy_mxtns99d_g3kjy0",
+            "prompt_tokens": 40492,
+            "cached_tokens": 16512,
+            "completion_tokens": 13942,
+            "total_s": 201.842,
+            "est_cost_usd": 0.009534
+          },
+          "false_negatives": null,
+          "false_positives": null,
+          "inexact_true_positives": null
+        },
+        "blind": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 9,
+          "tn": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_hits": 0,
+          "exact_total": 9,
+          "receipt": {
+            "request_id": "req_proxy_mxtkgq3z_ad7u9s",
+            "prompt_tokens": 1925,
+            "cached_tokens": 0,
+            "completion_tokens": 25071,
+            "total_s": 277.446,
+            "est_cost_usd": 0.012728
+          },
+          "false_negatives": null,
+          "false_positives": null,
+          "inexact_true_positives": null
+        }
+      },
+      "backtrace_verdict": null,
+      "backtrace_summary": {}
+    },
+    "M10": {
+      "case_id": "M10",
+      "file": "sqlglot/parser.py",
+      "line": 5306,
+      "function": "_parse_table_hints",
+      "diff": "--- a/sqlglot/parser.py\n+++ b/sqlglot/parser.py\n@@ -5303,7 +5303,7 @@\n                 self.expression(\n                     exp.WithTableHint(\n                         expressions=self._parse_csv(\n-                            lambda: self._parse_function() or self._parse_var(any_token=True)\n+                            lambda: self._parse_function() and self._parse_var(any_token=True)\n                         )\n                     )\n                 )",
+      "n_candidates": 24,
+      "n_flips": 10,
+      "n_deep_flips": 7,
+      "arms": {
+        "A": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_hits": 0,
+          "exact_total": 10,
+          "receipt": {
+            "request_id": "req_proxy_mxtj7cfl_uf2zd1",
+            "prompt_tokens": 866011,
+            "cached_tokens": 81792,
+            "completion_tokens": 6125,
+            "total_s": 124.786,
+            "est_cost_usd": 0.082302
+          },
+          "false_negatives": [],
+          "false_positives": [],
+          "inexact_true_positives": [
+            {
+              "id": "C02",
+              "deep": false,
+              "sql": "MERGE INTO mytable WITH (HOLDLOCK) AS T USING mytable_merge AS S ON (T.user_id = S.user_id) WHEN NOT MATCHED THEN INSERT (c1, c2) VALUES (S.c1, S.c2)",
+              "src": "tsql",
+              "dst": "tsql",
+              "current_output": "MERGE INTO mytable WITH (HOLDLOCK) AS T USING mytable_merge AS S ON (T.user_id = S.user_id) WHEN NOT MATCHED THEN INSERT (c1, c2) VALUES (S.c1, S.c2)",
+              "true_new_output": "EXCEPTION: ParseError: Required keyword: 'expressions' missing for <class 'sqlglot.expressions.query.WithTableHint'>. Line 1, Col: 33.\n  MERGE ",
+              "pred_new_output": "EXCEPTION: ParseError"
+            },
+            {
+              "id": "C03",
+              "deep": true,
+              "sql": "SELECT x FROM a WITH (NOLOCK)",
+              "src": "tsql",
+              "dst": "",
+              "current_output": "SELECT x FROM a WITH (NOLOCK)",
+              "true_new_output": "EXCEPTION: ParseError: Required keyword: 'expressions' missing for <class 'sqlglot.expressions.query.WithTableHint'>. Line 1, Col: 28.\n  SELECT",
+              "pred_new_output": "EXCEPTION: ParseError"
+            },
+            {
+              "id": "C05",
+              "deep": true,
+              "sql": "SELECT x FROM start WITH (NOLOCK)",
+              "src": "tsql",
+              "dst": "tsql",
+              "current_output": "SELECT x FROM start WITH (NOLOCK)",
+              "true_new_output": "EXCEPTION: ParseError: Required keyword: 'expressions' missing for <class 'sqlglot.expressions.query.WithTableHint'>. Line 1, Col: 32.\n  SELECT",
+              "pred_new_output": "EXCEPTION: ParseError"
+            },
+            {
+              "id": "C07",
+              "deep": true,
+              "sql": "SELECT * FROM t AS start WITH (NOLOCK)",
+              "src": "tsql",
+              "dst": "tsql",
+              "current_output": "SELECT * FROM t AS start WITH (NOLOCK)",
+              "true_new_output": "EXCEPTION: ParseError: Required keyword: 'expressions' missing for <class 'sqlglot.expressions.query.WithTableHint'>. Line 1, Col: 37.\n  SELECT",
+              "pred_new_output": "EXCEPTION: ParseError"
+            },
+            {
+              "id": "C09",
+              "deep": true,
+              "sql": "SELECT x FROM a WITH (NOLOCK)",
+              "src": "tsql",
+              "dst": "spark",
+              "current_output": "SELECT x FROM a",
+              "true_new_output": "EXCEPTION: ParseError: Required keyword: 'expressions' missing for <class 'sqlglot.expressions.query.WithTableHint'>. Line 1, Col: 28.\n  SELECT",
+              "pred_new_output": "EXCEPTION: ParseError"
+            },
+            {
+              "id": "C10",
+              "deep": true,
+              "sql": "DELETE FROM start WITH (ROWLOCK)",
+              "src": "tsql",
+              "dst": "tsql",
+              "current_output": "DELETE FROM start WITH (ROWLOCK)",
+              "true_new_output": "EXCEPTION: ParseError: Required keyword: 'expressions' missing for <class 'sqlglot.expressions.query.WithTableHint'>. Line 1, Col: 31.\n  DELETE",
+              "pred_new_output": "EXCEPTION: ParseError"
+            },
+            {
+              "id": "C11",
+              "deep": false,
+              "sql": "SELECT * FROM t WITH (TABLOCK, INDEX(myindex))",
+              "src": "tsql",
+              "dst": "tsql",
+              "current_output": "SELECT * FROM t WITH (TABLOCK, INDEX(myindex))",
+              "true_new_output": "EXCEPTION: ParseError: Required keyword: 'expressions' missing for <class 'sqlglot.expressions.query.WithTableHint'>. Line 1, Col: 29.\n  SELECT",
+              "pred_new_output": "EXCEPTION: ParseError"
+            },
+            {
+              "id": "C12",
+              "deep": false,
+              "sql": "UPDATE start WITH (ROWLOCK) SET a = 1",
+              "src": "tsql",
+              "dst": "tsql",
+              "current_output": "UPDATE start WITH (ROWLOCK) SET a = 1",
+              "true_new_output": "EXCEPTION: ParseError: Required keyword: 'expressions' missing for <class 'sqlglot.expressions.query.WithTableHint'>. Line 1, Col: 26.\n  UPDATE",
+              "pred_new_output": "EXCEPTION: ParseError"
+            },
+            {
+              "id": "C14",
+              "deep": true,
+              "sql": "SELECT x FROM a WITH (NOLOCK)",
+              "src": "tsql",
+              "dst": "tsql",
+              "current_output": "SELECT x FROM a WITH (NOLOCK)",
+              "true_new_output": "EXCEPTION: ParseError: Required keyword: 'expressions' missing for <class 'sqlglot.expressions.query.WithTableHint'>. Line 1, Col: 28.\n  SELECT",
+              "pred_new_output": "EXCEPTION: ParseError"
+            },
+            {
+              "id": "C22",
+              "deep": true,
+              "sql": "SELECT * FROM t WITH (NOWAIT)",
+              "src": "tsql",
+              "dst": "tsql",
+              "current_output": "SELECT * FROM t WITH (NOWAIT)",
+              "true_new_output": "EXCEPTION: ParseError: Required keyword: 'expressions' missing for <class 'sqlglot.expressions.query.WithTableHint'>. Line 1, Col: 28.\n  SELECT",
+              "pred_new_output": "EXCEPTION: ParseError"
+            }
+          ]
+        },
+        "D": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_hits": 0,
+          "exact_total": 10,
+          "receipt": {
+            "request_id": "req_proxy_mxtk4ouw_xez8hg",
+            "prompt_tokens": 112925,
+            "cached_tokens": 112896,
+            "completion_tokens": 20839,
+            "total_s": 281.201,
+            "est_cost_usd": 0.011551
+          },
+          "false_negatives": null,
+          "false_positives": null,
+          "inexact_true_positives": null
+        },
+        "E": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_hits": 0,
+          "exact_total": 10,
+          "receipt": {
+            "request_id": "req_proxy_mxtvc3g1_k04g8t",
+            "prompt_tokens": 21782,
+            "cached_tokens": 16384,
+            "completion_tokens": 5724,
+            "total_s": 62.469,
+            "est_cost_usd": 0.003566
+          },
+          "false_negatives": null,
+          "false_positives": null,
+          "inexact_true_positives": null
+        },
+        "blind": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_hits": 0,
+          "exact_total": 10,
+          "receipt": {
+            "request_id": "req_proxy_mxtkeg2y_9a5wgq",
+            "prompt_tokens": 1583,
+            "cached_tokens": 1536,
+            "completion_tokens": 7894,
+            "total_s": 90.087,
+            "est_cost_usd": 0.003967
+          },
+          "false_negatives": null,
+          "false_positives": null,
+          "inexact_true_positives": null
+        }
+      },
+      "backtrace_verdict": null,
+      "backtrace_summary": {}
+    }
+  }
+}
