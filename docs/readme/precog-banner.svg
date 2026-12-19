@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-label="PRECOG: Whole-compiler and 3.0M-token cross-repo behavioral regression prediction on SubQ Savant 1.4">
+  <defs>
+    <pattern id="hairline-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E1E1E" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="vermillion-glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EE3F23" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#EE3F23" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="accent-bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#EE3F23"/>
+      <stop offset="65%" stop-color="#FF5A3D"/>
+      <stop offset="100%" stop-color="#EE3F23" stop-opacity="0.25"/>
+    </linearGradient>
+    <clipPath id="card-clip">
+      <rect x="0" y="0" width="1280" height="340" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#card-clip)">
+    <!-- Obsidian base -->
+    <rect x="0" y="0" width="1280" height="340" fill="#111111"/>
+    <!-- Subtle geometric hairline grid -->
+    <rect x="0" y="0" width="1280" height="340" fill="url(#hairline-grid)"/>
+    <!-- Subtle vermillion ambient field on right -->
+    <ellipse cx="1040" cy="170" rx="340" ry="220" fill="url(#vermillion-glow)"/>
+    <!-- Top clinical vermillion hairline rule -->
+    <rect x="0" y="0" width="1280" height="4" fill="url(#accent-bar)"/>
+
+    <!-- Vertical hairline divider -->
+    <line x1="744" y1="28" x2="744" y2="312" stroke="#262626" stroke-width="1"/>
+
+    <!-- LEFT COLUMN: Typography & Headline Proof -->
+    <!-- Eyebrow pill -->
+    <rect x="48" y="34" width="448" height="26" rx="13" fill="#1A1A1A" stroke="#2E2E2E" stroke-width="1"/>
+    <circle cx="64" cy="47" r="4" fill="#EE3F23"/>
+    <text x="77" y="51" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.2" fill="#E5E5E5">SUBQ SAVANT 1.4 · 4M CONTEXT · ZERO TESTS EXECUTED</text>
+
+    <!-- Brand wordmark -->
+    <text x="48" y="132" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-2.4" fill="#FFFFFF">PRECOG</text>
+    <text x="322" y="122" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="48" font-weight="700" fill="#EE3F23">*</text>
+
+    <!-- Sharp subtitle -->
+    <text x="48" y="174" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="-0.4" fill="#E5E5E5">
+      Compile nothing. <tspan fill="#EE3F23">Predict everything.</tspan>
+    </text>
+
+    <!-- Supporting mechanism lines -->
+    <text x="48" y="206" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#A3A3A3">
+      Whole-compiler &amp; cross-repo behavioral regression prediction in one cached pass.
+    </text>
+    <text x="48" y="226" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#A3A3A3">
+      Verified against 18,069 deterministic SQL behaviors &amp; 69 downstream sqlmesh tests.
+    </text>
+
+    <!-- Verified Headline Metric Strip (4 crisp pills) -->
+    <!-- Pill 1 -->
+    <rect x="48" y="256" width="188" height="50" rx="8" fill="#171717" stroke="#2B2B2B" stroke-width="1"/>
+    <text x="62" y="276" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="15" font-weight="700" fill="#FFFFFF">3,005,450</text>
+    <text x="62" y="294" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" letter-spacing="0.6" fill="#9A9A9A">CROSS-REPO TOKENS</text>
+
+    <!-- Pill 2 -->
+    <rect x="246" y="256" width="144" height="50" rx="8" fill="#171717" stroke="#EE3F23" stroke-width="1"/>
+    <text x="260" y="276" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="15" font-weight="700" fill="#EE3F23">1.0000</text>
+    <text x="260" y="294" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" letter-spacing="0.6" fill="#E5E5E5">ECOSYSTEM F1</text>
+
+    <!-- Pill 3 -->
+    <rect x="400" y="256" width="144" height="50" rx="8" fill="#171717" stroke="#2B2B2B" stroke-width="1"/>
+    <text x="414" y="276" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="15" font-weight="700" fill="#FFFFFF">99.94%</text>
+    <text x="414" y="294" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" letter-spacing="0.6" fill="#9A9A9A">WARM CACHE HIT</text>
+
+    <!-- Pill 4 -->
+    <rect x="554" y="256" width="154" height="50" rx="8" fill="#171717" stroke="#2B2B2B" stroke-width="1"/>
+    <text x="568" y="276" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="15" font-weight="700" fill="#FFFFFF">p = 1.943e-05</text>
+    <text x="568" y="294" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" letter-spacing="0.6" fill="#9A9A9A">EXACT MCNEMAR</text>
+
+    <!-- RIGHT COLUMN: Bespoke Geometric Context-Refraction Schematic -->
+    <!-- Outer frame -->
+    <rect x="780" y="34" width="452" height="272" rx="12" fill="#161616" stroke="#2A2A2A" stroke-width="1"/>
+    <text x="798" y="56" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="1.1" fill="#8C8C8C">WHOLE-ECOSYSTEM REFRACTION · 624 FILES</text>
+    <circle cx="1212" cy="52" r="4" fill="#EE3F23"/>
+    <line x1="780" y1="68" x2="1232" y2="68" stroke="#262626" stroke-width="1"/>
+
+    <!-- Geometric hairline wave / scaling motif behind schematic -->
+    <path d="M 796 240 C 860 240, 910 218, 975 162 C 1030 114, 1110 96, 1216 96" fill="none" stroke="#EE3F23" stroke-width="1.5" stroke-opacity="0.35"/>
+    <path d="M 796 254 C 860 254, 915 232, 980 182 C 1035 138, 1115 118, 1216 118" fill="none" stroke="#E5E5E5" stroke-width="1" stroke-opacity="0.14"/>
+    <path d="M 796 268 C 860 268, 920 248, 985 202 C 1040 162, 1120 142, 1216 142" fill="none" stroke="#E5E5E5" stroke-width="1" stroke-opacity="0.09"/>
+
+    <!-- 128K Wall vertical dashed threshold -->
+    <line x1="952" y1="82" x2="952" y2="276" stroke="#EE3F23" stroke-width="1.25" stroke-dasharray="4 4"/>
+    <rect x="912" y="78" width="80" height="18" rx="4" fill="#EE3F23"/>
+    <text x="952" y="90" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">128K WALL</text>
+
+    <!-- Left of wall: 128K Retrieval Bars -->
+    <text x="802" y="108" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#8C8C8C">RETRIEVAL ZONE</text>
+    <!-- Arm D bar -->
+    <rect x="806" y="182" width="52" height="70" rx="4" fill="#2A2A2A" stroke="#3D3D3D" stroke-width="1"/>
+    <text x="832" y="175" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#D4D4D4">0.692</text>
+    <text x="832" y="268" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#8C8C8C">Arm D</text>
+
+    <!-- Arm E bar -->
+    <rect x="874" y="174" width="52" height="78" rx="4" fill="#353942" stroke="#4B5260" stroke-width="1"/>
+    <text x="900" y="167" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#D4D4D4">0.736</text>
+    <text x="900" y="268" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#8C8C8C">Arm E</text>
+
+    <!-- Right of wall: Savant 1.4 Whole-Context Bars -->
+    <text x="972" y="108" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" font-weight="600" fill="#EE3F23">SAVANT 1.4 · ZERO CHUNKING</text>
+
+    <!-- 866K Single-Repo Bar -->
+    <rect x="976" y="148" width="66" height="104" rx="4" fill="#222222" stroke="#E5E5E5" stroke-width="1.2"/>
+    <text x="1009" y="140" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">0.9558</text>
+    <text x="1009" y="268" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#E5E5E5">866K Repo</text>
+
+    <!-- 3.0M Cross-Repo Bar -->
+    <rect x="1062" y="138" width="76" height="114" rx="4" fill="#EE3F23"/>
+    <text x="1100" y="130" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="800" fill="#EE3F23">1.0000</text>
+    <text x="1100" y="268" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" font-weight="700" fill="#FFFFFF">3.0M Eco</text>
+
+    <!-- Delta callout chip -->
+    <rect x="1148" y="152" width="72" height="68" rx="6" fill="#1F1311" stroke="#EE3F23" stroke-width="1"/>
+    <text x="1184" y="174" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#EE3F23">+30.8</text>
+    <text x="1184" y="189" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="8.5" fill="#E5E5E5">F1 PTS</text>
+    <line x1="1158" y1="198" x2="1210" y2="198" stroke="#3D201B" stroke-width="1"/>
+    <text x="1184" y="211" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="8.5" fill="#A3A3A3">-23.2% LAT</text>
+
+    <!-- Baseline axis -->
+    <line x1="796" y1="252" x2="1216" y2="252" stroke="#333333" stroke-width="1"/>
+
+    <!-- Footer status bar inside schematic -->
+    <text x="798" y="292" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" fill="#8C8C8C">sqlglot + sqlmesh · $0.034/warm call · 24/24 offline checks PASS</text>
+
+    <!-- Outer hairline border -->
+    <rect x="0.5" y="0.5" width="1279" height="339" rx="16" fill="none" stroke="#2A2A2A" stroke-width="1"/>
+  </g>
+</svg>
