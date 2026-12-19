@@ -154,10 +154,13 @@ export interface RealPRItem {
       verification_rate: number;
     };
     citation_verification_dual_root?: {
-      total_citations: number;
-      verified_citations: number;
-      unverified_citations: number;
-      verification_rate: number;
+      total_citations?: number;
+      verified_citations?: number;
+      verified_against_either_root?: number;
+      root_verified?: number;
+      pkg_verified?: number;
+      unverified_citations?: number;
+      verification_rate?: number;
     };
   };
   receipt: {

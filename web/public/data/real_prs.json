@@ -185,13 +185,13 @@
         "probes": [
           {
             "label": "sqlite_pk_collate_nocase",
-            "before": "ERROR:   CREATE TABLE t (a TEXT, PRIMARY KEY (a \u001b[4mCOLLATE\u001b[0m NOCASE))",
+            "before": "ERROR:   CREATE TABLE t (a TEXT, PRIMARY KEY (a COLLATE NOCASE))",
             "after": "CREATE TABLE t (a TEXT, PRIMARY KEY (a COLLATE NOCASE))",
             "changed": true
           },
           {
             "label": "sqlite_pk_desc",
-            "before": "ERROR:   CREATE TABLE t (id INT, PRIMARY KEY (id \u001b[4mDESC\u001b[0m))",
+            "before": "ERROR:   CREATE TABLE t (id INT, PRIMARY KEY (id DESC))",
             "after": "CREATE TABLE t (id INTEGER, PRIMARY KEY (id DESC))",
             "changed": true
           }

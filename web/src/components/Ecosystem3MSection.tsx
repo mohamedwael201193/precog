@@ -7,9 +7,13 @@ import { fmtNum, shortHash } from "@/lib/benchmark";
 
 interface Ecosystem3MSectionProps {
   ecosystem: Ecosystem3MData;
+  embedded?: boolean;
 }
 
-export function Ecosystem3MSection({ ecosystem }: Ecosystem3MSectionProps) {
+export function Ecosystem3MSection({
+  ecosystem,
+  embedded = false,
+}: Ecosystem3MSectionProps) {
   const [selectedId, setSelectedId] = useState<string>(
     ecosystem.cases[0]?.id ?? "E01"
   );
@@ -45,9 +49,15 @@ export function Ecosystem3MSection({ ecosystem }: Ecosystem3MSectionProps) {
   return (
     <section
       id="ecosystem-3m"
-      className="border-t border-[#E5E5E5] bg-[#FFFFFF] py-20"
+      className={
+        embedded ? "bg-transparent" : "border-t border-[#E5E5E5] bg-[#FFFFFF] py-20"
+      }
     >
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <div
+        className={
+          embedded ? "" : "mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8"
+        }
+      >
         {/* Header */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[740px]">

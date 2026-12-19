@@ -1,18 +1,19 @@
 "use client";
 
-import React, { useState } from "react";
-import { AlertTriangle, Check, Copy, ShieldCheck } from "lucide-react";
-import { ExtendedBenchData } from "@/lib/extended-data";
+import React from "react";
+import { AlertTriangle } from "lucide-react";
+import {
+  ArmECompleteData,
+  FailureAutopsyData,
+  StatsMcNemarData,
+} from "@/lib/extended-data";
 import { fmtNum } from "@/lib/benchmark";
 
-interface JudgesExtendedProofsProps {
-  extended: ExtendedBenchData;
-}
-
-export function JudgesExtendedProofs({ extended }: JudgesExtendedProofsProps) {
-  const [copiedId, setCopiedId] = useState<string | null>(null);
-
-  const { armEComplete, mcnemar, autopsy, ecosystem, realPrs } = extended;
+export function Parity13Section({
+  armEComplete,
+}: {
+  armEComplete: ArmECompleteData;
+}) {
   const parity = armEComplete.parity_summary_13_mutants;
 
   const parityRows = [
@@ -49,6 +50,95 @@ export function JudgesExtendedProofs({ extended }: JudgesExtendedProofsProps) {
     },
   ];
 
+  return (
+    <section id="parity-13" className="scroll-mt-24 space-y-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="font-sans text-xl sm:text-2xl font-semibold text-[#101828]">
+          Complete 13/13 Mutant 5-Arm Parity
+        </h2>
+        <span className="font-mono text-xs text-[#676767]">
+          Source: arm_e_complete.json · M01–M13 (312 candidates, 90 flips, 75
+          DEEP)
+        </span>
+      </div>
+
+      <div className="overflow-x-auto rounded-[8px] border border-[#E5E5E5] bg-white shadow-subtle">
+        <table className="w-full border-collapse text-left font-mono text-xs pc-num">
+          <thead>
+            <tr className="border-b border-[#E5E5E5] bg-[#F5F5F5] text-[#4A5565]">
+              <th className="px-4 py-3 font-semibold">Arm</th>
+              <th className="px-3 py-3 text-right">TP / FP / FN</th>
+              <th className="px-3 py-3 text-right">Overall P / R</th>
+              <th className="px-3 py-3 text-right">Overall F1</th>
+              <th className="px-3 py-3 text-right">MCC</th>
+              <th className="px-3 py-3 text-right">DEEP Recall</th>
+              <th className="px-3 py-3 text-right">DEEP F1</th>
+              <th className="px-3 py-3 text-right">Total Cost</th>
+              <th className="px-4 py-3 text-right">Mean Latency</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[#E5E5E5]">
+            {parityRows.map((row) => (
+              <tr
+                key={row.key}
+                className={
+                  row.highlight
+                    ? "border-l-2 border-l-[#E42B0C] bg-[#FFF4F1]/60"
+                    : "hover:bg-[#FAFAFA]"
+                }
+              >
+                <td className="px-4 py-3">
+                  <div className="font-sans text-sm font-semibold text-[#101828]">
+                    {row.label}
+                  </div>
+                  <div className="text-[11px] text-[#676767]">{row.sub}</div>
+                </td>
+                <td className="px-3 py-3 text-right text-[#364153]">
+                  {row.entry.overall.tp} / {row.entry.overall.fp} /{" "}
+                  {row.entry.overall.fn}
+                </td>
+                <td className="px-3 py-3 text-right text-[#364153]">
+                  {(row.entry.overall.precision * 100).toFixed(1)}% /{" "}
+                  {(row.entry.overall.recall * 100).toFixed(1)}%
+                </td>
+                <td
+                  className={`px-3 py-3 text-right font-bold ${
+                    row.highlight ? "text-[#E42B0C]" : "text-[#101828]"
+                  }`}
+                >
+                  {row.entry.overall.f1.toFixed(4)}
+                </td>
+                <td className="px-3 py-3 text-right text-[#364153]">
+                  {row.entry.overall.mcc.toFixed(4)}
+                </td>
+                <td className="px-3 py-3 text-right font-semibold text-[#101828]">
+                  {(row.entry.deep.recall * 100).toFixed(1)}%
+                </td>
+                <td className="px-3 py-3 text-right text-[#364153]">
+                  {row.entry.deep.f1.toFixed(4)}
+                </td>
+                <td className="px-3 py-3 text-right text-[#364153]">
+                  ${row.entry.total_est_cost_usd.toFixed(3)}
+                </td>
+                <td className="px-4 py-3 text-right text-[#364153]">
+                  {row.entry.mean_latency_s.toFixed(1)} s
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+export function McNemarAutopsySection({
+  mcnemar,
+  autopsy,
+}: {
+  mcnemar: StatsMcNemarData;
+  autopsy: FailureAutopsyData;
+}) {
   const mcnemarRows = [
     {
       cohort: "All 19 Cases (77 DEEP)",
@@ -83,107 +173,17 @@ export function JudgesExtendedProofs({ extended }: JudgesExtendedProofsProps) {
     },
   ];
 
-  const copyReq = async (reqId: string) => {
-    try {
-      await navigator.clipboard.writeText(reqId);
-      setCopiedId(reqId);
-      setTimeout(() => setCopiedId(null), 1500);
-    } catch {
-      // ignore
-    }
-  };
-
   return (
-    <div className="space-y-12">
-      {/* 04 · 100% 13-MUTANT 5-ARM PARITY */}
-      <section id="parity-13" className="scroll-mt-20 space-y-4">
+    <div className="space-y-10">
+      {/* Exact Two-Sided McNemar Significance Table */}
+      <section id="mcnemar" className="scroll-mt-24 space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-sans text-2xl font-semibold text-[#101828]">
-            04 · Complete 13/13 Mutant 5-Arm Parity
+          <h2 className="font-sans text-xl sm:text-2xl font-semibold text-[#101828]">
+            Exact Two-Sided McNemar Significance
           </h2>
           <span className="font-mono text-xs text-[#676767]">
-            Source: web/public/data/arm_e_complete.json · M01–M13 (312
-            candidates, 90 flips, 75 DEEP)
-          </span>
-        </div>
-
-        <div className="overflow-x-auto rounded-[8px] border border-[#E5E5E5] bg-white shadow-subtle">
-          <table className="w-full border-collapse text-left font-mono text-xs pc-num">
-            <thead>
-              <tr className="border-b border-[#E5E5E5] bg-[#F5F5F5] text-[#4A5565]">
-                <th className="px-4 py-3 font-semibold">Arm</th>
-                <th className="px-3 py-3 text-right">TP / FP / FN</th>
-                <th className="px-3 py-3 text-right">Overall P / R</th>
-                <th className="px-3 py-3 text-right">Overall F1</th>
-                <th className="px-3 py-3 text-right">MCC</th>
-                <th className="px-3 py-3 text-right">DEEP Recall</th>
-                <th className="px-3 py-3 text-right">DEEP F1</th>
-                <th className="px-3 py-3 text-right">Total Cost</th>
-                <th className="px-4 py-3 text-right">Mean Latency</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#E5E5E5]">
-              {parityRows.map((row) => (
-                <tr
-                  key={row.key}
-                  className={
-                    row.highlight
-                      ? "border-l-2 border-l-[#E42B0C] bg-[#FFF4F1]/60"
-                      : "hover:bg-[#FAFAFA]"
-                  }
-                >
-                  <td className="px-4 py-3">
-                    <div className="font-sans text-sm font-semibold text-[#101828]">
-                      {row.label}
-                    </div>
-                    <div className="text-[11px] text-[#676767]">{row.sub}</div>
-                  </td>
-                  <td className="px-3 py-3 text-right text-[#364153]">
-                    {row.entry.overall.tp} / {row.entry.overall.fp} /{" "}
-                    {row.entry.overall.fn}
-                  </td>
-                  <td className="px-3 py-3 text-right text-[#364153]">
-                    {(row.entry.overall.precision * 100).toFixed(1)}% /{" "}
-                    {(row.entry.overall.recall * 100).toFixed(1)}%
-                  </td>
-                  <td
-                    className={`px-3 py-3 text-right font-bold ${
-                      row.highlight ? "text-[#E42B0C]" : "text-[#101828]"
-                    }`}
-                  >
-                    {row.entry.overall.f1.toFixed(4)}
-                  </td>
-                  <td className="px-3 py-3 text-right text-[#364153]">
-                    {row.entry.overall.mcc.toFixed(4)}
-                  </td>
-                  <td className="px-3 py-3 text-right font-semibold text-[#101828]">
-                    {(row.entry.deep.recall * 100).toFixed(1)}%
-                  </td>
-                  <td className="px-3 py-3 text-right text-[#364153]">
-                    {row.entry.deep.f1.toFixed(4)}
-                  </td>
-                  <td className="px-3 py-3 text-right text-[#364153]">
-                    ${row.entry.total_est_cost_usd.toFixed(3)}
-                  </td>
-                  <td className="px-4 py-3 text-right text-[#364153]">
-                    {row.entry.mean_latency_s.toFixed(1)} s
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* 05 · EXACT TWO-SIDED MCNEMAR SIGNIFICANCE TABLE */}
-      <section id="mcnemar" className="scroll-mt-20 space-y-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-sans text-2xl font-semibold text-[#101828]">
-            05 · Exact Two-Sided McNemar Significance
-          </h2>
-          <span className="font-mono text-xs text-[#676767]">
-            Source: web/public/data/stats_mcnemar.json · Exact binomial tail on
-            discordant pairs (b, c)
+            Source: stats_mcnemar.json · Exact binomial tail on discordant pairs
+            (b, c)
           </span>
         </div>
 
@@ -231,15 +231,14 @@ export function JudgesExtendedProofs({ extended }: JudgesExtendedProofsProps) {
         </div>
       </section>
 
-      {/* 06 · HONEST FAILURE AUTOPSY (M13 & M10) */}
-      <section id="autopsy" className="scroll-mt-20 space-y-4">
+      {/* Honest Failure Autopsy (M13 & M10) */}
+      <section id="autopsy" className="scroll-mt-24 space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-sans text-2xl font-semibold text-[#101828]">
-            06 · Honest Failure Autopsy (M13 &amp; M10)
+          <h2 className="font-sans text-xl sm:text-2xl font-semibold text-[#101828]">
+            Honest Failure Autopsy (M13 &amp; M10)
           </h2>
           <span className="font-mono text-xs text-[#676767]">
-            Source: web/public/data/failure_autopsy.json · Receipt-grounded
-            disclosure
+            Source: failure_autopsy.json · Receipt-grounded disclosure
           </span>
         </div>
 
@@ -320,123 +319,6 @@ export function JudgesExtendedProofs({ extended }: JudgesExtendedProofsProps) {
               </div>
             );
           })}
-        </div>
-      </section>
-
-      {/* 07 · COMPACT 3.0M CROSS-REPO & POST-CUTOFF PR RECEIPTS LEDGER */}
-      <section id="extended-receipts" className="scroll-mt-20 space-y-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-sans text-2xl font-semibold text-[#101828]">
-            07 · 3.0M Cross-Repo &amp; Post-Cutoff PR Receipts
-          </h2>
-          <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#047857]">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            Every request_id verified HTTP 200 · [DONE]
-          </span>
-        </div>
-
-        <div className="overflow-x-auto rounded-[8px] border border-[#E5E5E5] bg-white shadow-subtle">
-          <table className="w-full border-collapse text-left font-mono text-xs pc-num">
-            <thead>
-              <tr className="border-b border-[#E5E5E5] bg-[#F5F5F5] text-[#4A5565]">
-                <th className="px-4 py-3 font-semibold">Suite / Case</th>
-                <th className="px-3 py-3 font-semibold">Arm / Mode</th>
-                <th className="px-3 py-3 font-semibold">x-request-id</th>
-                <th className="px-3 py-3 text-right">Prompt Tokens</th>
-                <th className="px-3 py-3 text-right">Cached Tokens</th>
-                <th className="px-3 py-3 text-right">Latency</th>
-                <th className="px-4 py-3 text-right">Est. Cost</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#E5E5E5]">
-              {ecosystem.cases.flatMap((c) =>
-                (["A", "D"] as const).map((armKey) => {
-                  const rec = c.arms[armKey].receipt;
-                  return (
-                    <tr
-                      key={`${c.id}-${armKey}`}
-                      className={
-                        armKey === "A"
-                          ? "bg-[#FFF4F1]/40 hover:bg-[#FFF4F1]/70"
-                          : "hover:bg-[#FAFAFA]"
-                      }
-                    >
-                      <td className="px-4 py-2.5 font-semibold text-[#101828]">
-                        3.0M Eco · {c.id} ({c.symbol})
-                      </td>
-                      <td className="px-3 py-2.5 text-[#4A5565]">
-                        Arm {armKey} (F1 {c.arms[armKey].score.f1.toFixed(4)})
-                      </td>
-                      <td className="px-3 py-2.5">
-                        <button
-                          type="button"
-                          onClick={() => copyReq(rec.request_id)}
-                          className="inline-flex items-center gap-1 text-[#E42B0C] hover:underline"
-                        >
-                          {rec.request_id}
-                          {copiedId === rec.request_id ? (
-                            <Check className="h-3 w-3 text-[#047857]" />
-                          ) : (
-                            <Copy className="h-3 w-3 text-[#8A8A8A]" />
-                          )}
-                        </button>
-                      </td>
-                      <td className="px-3 py-2.5 text-right text-[#101828]">
-                        {fmtNum(rec.prompt_tokens)}
-                      </td>
-                      <td className="px-3 py-2.5 text-right font-semibold text-[#047857]">
-                        {fmtNum(rec.cached_tokens)}
-                      </td>
-                      <td className="px-3 py-2.5 text-right text-[#364153]">
-                        {(rec.latency_ms / 1000).toFixed(1)} s
-                      </td>
-                      <td className="px-4 py-2.5 text-right text-[#364153]">
-                        ${rec.est_cost_usd.toFixed(4)}
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
-              {realPrs.prs.map((pr) => (
-                <tr key={pr.pr_number} className="hover:bg-[#FAFAFA]">
-                  <td className="px-4 py-2.5 font-semibold text-[#101828]">
-                    Post-Cutoff · PR #{pr.pr_number}
-                  </td>
-                  <td className="px-3 py-2.5 text-[#4A5565]">
-                    {pr.kind === "typing_only_control"
-                      ? "Control (Flag ✓)"
-                      : "Behavioral Fix (Flag ✓)"}
-                  </td>
-                  <td className="px-3 py-2.5">
-                    <button
-                      type="button"
-                      onClick={() => copyReq(pr.receipt.request_id)}
-                      className="inline-flex items-center gap-1 text-[#E42B0C] hover:underline"
-                    >
-                      {pr.receipt.request_id}
-                      {copiedId === pr.receipt.request_id ? (
-                        <Check className="h-3 w-3 text-[#047857]" />
-                      ) : (
-                        <Copy className="h-3 w-3 text-[#8A8A8A]" />
-                      )}
-                    </button>
-                  </td>
-                  <td className="px-3 py-2.5 text-right text-[#101828]">
-                    {fmtNum(pr.receipt.prompt_tokens)}
-                  </td>
-                  <td className="px-3 py-2.5 text-right font-semibold text-[#047857]">
-                    {fmtNum(pr.receipt.cached_tokens)}
-                  </td>
-                  <td className="px-3 py-2.5 text-right text-[#364153]">
-                    {pr.receipt.total_s.toFixed(1)} s
-                  </td>
-                  <td className="px-4 py-2.5 text-right text-[#364153]">
-                    ${pr.receipt.est_cost_usd.toFixed(4)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
         </div>
       </section>
     </div>

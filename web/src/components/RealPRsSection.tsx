@@ -13,6 +13,14 @@ import { fmtNum } from "@/lib/benchmark";
 
 interface RealPRsSectionProps {
   realPrs: RealPRsData;
+  embedded?: boolean;
+}
+
+const ANSI_ESCAPE_RE = /\x1b\[[0-9;]*m/g;
+
+function stripAnsi(s: string | null | undefined): string {
+  if (!s) return "";
+  return s.replace(ANSI_ESCAPE_RE, "");
 }
 
 const CLI_SNIPPET = `# Run whole-repo behavioral regression check on any git diff
@@ -32,7 +40,10 @@ const GHA_SNIPPET = `# .github/workflows/precog-pr-gate.yml
     out-test: precog-generated-tests/test_precog_regression.py
     fail-on-high: "true"`;
 
-export function RealPRsSection({ realPrs }: RealPRsSectionProps) {
+export function RealPRsSection({
+  realPrs,
+  embedded = false,
+}: RealPRsSectionProps) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const handleCopy = async (key: string, text: string) => {
@@ -48,9 +59,17 @@ export function RealPRsSection({ realPrs }: RealPRsSectionProps) {
   return (
     <section
       id="real-prs"
-      className="border-t border-[#E5E5E5] bg-[#F5F5F5] py-20"
+      className={
+        embedded
+          ? "bg-transparent"
+          : "border-t border-[#E5E5E5] bg-[#F5F5F5] py-20"
+      }
     >
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <div
+        className={
+          embedded ? "" : "mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8"
+        }
+      >
         {/* Header */}
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[760px]">
@@ -104,6 +123,17 @@ export function RealPRsSection({ realPrs }: RealPRsSectionProps) {
             const isControl = !pr.verified_behavior.any_behavior_changed;
             const dualVer = pr.savant_prediction.citation_verification_dual_root;
             const strictVer = pr.savant_prediction.citation_verification;
+            const strictVerified = strictVer?.verified_citations ?? 0;
+            const strictTotal = strictVer?.total_citations ?? 0;
+            const dualVerified =
+              dualVer?.verified_against_either_root ??
+              dualVer?.verified_citations ??
+              strictVerified;
+            const dualTotal = dualVer?.total_citations ?? strictTotal;
+            const showDual =
+              dualVer !== undefined &&
+              dualTotal > 0 &&
+              dualVerified !== strictVerified;
             return (
               <div
                 key={pr.pr_number}
@@ -139,27 +169,29 @@ export function RealPRsSection({ realPrs }: RealPRsSectionProps) {
                   </div>
 
                   <h3 className="mt-2 font-sans text-[15px] font-semibold text-[#101828]">
-                    {pr.title}
+                    {stripAnsi(pr.title)}
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-[#4A5565]">
-                    {pr.savant_prediction.summary}
+                    {stripAnsi(pr.savant_prediction.summary)}
                   </p>
 
                   {/* First verified probe */}
                   {pr.verified_behavior.probes[0] && (
                     <div className="mt-3 rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] p-2.5 font-mono text-[10.5px] text-[#364153]">
                       <div className="font-semibold text-[#101828]">
-                        Probe: {pr.verified_behavior.probes[0].label} (
+                        Probe: {stripAnsi(pr.verified_behavior.probes[0].label)}{" "}
+                        (
                         {pr.verified_behavior.probes[0].changed
                           ? "changed"
                           : "unchanged"}
                         )
                       </div>
                       <div className="mt-1 truncate text-[#676767]">
-                        before: {pr.verified_behavior.probes[0].before}
+                        before:{" "}
+                        {stripAnsi(pr.verified_behavior.probes[0].before)}
                       </div>
                       <div className="truncate text-[#101828]">
-                        after: {pr.verified_behavior.probes[0].after}
+                        after: {stripAnsi(pr.verified_behavior.probes[0].after)}
                       </div>
                     </div>
                   )}
@@ -174,12 +206,8 @@ export function RealPRsSection({ realPrs }: RealPRsSectionProps) {
                     {pr.receipt.est_cost_usd.toFixed(4)}
                   </span>
                   <span>
-                    citations: {strictVer.verified_citations}/
-                    {strictVer.total_citations}
-                    {dualVer &&
-                    dualVer.verified_citations !== strictVer.verified_citations
-                      ? ` (${dualVer.verified_citations}/${dualVer.total_citations} dual-root)`
-                      : ""}
+                    citations: {strictVerified}/{strictTotal}
+                    {showDual ? ` (${dualVerified}/${dualTotal} dual-root)` : ""}
                   </span>
                 </div>
               </div>

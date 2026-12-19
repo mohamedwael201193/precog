@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertCircle,
   ArrowRight,
@@ -760,32 +761,6 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
           </div>
         </div>
 
-        {/* Orderful Execution-Chamber Visual Accent Strip */}
-        <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 items-center gap-4 rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] p-3 sm:p-4">
-          <div className="lg:col-span-7 px-1">
-            <div className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#4A5565]">
-              EXECUTION CHAMBER · ISOLATED ORACLE SANDBOX
-            </div>
-            <p className="mt-1.5 text-[14px] leading-[1.5] text-[#4A5565]">
-              Each live run dispatches all 186 compiler files in one{" "}
-              <span className="font-mono text-[#101828]">865,882</span>-token
-              SubQ Savant 1.4 pass while the deterministic oracle grades all{" "}
-              <span className="font-mono text-[#101828]">
-                {fmtNum(data.corpus.oracle_cases)}
-              </span>{" "}
-              SQL behaviors in a throwaway copy — up to 10-minute streaming
-              timeout for deep reasoning runs.
-            </p>
-          </div>
-          <div className="lg:col-span-5 overflow-hidden rounded-[8px] border border-[#E5E5E5] bg-[#FFFFFF]">
-            <img
-              src="/images/live-lab-chamber-accent.png"
-              alt="Precision vermillion optical beam passing through compiler layers onto a deterministic verification grid"
-              className="h-[112px] w-full object-cover object-center"
-            />
-          </div>
-        </div>
-
         {/* Main 2-column Lab Workspace */}
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Control Rail */}
@@ -1218,71 +1193,120 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                   })}
                 </div>
 
-                {/* Animated SVG Compiler Pipeline — visible during execution */}
-                {running && (
-                  <div className="mt-3 rounded-[8px] border border-slate-200 bg-[#FAFAFA] px-3 py-2.5 overflow-x-auto">
-                    <div className="font-mono text-[10px] text-[#71717A] mb-1.5">
-                      Savant 1.4 mental execution — tracing compiler pipeline
-                    </div>
-                    <svg
-                      viewBox="0 0 540 44"
-                      className="w-full h-auto font-mono"
-                      aria-label="Animated compiler pipeline: Lexer, Parser, AST, Optimizer, Generator, 31 Dialects"
-                      role="img"
+                {/* Idle / Ready Optical Chamber Visual — smoothly transitions out when running or results arrive */}
+                <AnimatePresence mode="wait">
+                  {!running && !result && !errorMsg && (
+                    <motion.div
+                      key="chamber-idle"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                      className="mt-4 overflow-hidden rounded-lg border border-[#E5E5E5] bg-[#F5F5F5]"
                     >
-                      {[
-                        { x: 2, label: "Lexer" },
-                        { x: 92, label: "Parser" },
-                        { x: 182, label: "AST" },
-                        { x: 272, label: "Optimizer" },
-                        { x: 362, label: "Generator" },
-                        { x: 452, label: "31 Dialects" },
-                      ].map((node, i, arr) => (
-                        <g key={node.label}>
-                          <rect
-                            x={node.x}
-                            y={8}
-                            width={i === arr.length - 1 ? 84 : 70}
-                            height={28}
-                            rx={6}
-                            fill="#F8FAFC"
-                            stroke="#FA4616"
-                            strokeWidth={1.2}
-                          />
-                          <text
-                            x={node.x + (i === arr.length - 1 ? 42 : 35)}
-                            y={26}
-                            fill="#09090B"
-                            fontSize={7.5}
-                            fontWeight={600}
-                            textAnchor="middle"
-                          >
-                            {node.label}
-                          </text>
-                          {i < arr.length - 1 && (
-                            <line
-                              x1={node.x + (i === arr.length - 1 ? 84 : 70)}
-                              y1={22}
-                              x2={arr[i + 1].x}
-                              y2={22}
+                      <div className="relative aspect-video w-full overflow-hidden bg-[#FFFFFF]">
+                        <img
+                          src="/images/live-lab-chamber-accent.png"
+                          alt="Precision vermillion optical beam passing through compiler layers onto a deterministic verification grid"
+                          className="h-full w-full object-cover object-center"
+                        />
+                        <div className="pointer-events-none absolute top-3 left-3 inline-flex items-center gap-2 rounded-[8px] border border-[#E5E5E5] bg-white/95 px-2.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#101828] backdrop-blur-sm">
+                          <span className="relative flex h-2 w-2">
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E42B0C] opacity-70" />
+                            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#E42B0C]" />
+                          </span>
+                          CHAMBER STANDBY · 865,882 TOK PREFIX READY
+                        </div>
+                      </div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E5E5] bg-white px-4 py-3 font-mono text-[11px] text-[#4A5565] pc-num">
+                        <span>
+                          Isolated sandbox dispatches all 186 compiler files in
+                          one SubQ Savant 1.4 pass &amp; grades{" "}
+                          <strong className="font-semibold text-[#101828]">
+                            {oracleLabel}
+                          </strong>{" "}
+                          SQL behaviors.
+                        </span>
+                        <span className="text-[#E42B0C] font-semibold">
+                          Select a site &amp; click Run →
+                        </span>
+                      </div>
+                    </motion.div>
+                  )}
+
+                  {/* Animated SVG Compiler Pipeline — visible during execution */}
+                  {running && (
+                    <motion.div
+                      key="chamber-running"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                      className="mt-3 rounded-[8px] border border-slate-200 bg-[#FAFAFA] px-3 py-2.5 overflow-x-auto"
+                    >
+                      <div className="font-mono text-[10px] text-[#71717A] mb-1.5">
+                        Savant 1.4 mental execution — tracing compiler pipeline
+                      </div>
+                      <svg
+                        viewBox="0 0 540 44"
+                        className="w-full h-auto font-mono"
+                        aria-label="Animated compiler pipeline: Lexer, Parser, AST, Optimizer, Generator, 31 Dialects"
+                        role="img"
+                      >
+                        {[
+                          { x: 2, label: "Lexer" },
+                          { x: 92, label: "Parser" },
+                          { x: 182, label: "AST" },
+                          { x: 272, label: "Optimizer" },
+                          { x: 362, label: "Generator" },
+                          { x: 452, label: "31 Dialects" },
+                        ].map((node, i, arr) => (
+                          <g key={node.label}>
+                            <rect
+                              x={node.x}
+                              y={8}
+                              width={i === arr.length - 1 ? 84 : 70}
+                              height={28}
+                              rx={6}
+                              fill="#F8FAFC"
                               stroke="#FA4616"
                               strokeWidth={1.2}
-                              strokeOpacity={0.6}
-                              className="pc-pipeline-flow"
                             />
-                          )}
-                        </g>
-                      ))}
-                      {/* Animated signal pulse traversing the pipeline */}
-                      <circle
-                        r={3}
-                        cy={22}
-                        fill="#FA4616"
-                        className="pc-signal-dot"
-                      />
-                    </svg>
-                  </div>
-                )}
+                            <text
+                              x={node.x + (i === arr.length - 1 ? 42 : 35)}
+                              y={26}
+                              fill="#09090B"
+                              fontSize={7.5}
+                              fontWeight={600}
+                              textAnchor="middle"
+                            >
+                              {node.label}
+                            </text>
+                            {i < arr.length - 1 && (
+                              <line
+                                x1={node.x + (i === arr.length - 1 ? 84 : 70)}
+                                y1={22}
+                                x2={arr[i + 1].x}
+                                y2={22}
+                                stroke="#FA4616"
+                                strokeWidth={1.2}
+                                strokeOpacity={0.6}
+                                className="pc-pipeline-flow"
+                              />
+                            )}
+                          </g>
+                        ))}
+                        {/* Animated signal pulse traversing the pipeline */}
+                        <circle
+                          r={3}
+                          cy={22}
+                          fill="#FA4616"
+                          className="pc-signal-dot"
+                        />
+                      </svg>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             </div>
 
