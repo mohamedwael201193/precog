@@ -51,16 +51,16 @@ When a one-line change lands in a compiler (`sqlglot`) or an upstream library co
 
 - **Chunking breaks dynamic dispatch.** BM25 and bounded grep agents (≤128K) drop multi-hop call chains whenever the mutated symbol has zero lexical overlap with the failing SQL query or downstream test.
 - **Cross-repo ecosystems exceed 1M tokens.** Packing `tobymao/sqlglot` (186 files) together with `TobikoData/sqlmesh` (`sqlmesh/sqlmesh` + `sqlmesh/tests`, 438 files) totals **624 Python files and 3,005,450 avg prompt tokens** — impossible inside 128K or 1M windows without lossy truncation.
-- **Prefix caching makes 3.005M context faster and cheaper than retrieval.** On SubQ Savant 1.4's 4M-token window, the entire 624-file ecosystem sits in one pinned KV-cached prefix (**`99.94%` warm hit**). Warm calls cost **$0.034–$0.035** and average **23.2% faster** (`179.4 s` vs `233.5 s`) than 128K grep + BM25 while jumping from **`0.6923` to `1.0000` Micro F1** (`+30.77 pts`).
+- **Prefix caching makes 3.005M context faster and cheaper than retrieval.** On SubQ Savant 1.4's 4M-token window, the entire 624-file ecosystem sits in one pinned KV-cached prefix (**`99.94%` warm hit**). Warm calls cost **`~$0.034`** (`$0.0339–$0.0348`) and average **23.2% faster** (`179.4 s` vs `233.5 s`) than 128K grep + BM25 while jumping from **`0.6923` to `1.0000` Micro F1** (`+30.77 pts`).
 
-| Proof Pillar | Scale | Savant 1.4 Whole-Context | 128K Baseline | Source |
-| :--- | :--- | :--- | :--- | :--- |
-| **3.005M Ecosystem** | 624 files · 3,005,450 tok | **1.0000 F1** · 3/3 EM · 99.94% warm | 0.6923 F1 · 1/3 EM · 0.0% cache | [`ecosystem_3m.json`](data/bench/ecosystem_3m.json) |
-| **19-Case Single-Repo** | 186 files · 865,882 tok | **0.9558 F1** · **88.31% DEEP R** · 82/93 EM | 0.8393 F1 · 61.04% DEEP R | [`benchmark.json`](data/benchmark.json) |
-| **13/13 5-Arm Parity** | 312 cand. · 75 DEEP | **0.9412 F1** · **0.9223 MCC** | Arm D: 0.7838 · Arm E: 0.7361 | [`arm_e_complete.json`](data/bench/arm_e_complete.json) |
-| **Exact McNemar** | Discordant pairs `(b, c)` | **`p = 1.943e-05`** (vs D & E DEEP) | **`p = 4.629e-07`** (all vs E) | [`stats_mcnemar.json`](data/bench/stats_mcnemar.json) |
-| **BACKTRACE Debug** | 6 mutants · 0 traces | **2/6 restored** (`M13:A`, `M04:A`) | Arm D: **0/6 restored** | [`backtrace.json`](data/bench/backtrace.json) |
-| **Real Upstream PRs** | 4 post-cutoff PRs | **4/4 (100%)** · 13/20 dual-root · **$0.1303** | Zero prior exposure | [`real_prs.json`](data/bench/real_prs.json) |
+| Proof Pillar | Scale | Savant 1.4 Whole-Context | Baseline / Comparison |
+| :--- | :--- | :--- | :--- |
+| **3.005M Ecosystem** ([`json`](data/bench/ecosystem_3m.json)) | 624 files · 3,005,450 tok (3 upstream mutations, 69 downstream tests) | **1.0000 F1** · 3/3 EM · 99.94% warm (`~$0.034`) | 0.6923 F1 · 1/3 EM · 0.0% cache |
+| **19-Case Single-Repo** ([`json`](data/benchmark.json)) | 186 files · 865,882 tok · 18,069 SQL | **0.9558 F1** · 88.31% DEEP R · **82/93** non-exc EM (`82/93 + 36/37 = 118/130`) | 0.8393 F1 · 61.04% DEEP R · 58/93 EM |
+| **13/13 5-Arm Parity** ([`json`](data/bench/arm_e_complete.json)) | 312 cand. · 75 DEEP | **0.9412 F1** · **100.0% P** · 0.9223 MCC | Arm D: 0.7838 · Arm E: 0.7361 |
+| **Exact McNemar** ([`json`](data/bench/stats_mcnemar.json)) | Discordant pairs `(b, c)` | **`p = 1.943e-05`** (vs D & E DEEP) | **`p = 4.629e-07`** (all vs E) |
+| **BACKTRACE Debug** ([`json`](data/bench/backtrace.json)) | 6 mutants · 0 traces | **2/6 restored** (`M13:A`, `M04:A`) | Arm D: **0/6 restored** |
+| **Real Upstream PRs** ([`json`](data/bench/real_prs.json)) | 4 post-cutoff PRs | **4/4 (100%)** · 13/20 dual-root · **$0.1303** | Zero prior exposure |
 
 ---
 
@@ -80,7 +80,38 @@ Upstream `tobymao/sqlglot@092da63c` (186 files) + downstream `TobikoData/sqlmesh
   <img src="docs/readme/benchmark-5arm-ablation.svg" alt="Orderful SVG benchmark card showing 19-case single-repo benchmark (Arm A 0.9558 F1 vs Arm D 0.8393), complete 13/13 mutant 5-arm parity (Arm A 0.9412, Arm D 0.7838, Arm E 0.7361, Blind 0.4972, Coverage 0.4478), and exact two-sided McNemar p-values (1.943e-05, 4.629e-07, 1.537e-08)." width="100%">
 </p>
 
-Pinned `tobymao/sqlglot@092da63c` (186 files, `3,437,879` chars, SHA-256 `966d014cd7d3dc214ac4ca45bef611a17aae73767cb22510968262e73656a627`, `865,882` real prompt tokens, `tests/` held out of the prompt). Graded deterministically against **18,069 SQL behaviors across 32 dialects**. Exact Arm A − comparator significance is computed via two-sided binomial tail on discordant pairs `(b, c)` under $H_0: p = 0.5$ in [`data/bench/stats_mcnemar.json`](data/bench/stats_mcnemar.json).
+Pinned `tobymao/sqlglot@092da63c` (186 files, `3,437,879` chars, SHA-256 `966d014cd7d3dc214ac4ca45bef611a17aae73767cb22510968262e73656a627`, `865,882` real prompt tokens, `tests/` held out of the prompt). Graded deterministically against **18,069 SQL behaviors across 31 SQL dialects (+ base dialect)**. Exact Arm A − comparator significance is computed via two-sided binomial tail on discordant pairs `(b, c)` under $H_0: p = 0.5$ in [`data/bench/stats_mcnemar.json`](data/bench/stats_mcnemar.json).
+
+<details>
+<summary><b>Complete 19-Case Per-Mutant Breakdown (M01–M13, R01–R06)</b></summary>
+
+<br>
+
+Computed directly from [`data/benchmark.json`](data/benchmark.json). Each case contains 24 candidate behaviors (`456` total, `130` flips: `93` non-exception SQL output changes + `37` exception flips; `77` DEEP). `Exact` counts exact output string matches on non-exception flips (Arm A total: `82/93` exact + `36/37` exception class = `118/130`).
+
+| Case | Site | Cand / Flips (DEEP) | Arm A F1 (Exact) | Arm D F1 (Exact) | Blind F1 (Exact) |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **M01** | `generator.py:5812` | 24 / 8 (8) | 1.0000 (0/8) | 1.0000 (0/8) | 0.7273 (0/8) |
+| **M02** | `optimizer/simplify.py:389` | 24 / 8 (8) | 1.0000 (8/8) | 0.0000 (0/8) | 0.0000 (0/8) |
+| **M03** | `dialects/dialect.py:385` | 24 / 7 (7) | 1.0000 (7/7) | 1.0000 (1/7) | 0.0000 (0/7) |
+| **M04** | `tokenizer_core.py:1109` | 24 / 5 (5) | 1.0000 (3/5) | 0.5714 (2/5) | 0.7500 (1/5) |
+| **M05** | `parser.py:11368` | 24 / 2 (2) | 1.0000 (2/2) | 1.0000 (2/2) | 0.0000 (0/2) |
+| **M06** | `parser.py:7773` | 24 / 5 (4) | 0.8889 (3/5) | 0.5714 (2/5) | 0.3704 (0/5) |
+| **M07** | `generator.py:6765` | 24 / 8 (5) | 1.0000 (8/8) | 1.0000 (8/8) | 1.0000 (8/8) |
+| **M08** | `generator.py:3383` | 24 / 8 (4) | 1.0000 (2/8) | 1.0000 (2/8) | 0.4000 (0/8) |
+| **M09** | `parser.py:2461` | 24 / 5 (4) | 1.0000 (0/5) | 0.8889 (0/5) | 0.9091 (0/5) |
+| **M10** | `parser.py:5306` | 24 / 10 (7) | 1.0000 (0/10) | 1.0000 (0/10) | 1.0000 (0/10) |
+| **M11** | `optimizer/scope.py:470` | 24 / 4 (4) | 1.0000 (3/4) | 1.0000 (4/4) | 1.0000 (4/4) |
+| **M12** | `optimizer/annotate_types.py:1027` | 24 / 11 (9) | 1.0000 (11/11) | 0.1667 (0/11) | 0.0000 (0/11) |
+| **M13** | `expressions/temporal.py:186` | 24 / 9 (8) | 0.0000 (0/9) | 0.3636 (2/9) | 0.0000 (0/9) |
+| **R01** | `generators/doris.py:893` | 24 / 2 (0) | 1.0000 (2/2) | 1.0000 (2/2) | 1.0000 (2/2) |
+| **R02** | `parsers/clickhouse.py:63` | 24 / 5 (0) | 1.0000 (5/5) | 1.0000 (5/5) | 1.0000 (5/5) |
+| **R03** | `generators/postgres.py:735` | 24 / 3 (0) | 1.0000 (3/3) | 1.0000 (3/3) | 1.0000 (3/3) |
+| **R04** | `generators/sqlite.py:31` | 24 / 10 (0) | 1.0000 (10/10) | 1.0000 (10/10) | 1.0000 (10/10) |
+| **R05** | `generators/presto.py:37` | 24 / 15 (1) | 1.0000 (15/15) | 1.0000 (15/15) | 0.9655 (14/15) |
+| **R06** | `dialects/materialize.py:2` | 24 / 5 (1) | 0.8889 (0/5) | 0.3333 (0/5) | 0.8889 (0/5) |
+
+</details>
 
 ---
 
@@ -94,56 +125,47 @@ All 6 screenshots below were captured live at `1440×900` (`2×` HiDPI → `2880
   <img src="docs/screenshots/hero-command-deck.png" alt="PRECOG Command Deck hero showing navbar badge SUBQ SAVANT 1.4 · 3.0M TOKENS, interactive Mental Execution Matrix, and verified benchmark KPIs." width="100%">
 </p>
 
-The landing deck ([`precog-savant.vercel.app`](https://precog-savant.vercel.app)) surfaces the live **`SUBQ SAVANT 1.4 · 3.0M TOKENS`** status pill, the interactive 6-layer Mental Execution Matrix (`LEX → PAR → AST → OPT → GEN → 31D`) across verified mutations (`M02`, `M04`, `M12`), and headline single-repo (`95.6% F1`, `88.3% DEEP recall`, `p = 1.94e-5`) and 3.005M cross-repo (`1.0000 Micro F1 vs 0.6923`, `99.94% warm cache`) KPIs.
+**Whole-Compiler Command Deck** — Live `SUBQ SAVANT 1.4 · 3.0M TOKENS` status pill, interactive 6-layer Mental Execution Matrix (`LEX → PAR → AST → OPT → GEN → 31 SQL dialects (+ base)`) across verified mutations (`M02`, `M04`, `M12`), and headline single-repo (`95.6% F1`, `88.3% DEEP recall`, `p = 1.94e-5`) and 3.005M cross-repo (`1.0000` vs `0.6923` Micro F1, `99.94%` warm cache) KPIs at [`precog-savant.vercel.app`](https://precog-savant.vercel.app).
 
-### 2 · The 128K Wall & Judges 3.0M Cross-Repo Ledger
+### 2 · The 128K Wall Scaling Instrument
 
-<table>
-<tr>
-<td width="50%" valign="top">
+<p align="center">
   <img src="docs/screenshots/wall-128k-ecosystem-3m.png" alt="The 128K Wall empirical scaling instrument comparing Arm D (0.6923), Arm E (0.7361), 866K Arm A (0.9558), and 3.005M Arm A (1.0000)." width="100%">
-  <br>
-  <sub><b>128K Wall Scaling Instrument</b> — Empirical F1 step-up from <code>0.6923</code> (128K BM25) and <code>0.7361</code> (Agentic Grep) to <code>0.9558</code> (866K) and <code>1.0000</code> (3.005M ecosystem, 624 files).</sub>
-</td>
-<td width="50%" valign="top">
+</p>
+
+**128K Wall Scaling Instrument** — Empirical F1 step-up from `0.6923` (128K BM25, 3M ecosystem) and `0.7361` (Agentic Grep, 13 mutants) to `0.9558` (866K, 19 cases) and `1.0000` (3.005M ecosystem, 624 files).
+
+### 3 · Judges Ledger · 3.0M Cross-Repo Proof
+
+<p align="center">
   <img src="docs/screenshots/judges-ecosystem-3m.png" alt="Judges Proof Ledger 3.0M Cross-Repo Proof tab comparing Arm A against Arm D across 69 real sqlmesh pytest tests." width="100%">
-  <br>
-  <sub><b>Judges Ledger · 3.0M Cross-Repo Tab (<code>/judges?tab=ecosystem</code>)</b> — Side-by-side verified table showing <code>12/0/0</code> (<code>1.0000 F1</code>, <code>3/3 EM</code>, <code>99.94% warm</code>) vs Arm D (<code>9/5/3</code>, <code>0.6923 F1</code>, <code>1/3 EM</code>).</sub>
-</td>
-</tr>
-</table>
+</p>
 
-### 3 · BACKTRACE Reverse Causality & Real Post-Cutoff Upstream PRs
+**Judges Ledger · 3.0M Cross-Repo Tab (`/judges?tab=ecosystem`)** — Side-by-side verified comparison of Arm A (`12/0/0`, `1.0000` F1, `3/3` EM, `99.94%` warm) vs Arm D (`9/5/3`, `0.6923` F1, `1/3` EM) across 69 real `sqlmesh` pytest tests.
 
-<table>
-<tr>
-<td width="50%" valign="top">
+### 4 · BACKTRACE Reverse Causality
+
+<p align="center">
   <img src="docs/screenshots/backtrace-real-receipts.png" alt="BACKTRACE reverse debugging sculptural split section showing M13:A exact line localization at sqlglot/expressions/temporal.py:186 with 99.88% warm cache." width="100%">
-  <br>
-  <sub><b>BACKTRACE Reverse Causality</b> — Given only failing SQL symptoms with zero stack trace, Savant 1.4 pinpoints <code>sqlglot/expressions/temporal.py:186</code> (<code>M13:A</code>, <code>99.88% warm</code>) and restores all <code>18,069/18,069</code> behaviors.</sub>
-</td>
-<td width="50%" valign="top">
+</p>
+
+**BACKTRACE Reverse Causality** — Given only failing SQL symptoms with zero stack trace, Savant 1.4 pinpoints `sqlglot/expressions/temporal.py:186` (`M13:A`, `99.88%` warm) and restores all `18,069/18,069` behaviors.
+
+### 5 · Judges Ledger · Real Upstream PRs & CLI
+
+<p align="center">
   <img src="docs/screenshots/judges-real-prs-cli.png" alt="Judges Proof Ledger Real Upstream PRs and CLI tab showing PR #9674 and PR #9672 cards with styled inline code pills and verified receipts." width="100%">
-  <br>
-  <sub><b>Judges Ledger · Real PRs &amp; CLI Tab (<code>/judges?tab=real-prs</code>)</b> — <code>4/4 (100%)</code> change-flag accuracy on live post-cutoff <code>sqlglot</code> PRs (#9674, #9672, #9667, #9671) for <code>$0.1303</code> total.</sub>
-</td>
-</tr>
-</table>
+</p>
 
-### 4 · Interactive Live Execution & BACKTRACE Chamber
+**Judges Ledger · Real PRs & CLI Tab (`/judges?tab=real-prs`)** — `4/4 (100%)` change-flag accuracy on live post-cutoff `sqlglot` PRs (`#9674`, `#9672`, `#9667`, `#9671`) for `$0.1303` total.
 
-<table>
-<tr>
-<td width="38%" valign="top">
-  <h4>Optical Glass Execution Chamber</h4>
-  <p>The <a href="https://precog-savant.vercel.app/live"><b>Live Lab (<code>/live</code>)</b></a> streams directly from the Render FastAPI backend (<code>precog-api-rhx4.onrender.com</code>).</p>
-  <p>Pick any of <b>48 server-allowlisted AST mutation sites</b> (<code>S01–S48</code>), run the full <code>865,882</code>-token cached Savant 1.4 pass against the <code>18,069</code>-behavior SQL oracle, or flip the toggle to <b>Reverse · BACKTRACE</b> to localize a hidden bug from symptoms alone.</p>
-</td>
-<td width="62%" valign="top">
+### 6 · Optical Glass Live Execution & BACKTRACE Chamber
+
+<p align="center">
   <img src="docs/screenshots/live-lab-chamber.png" alt="Interactive Live Savant 1.4 and BACKTRACE Lab showing the 16:9 optical glass laser chamber and 48 safe AST mutation sites." width="100%">
-</td>
-</tr>
-</table>
+</p>
+
+**Live Lab (`/live`)** — Streams directly from [`precog-api-rhx4.onrender.com`](https://precog-api-rhx4.onrender.com/health) across **48 server-allowlisted AST mutation sites** (`S01–S48`), running either the full `865,882`-token cached Savant 1.4 pass or **Reverse · BACKTRACE** localization from symptoms alone.
 
 ---
 
@@ -152,49 +174,49 @@ The landing deck ([`precog-savant.vercel.app`](https://precog-savant.vercel.app)
 ### Prefix-Cached 3.005M-Token Cross-Repo Lifecycle
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'background':'#111111','primaryColor':'#1A1A1A','primaryTextColor':'#F5F5F5','primaryBorderColor':'#EE3F23','lineColor':'#EE3F23','secondaryColor':'#1A1A1A','tertiaryColor':'#111111','actorBkg':'#1A1A1A','actorBorderColor':'#EE3F23','actorTextColor':'#FFFFFF','actorLineColor':'#666666','signalColor':'#EE3F23','signalTextColor':'#F5F5F5','noteBkgColor':'#EE3F23','noteTextColor':'#FFFFFF','noteBorderColor':'#EE3F23','labelBoxBkgColor':'#1A1A1A','labelTextColor':'#F5F5F5','sequenceNumberColor':'#FFFFFF','clusterBkg':'#141414','clusterBorder':'#2E2E2E'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#FFFFFF', 'primaryTextColor': '#111111', 'primaryBorderColor': '#111111', 'lineColor': '#1A1A1A', 'textColor': '#111111', 'signalTextColor': '#111111', 'actorTextColor': '#111111', 'actorBorder': '#1A1A1A', 'noteBkgColor': '#FFF1F0', 'noteTextColor': '#111111', 'noteBorderColor': '#E03E2D'}}}%%
 sequenceDiagram
     autonumber
-    participant Repo as sqlglot + sqlmesh
-    participant Packer as Deterministic Packer
-    participant Savant as Savant 1.4 (4M KV Cache)
-    participant Oracle as pytest Oracle (69 tests)
+    participant Repos as Repos
+    participant Packer as Packer
+    participant Savant as Savant 1.4
+    participant Oracle as Oracle
 
-    Repo->>Packer: Pin sqlglot (186 files) + sqlmesh (438 files)
-    Packer->>Savant: Cold E01 pass · 624 files (3,005,434 tok, SHA-256 d592e32a)
-    Savant-->>Packer: 6/6 exact failing sqlmesh tests · req_proxy_mxtvknjw_a1wchv
-    Note over Savant: Static 3,003,776-token prefix pinned in KV cache (99.94% warm hit)
-    Packer->>Savant: Warm E02 diff (3,005,465 tok · 3,003,776 cached · $0.0348)
-    Savant-->>Packer: 4/4 exact failing tests in 129.0 s
-    Packer->>Savant: Warm E03 diff (3,005,452 tok · 3,003,776 cached · $0.0339)
-    Savant-->>Packer: 2/2 exact failing tests in 106.3 s
-    Packer->>Oracle: Apply upstream diff & run 69 real sqlmesh unit tests
-    Oracle-->>Packer: Verified 1.0000 Micro F1 (12 TP, 0 FP, 0 FN, 3/3 Exact Match)
+    Repos->>Packer: Pin sqlglot (186) + sqlmesh (438 files)
+    Packer->>Savant: Cold E01 (3,005,434 tok, sha d592e32a)
+    Savant-->>Packer: 6/6 exact fails · req_proxy_mxtvknjw_a1wchv
+    Note over Savant: 3,003,776-tok prefix pinned (99.94% warm hit)
+    Packer->>Savant: Warm E02 (3,005,465 tok · $0.0348)
+    Savant-->>Packer: 4/4 exact fails in 129.0 s
+    Packer->>Savant: Warm E03 (3,005,452 tok · $0.0339)
+    Savant-->>Packer: 2/2 exact fails in 106.3 s
+    Packer->>Oracle: Apply diffs & run 69 sqlmesh pytest tests
+    Oracle-->>Packer: 1.0000 F1 (12 TP, 0 FP, 0 FN, 3/3 EM)
 ```
 <sub>Every 3.005M cross-repo call shares one deterministic 624-file prefix (`d592e32a...6215d`), achieving 99.94% warm KV reuse and lower average latency than 128K lexical retrieval.</sub>
 
 ### End-to-End System Topology
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'background':'#111111','primaryColor':'#1A1A1A','primaryTextColor':'#F5F5F5','primaryBorderColor':'#EE3F23','lineColor':'#EE3F23','secondaryColor':'#1A1A1A','tertiaryColor':'#111111','clusterBkg':'#141414','clusterBorder':'#2E2E2E','edgeLabelBackground':'#111111'}}}%%
-flowchart LR
-    subgraph Inputs["Codebase & Diff Sources"]
-        S1["Single-Repo Compiler<br/>sqlglot · 186 files · 866K tok"]
-        S2["Cross-Repo Ecosystem<br/>sqlglot + sqlmesh · 624 files · 3.005M tok"]
-        S3["Any Git Repo PR Diff<br/>precog check / GitHub Action"]
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#FFFFFF', 'primaryTextColor': '#111111', 'primaryBorderColor': '#111111', 'lineColor': '#1A1A1A', 'textColor': '#111111', 'signalTextColor': '#111111', 'actorTextColor': '#111111', 'actorBorder': '#1A1A1A', 'noteBkgColor': '#FFF1F0', 'noteTextColor': '#111111', 'noteBorderColor': '#E03E2D', 'clusterBkg': '#F8F8F8', 'clusterBorder': '#111111', 'edgeLabelBackground': '#FFFFFF'}}}%%
+flowchart TD
+    subgraph Inputs["1 · Codebase & Diff Sources"]
+        S1["Single-Repo · sqlglot (186 files · 866K tok)"]
+        S2["Cross-Repo · sqlglot + sqlmesh (624 files · 3.005M tok)"]
+        S3["Any Git Repo PR Diff (precog check / Action)"]
     end
 
-    subgraph Engine["PRECOG Execution & Verification"]
-        P["Deterministic Packer<br/>SHA-256 Pinned Prefix"]
-        SV["SubQ Savant 1.4<br/>4M Window · Prefix KV Cache"]
-        BT["BACKTRACE Engine<br/>Symptoms → file:line + Patch"]
-        CV["Deterministic Verifier<br/>18,069 SQL · pytest · AST Citations"]
+    subgraph Engine["2 · PRECOG Execution & Verification"]
+        P["Deterministic Packer (SHA-256 Prefix)"]
+        SV["SubQ Savant 1.4 (4M Window · KV Cache)"]
+        BT["BACKTRACE (Symptoms → file:line + Patch)"]
+        CV["Deterministic Verifier (18,069 SQL · pytest · AST)"]
     end
 
-    subgraph Surfaces["Live & CLI Surfaces"]
-        WEB["Next.js Command Deck<br/>precog-savant.vercel.app"]
-        API["FastAPI Sandbox<br/>precog-api-rhx4.onrender.com"]
-        GHA["PR Gate & Pytest Gen<br/>action.yml · precog check"]
+    subgraph Surfaces["3 · Live & CLI Surfaces"]
+        WEB["Next.js Deck · precog-savant.vercel.app"]
+        API["FastAPI Sandbox · precog-api-rhx4.onrender.com"]
+        GHA["PR Gate & Test Scaffold · action.yml"]
     end
 
     S1 --> P
@@ -222,10 +244,17 @@ flowchart LR
 
 Source: [`data/bench/failure_autopsy.json`](data/bench/failure_autopsy.json) & [`data/bench/failure_autopsy.md`](data/bench/failure_autopsy.md)
 
-| Case | Site & Receipt | Arm A | Arm D | Root Cause |
-| :--- | :--- | :---: | :---: | :--- |
-| **M13** | `temporal.py:186` · `req_proxy_mxtjiw2k_kvnp1p` | `0/9` (F1 `0.0000`) | `2/9` (F1 `0.3636`) | Forward mode missed all 9 flips (`!= 1` → `== 1`) in a 20.1 s pass; BACKTRACE (`M13:A`) localized line 186 and restored `18,069/18,069`. |
-| **M10** | `parser.py:5306` · `req_proxy_mxtj7cfl_uf2zd1` | `10/10` (F1 **`1.0000`**) | `10/10` (F1 `1.0000`) | Perfect flip detection and exception class (`ParseError`), `0/10` exact string due to formatted line/column traceback text. |
+### `M13` — `sqlglot/expressions/temporal.py:186` (`__init__`) · Complete Forward Miss, Full BACKTRACE Recovery
+
+- **Mutation & receipt:** Flipping `len(unit.parts) != 1` to `== 1` inside `DateTrunc.__init__` flips `9/24` candidates (`8` DEEP). Forward Arm A (`req_proxy_mxtjiw2k_kvnp1p`, `866,353` prompt / `866,304` cached tok, `20.054 s`, `$0.009335`) predicted **`0/9`** (`F1 = 0.0000`, `0` FP, `9` FN), while Arms D and E each caught `2/9` (`F1 = 0.3636`, `P = 1.0000`).
+- **Why it happened:** The guard inverts `Column` unit canonicalization across `DateTrunc` subclasses, leaking unquoted or misquoted unit tokens across **3 target dialects** (`exasol`, `teradata`, `postgres`) originating from **6 source dialects** (`presto`, `bigquery`, `tsql`, `spark`, `snowflake`, `databricks`) and **4 expression paths** (`LAST_DAY_OF_MONTH`, `DATE_TRUNC`, `EOMONTH`, `LAST_DAY`). For example, `presto→exasol` `LAST_DAY_OF_MONTH` emits `DATE_TRUNC("month", ...)` instead of `DATE_TRUNC('MONTH', ...)`, `bigquery→teradata` `DATE_TRUNC(..., WEEK)` emits raw `WEEK` instead of `'DAY'`, and `tsql→postgres` `EOMONTH(GETDATE())` emits bare `month` instead of `'MONTH'`. In a short `20.1 s` reasoning pass, forward Arm A under-predicted the downstream dialect unit-canonicalization cascade.
+- **Recovery in reverse mode:** When given those 9 failing SQL pairs with zero diff, BACKTRACE `M13:A` (`req_proxy_mxtnwt6z_6lyr6m`, `99.88%` cached, `166.428 s`, `$0.016629`) localized exact line `186` (`delta=0`) and was **`APPLIED`**, restoring **`18,069/18,069`** behaviors with `0` remaining flips. Arm D BACKTRACE (`req_proxy_mxto0hph_jzj6jy`) was rejected (`line_delta=6`).
+
+### `M10` — `sqlglot/parser.py:5306` (`_parse_table_hints`) · Perfect Flip Detection, Formatting & Timeout Limits
+
+- **Mutation & receipt:** Changing `self._parse_function() or self._parse_var(any_token=True)` to `and` flips `10/24` candidates (`7` DEEP). Forward Arm A (`req_proxy_mxtj7cfl_uf2zd1`, `866,011` prompt / `81,792` cached tok, `124.786 s`, `$0.082302`) — as well as Arm D, Arm E, and Blind — achieved **`10/10` flip detection (`F1 = 1.0000`, `0` FP, `0` FN)** and exact exception class (`ParseError`).
+- **Why exact match was `0/10`:** Every predicted flip returned `EXCEPTION: ParseError`, whereas the deterministic oracle checks the full formatted traceback string including dynamic character column offsets (e.g., `EXCEPTION: ParseError: Required keyword: 'expressions' missing for <class 'sqlglot.expressions.query.WithTableHint'>. Line 1, Col: 33.`).
+- **Why BACKTRACE returned `NO_PREDICTION`:** In reverse mode (`M10:A`), attempts 1–3 (`req_proxy_mxtnlkzv_zyro1w`, `req_proxy_mxtnqyks_8qs41z`, `req_proxy_mxtnwifb_6vct55`) each hit `finish_reason=length` after spending all `32,000` reasoning tokens before emitting content; attempt 4 (`req_proxy_mxto2e6w_x25zje`) hit `TimeoutError` after `2579.557 s`. Arm D (`req_proxy_mxtnlp0k_jlfxna`) emitted a plausible but incorrect diagnosis in `sqlglot/expressions/core.py:1324` (`Expr.error_messages`) and was `REJECTED_NON_OPERATOR_OR_NO_MATCH`.
 
 ---
 
@@ -233,15 +262,32 @@ Source: [`data/bench/failure_autopsy.json`](data/bench/failure_autopsy.json) & [
 
 Source: [`data/bench/backtrace.json`](data/bench/backtrace.json) · Given **only** failing SQL symptom pairs (`before → after`) with zero diff and zero stack traces, localize `file:line` and verify an operator-only patch across all **18,069** behaviors.
 
-| Run | `request_id` | Cache Hit % | Latency / Cost | Localization | Oracle Verdict |
+| Run | Full `request_id` | Cache Hit % | Latency / Cost | Localization | Oracle Verdict |
 | :--- | :--- | ---: | ---: | :--- | :--- |
 | **M13:A** | `req_proxy_mxtnwt6z_6lyr6m` | **99.88%** | 166.4 s · **$0.0166** | `temporal.py:186` (`delta=0`) | **APPLIED · 18,069/18,069** |
 | **M04:A** | `req_proxy_mxtngpza_dumz47` | 0.00% cold | 226.5 s · $0.0977 | `tokenizer_core.py:1122` (`truth:1109`) | **APPLIED · 18,069/18,069** |
-| **M09:A / M11:A / M12:A** | `mxtngq1l` / `mxtnpqlr` / `mxtpm43s` | up to **99.99%** | 126.6–225.5 s | `M12:A` same file; `M09`/`M11` miss | **3 REJECTED** |
-| **M10:A** | `req_proxy_mxto2e6w_x25zje` | — | 2579.6 s | Timeout / no prediction | **1 TIMEOUT** |
-| **Arm D (6 runs)** | `mxtngpzt` .. `mxto0hph` | 0.00% | 120.7–226.7 s | 0 exact line matches | **0/6 RESTORED** |
+| **M09:A** | `req_proxy_mxtngq1l_2ss8zb` | 1.89% | 203.8 s · $0.0944 | `tokenizer_core.py:756` (miss) | **REJECTED** |
+| **M11:A** | `req_proxy_mxtnpqlr_by3g08` | **99.95%** | 126.6 s · $0.0156 | `generators/exasol.py:176` (miss) | **REJECTED** |
+| **M12:A** | `req_proxy_mxtpm43s_gnm97s` | **99.99%** | 225.5 s · $0.0201 | `annotate_types.py:792` (`truth:1027`) | **REJECTED** |
+| **M10:A** | `req_proxy_mxto2e6w_x25zje` | — | 2579.6 s | Timeout / no prediction | **NO_PREDICTION (TIMEOUT)** |
+| **M04:D** | `req_proxy_mxtngpzt_dsqxpx` | 0.00% | 226.7 s · $0.0216 | `tokenizer_core.py:845` (`delta=264`) | **REJECTED** |
+| **M09:D** | `req_proxy_mxtnl3sp_a4rmhf` | 0.00% | 215.9 s · $0.0190 | `tokenizer_core.py:758` (miss) | **REJECTED** |
+| **M10:D** | `req_proxy_mxtnlp0k_jlfxna` | 0.00% | 215.8 s · $0.0211 | `expressions/core.py:1324` (miss) | **REJECTED** |
+| **M11:D** | `req_proxy_mxtnqbzh_l5wzj1` | 0.00% | 120.7 s · $0.0175 | `generators/exasol.py:174` (miss) | **REJECTED** |
+| **M12:D** | `req_proxy_mxtnsxc7_5inx0s` | 0.00% | 181.3 s · $0.0213 | `generator.py:4029` (miss) | **REJECTED** |
+| **M13:D** | `req_proxy_mxto0hph_jzj6jy` | 0.00% | 198.2 s · $0.0176 | `temporal.py:192` (`delta=6`) | **REJECTED** |
 
-> **Honest BACKTRACE tally:** Arm A **2/6 restored**, **3 rejected**, **1 timeout** vs Arm D **0/6 restored**.
+> **Verified reverse-patch excerpt — `M13:A` (`req_proxy_mxtnwt6z_6lyr6m`, `line_window` resolved at exact line `186`, oracle runtime `5.36 s`):**
+>
+> ```diff
+> --- a/sqlglot/expressions/temporal.py
+> +++ b/sqlglot/expressions/temporal.py
+> @@ -186,1 +186,1 @@
+> -            isinstance(unit, Column) and len(unit.parts) == 1
+> +            isinstance(unit, Column) and len(unit.parts) != 1
+> ```
+>
+> **Honest BACKTRACE tally:** Arm A **2/6 restored** (`M13:A`, `M04:A`), **3 rejected**, **1 timeout** vs Arm D **0/6 restored**.
 
 ---
 
@@ -373,9 +419,10 @@ Source: [`data/bench/real_prs.json`](data/bench/real_prs.json) · Evaluated stri
 <td valign="top">
   <ul>
     <li><b>Sample sizes:</b> 19 single-repo cases (456 candidates), 3 cross-repo upstream mutations (69 tests), 6 BACKTRACE mutants, 4 post-cutoff PRs.</li>
+    <li><b>Why Arm E trails Arm D:</b> Arm E (Agentic Grep, <code>73.6%</code> F1) scored below Arm D (128K BM25+Grep, <code>78.4%</code> F1) because grep-driven multi-turn search misses cross-file implicit callers when symbol names change across dialect inheritance hierarchies.</li>
     <li><b>Known misses:</b> Forward Arm A missed <code>M13</code> (9 FN); BACKTRACE had 1 timeout (<code>M10:A</code>) and 3 rejected patches.</li>
     <li><b>New-symbol citations:</b> Pre-PR base checkout verification flags methods introduced by the PR itself (e.g., PR #9672).</li>
-    <li><b>Cold vs warm 3.005M calls:</b> Cold pass takes 302.8 s ($0.3092); warm calls reuse 99.94% KV cache in 106.3–129.0 s ($0.0339–$0.0348).</li>
+    <li><b>Cold vs warm 3.005M calls:</b> Cold pass takes 302.8 s ($0.3092); warm calls reuse 99.94% KV cache in 106.3–129.0 s (~$0.034/call: $0.0348 E02, $0.0339 E03).</li>
   </ul>
 </td>
 </tr>
@@ -385,17 +432,32 @@ Source: [`data/bench/real_prs.json`](data/bench/real_prs.json) · Evaluated stri
 
 ## Drop-In `precog check` CLI & GitHub Action
 
-Run whole-repository behavioral regression prediction and deterministic citation verification on **any** git repository and unified diff — and emit a runnable pytest regression suite.
+Run whole-repository behavioral regression prediction and deterministic citation verification on **any** git repository and unified diff — and emit a **pytest regression test scaffold**. Default corpus cap is `--max-corpus-bytes 12800000` (`12.8MB` / `~3.2M tokens`), configurable per repository.
 
 ```bash
 export SUBQ_API_KEY="your-subq-api-key"
 
-# Predict regressions on a git range and emit a runnable pytest file
+# Predict regressions on a git range and emit a pytest regression test scaffold
 python3 -m precog check \
   --repo /path/to/your-repo \
   --diff origin/main...HEAD \
+  --max-corpus-bytes 12800000 \
   --out-test tests/test_precog_regression.py \
   --json
+```
+
+**Grounded `precog check` output excerpt** (formatted verbatim from [`data/bench/real_prs.json`](data/bench/real_prs.json) — upstream [`tobymao/sqlglot#9667`](https://github.com/tobymao/sqlglot/pull/9667), 3 of 11 findings shown):
+
+```text
+precog check — tobymao/sqlglot
+  diff:      pr-9667.diff (6 files, +88/-34 lines, 8,253 bytes)
+  impact:    BEHAVIORAL CHANGE
+  summary:   Binary LPAD/RPAD and binary concat rewritten; DPipe/Concat typing metadata added for BigQuery/Snowflake.
+  citations: 6/11 verified (54.5%)
+  receipt:   req=req_proxy_mxtvkr5q_dqyac7 prompt=760476 cached=758016 latency=332.738s cost=$0.023264
+  - [HIGH] R5: Binary RPAD/LPAD now truncates values longer than the target length (sqlglot/generators/duckdb.py:3660 DuckDBGenerator.pad_sql)
+  - [HIGH] R6: Binary pad with NULL length now returns NULL instead of the input (sqlglot/generators/duckdb.py:3670 DuckDBGenerator.pad_sql)
+  - [MEDIUM] R7: Binary pad is now exact instead of whole-pattern repeats (sqlglot/generators/duckdb.py:3661 DuckDBGenerator.pad_sql)
 ```
 
 Drop [`.github/workflows/precog-pr-gate.yml`](.github/workflows/precog-pr-gate.yml) into any repository (backed by the composite [`action.yml`](action.yml)):
@@ -415,7 +477,7 @@ jobs:
         with:
           fetch-depth: 0
       - run: git diff "${{ github.event.pull_request.base.sha }}...${{ github.sha }}" > /tmp/pr.diff
-      - uses: ./
+      - uses: mohamedwael201193/precog@main
         with:
           subq-api-key: ${{ secrets.SUBQ_API_KEY }}
           repo-path: .
