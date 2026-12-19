@@ -31,7 +31,7 @@ export function HeroCommandDeck({ data }: HeroCommandDeckProps) {
           <div className="lg:col-span-5">
             <div className="inline-flex items-center gap-2 rounded-[8px] border border-[#D4D4D4] bg-[#FFFFFF] px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#4A5565] pc-num">
               <span className="h-1.5 w-1.5 rounded-full bg-[#FA4616]" />
-              WHOLE-COMPILER &amp; ECOSYSTEM · 866K → 3.005M TOKENS
+              866K COMPILER · 3.005M ECOSYSTEM
             </div>
 
             <h1 className="mt-6 font-display text-[clamp(2.85rem,5vw,4.5rem)] font-normal leading-[1.0] tracking-[-0.03em] text-[#101828]">

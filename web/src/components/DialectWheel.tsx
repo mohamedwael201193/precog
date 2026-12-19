@@ -106,7 +106,14 @@ export function DialectWheel({
     >();
     for (const c of activeCase.candidates) {
       if (!c.oracle_changed) continue;
-      const slug = c.dst !== "default" ? c.dst : c.src;
+      const rawDst = (c.dst ?? "").split(",")[0].trim();
+      const rawSrc = (c.src ?? "").split(",")[0].trim();
+      const slug =
+        rawDst && rawDst !== "default"
+          ? rawDst
+          : rawSrc && rawSrc !== "default"
+            ? rawSrc
+            : "base";
       const cur = map.get(slug) ?? {
         flips: 0,
         aHits: 0,

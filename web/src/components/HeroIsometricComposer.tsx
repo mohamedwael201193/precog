@@ -48,12 +48,19 @@ export function HeroIsometricComposer({ data }: HeroIsometricComposerProps) {
     [featuredCases, selectedId, data.cases]
   );
 
-  // Map affected dialect -> flip count for the active case
+  // Map affected target dialect -> flip count for the active case
   const dialectCounts = useMemo(() => {
     const map = new Map<string, number>();
     for (const c of activeCase.candidates) {
       if (!c.oracle_changed) continue;
-      const d = c.dst !== "default" ? c.dst : c.src;
+      const rawDst = (c.dst ?? "").split(",")[0].trim();
+      const rawSrc = (c.src ?? "").split(",")[0].trim();
+      const d =
+        rawDst && rawDst !== "default"
+          ? rawDst
+          : rawSrc && rawSrc !== "default"
+            ? rawSrc
+            : "base";
       map.set(d, (map.get(d) ?? 0) + 1);
     }
     return map;
@@ -73,8 +80,7 @@ export function HeroIsometricComposer({ data }: HeroIsometricComposerProps) {
       const x = startX + col * (cellW + gap);
       const y = startY + row * (cellH + gap);
       const hits = dialectCounts.get(d.slug) ?? 0;
-      const isAffected =
-        hits > 0 || activeCase.affected_dialects.includes(d.slug);
+      const isAffected = hits > 0;
       return {
         ...d,
         col,
@@ -419,7 +425,7 @@ export function HeroIsometricComposer({ data }: HeroIsometricComposerProps) {
               className="font-display font-semibold pc-num"
               style={{ fontSize: "28px", letterSpacing: "-0.02em" }}
             >
-              95.6%
+              {(data.arms.A.overall.f1 * 100).toFixed(1)}%
             </text>
             <text
               x="162"

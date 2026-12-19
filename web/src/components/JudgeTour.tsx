@@ -20,7 +20,7 @@ export const TOUR_STEPS: {
   {
     id: 1,
     title: "Whole Compiler (186 Files)",
-    body: "The inner ribbon maps all 186 sqlglot Python files (3.43M chars, 866K tokens) into one SubQ Savant 1.4 pass—with tests/ completely held out.",
+    body: "The inner ribbon maps all 186 sqlglot Python files (3.44M chars, 866K tokens) into one SubQ Savant 1.4 pass—with tests/ completely held out.",
     action: { selectCaseId: "M02", setSheared: false, scrollToId: "workbench" },
   },
   {

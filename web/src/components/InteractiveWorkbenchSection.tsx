@@ -156,12 +156,12 @@ export function InteractiveWorkbenchSection({
 
   const filteredCandidates = useMemo(() => {
     return activeCase.candidates.filter((c) => {
-      if (
-        selectedDialect &&
-        c.dst !== selectedDialect &&
-        c.src !== selectedDialect
-      ) {
-        return false;
+      if (selectedDialect) {
+        const normDst = (c.dst ?? "").split(",")[0].trim() || "base";
+        const normSrc = (c.src ?? "").split(",")[0].trim() || "base";
+        if (normDst !== selectedDialect && normSrc !== selectedDialect) {
+          return false;
+        }
       }
       if (filterMode === "deep") return c.is_deep;
       if (filterMode === "flips") return c.oracle_changed;

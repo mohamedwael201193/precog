@@ -519,7 +519,7 @@ export function JudgesLedgerClient({
                       19-Case Benchmark · 5-Arm Ablation Table
                     </h2>
                     <span className="font-mono text-xs text-[#676767]">
-                      Source: data/benchmark.json &amp; data/receipts.json ·
+                      Source: data/benchmark.json &amp; data/bench/receipts.json ·
                       SHA-256 verified offline
                     </span>
                   </div>
@@ -742,8 +742,7 @@ export function JudgesLedgerClient({
                     <div className="rounded-[8px] border border-[#E5E5E5] bg-white p-5 shadow-subtle">
                       <div className="flex items-center justify-between mb-4">
                         <h3 className="font-sans text-sm font-semibold text-[#101828]">
-                          Per-Mutant Latency: Arm A (99.8% Cached) vs Arm D
-                          (128K)
+                          Per-Mutant Latency: Arm A (866K) vs Arm D (128K)
                         </h3>
                         <div className="flex items-center gap-3 font-mono text-[11px] text-[#676767]">
                           <span className="inline-flex items-center gap-1.5">

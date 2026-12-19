@@ -110,7 +110,7 @@ export function DocsClient({ data }: DocsClientProps) {
                     {
                       x: 8,
                       title: "sqlglot Corpus",
-                      sub: "186 files · 3.43M chars",
+                      sub: "186 files · 3.44M chars",
                       accent: "#1A1A1A",
                       fill: "#F5F5F5",
                     },
@@ -124,7 +124,7 @@ export function DocsClient({ data }: DocsClientProps) {
                     {
                       x: 328,
                       title: "Savant 1.4",
-                      sub: "99.8% cached · 1 pass",
+                      sub: "up to 99.8% cached",
                       accent: "#FA4616",
                       fill: "#FFF4F1",
                     },
@@ -222,7 +222,7 @@ export function DocsClient({ data }: DocsClientProps) {
                   <span className="text-[#676767]">Oracle Scope</span>
                   <span className="text-[#101828]">
                     {fmtNum(data.corpus.oracle_cases)} HEAD-passing behaviors
-                    across 31 dialects
+                    across 31 SQL dialects (+ base)
                   </span>
                 </div>
                 <div className="flex flex-wrap justify-between gap-2">
