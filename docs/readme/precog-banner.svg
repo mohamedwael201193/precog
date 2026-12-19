@@ -37,8 +37,7 @@
     <text x="76" y="48.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" letter-spacing="0.9" fill="#F0F0F0">SUBQ SAVANT 1.4 · 4M CONTEXT · ZERO TESTS EXECUTED</text>
 
     <!-- Brand wordmark -->
-    <text x="44" y="132" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="72" font-weight="800" letter-spacing="-2.4" fill="#FFFFFF">PRECOG</text>
-    <text x="334" y="122" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="50" font-weight="700" fill="#EE3F23">*</text>
+    <text x="44" y="132" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="72" font-weight="800" letter-spacing="-2.4" fill="#FFFFFF">PRECOG<tspan dy="-10" font-size="50" font-weight="700" letter-spacing="0" fill="#EE3F23">*</tspan></text>
 
     <!-- Sharp subtitle -->
     <text x="44" y="170" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" font-weight="600" letter-spacing="-0.4" fill="#F0F0F0">

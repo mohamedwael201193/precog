@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="580" viewBox="0 0 1200 580" role="img" aria-labelledby="life-title life-desc">
+  <title id="life-title">PRECOG Prefix-Cached 3.005M-Token Cross-Repo Execution Lifecycle</title>
+  <desc id="life-desc">Four-column sequence diagram showing deterministic packing of 624 Python files from sqlglot and sqlmesh into a single pinned 3,003,776-token KV cache prefix on SubQ Savant 1.4, achieving 99.94% warm cache hit rate, 179.4 s average latency (23.2% faster than 128K retrieval), and 1.0000 Micro F1 verified by 69 downstream sqlmesh pytest tests.</desc>
+  <defs>
+    <style>
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <linearGradient id="lifeLaser" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FA4616"/>
+      <stop offset="100%" stop-color="#DC2626"/>
+    </linearGradient>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#18181B"/>
+    </marker>
+    <marker id="arrowVermillion" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card Canvas -->
+  <rect x="0.5" y="0.5" width="1199" height="579" rx="16" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <rect x="28" y="0" width="96" height="3.5" rx="1.75" fill="url(#lifeLaser)"/>
+
+  <!-- Header Left -->
+  <text x="28" y="32" class="mono" font-size="12" font-weight="700" letter-spacing="1.0" fill="#DC2626">PREFIX-CACHED EXECUTION LIFECYCLE · 3.005M TOKENS · 624 FILES</text>
+  <text x="28" y="61" class="sans" font-size="24" font-weight="700" letter-spacing="-0.4" fill="#09090B">Cross-Repository KV-Cache Reuse (sqlglot + sqlmesh)</text>
+  <text x="28" y="83" class="mono" font-size="12" fill="#52525B">One deterministic prefix d592e32a · Cold E01 pins KV cache reused by warm E02 and E03</text>
+
+  <!-- Header Right Emerald Summary Pill -->
+  <rect x="836" y="21" width="336" height="60" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="1004" y="47" text-anchor="middle" class="mono" font-size="17" font-weight="700" fill="#059669">99.94% Warm Hit</text>
+  <text x="1004" y="68" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#047857">179.4 s avg (−23.2% vs 128K)</text>
+
+  <!-- Header Divider -->
+  <line x1="28" y1="98" x2="1172" y2="98" stroke="#E4E4E7" stroke-width="1"/>
+
+  <!-- Vertical Dashed Lifelines (behind actor pills, callout, and label halos) -->
+  <line x1="140" y1="150" x2="140" y2="526" stroke="#D4D4D8" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <line x1="440" y1="150" x2="440" y2="526" stroke="#D4D4D8" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <line x1="770" y1="150" x2="770" y2="526" stroke="#F5B7AB" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <line x1="1060" y1="150" x2="1060" y2="526" stroke="#A7F3D0" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+  <!-- 4 Top Actor Headers -->
+  <rect x="28" y="110" width="224" height="40" rx="8" fill="#FAFAFA" stroke="#D4D4D8" stroke-width="1"/>
+  <text x="140" y="134.5" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#09090B">Repos (sqlglot + sqlmesh)</text>
+
+  <rect x="332" y="110" width="216" height="40" rx="8" fill="#FAFAFA" stroke="#D4D4D8" stroke-width="1"/>
+  <text x="440" y="134.5" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#09090B">Deterministic Packer</text>
+
+  <rect x="672" y="110" width="196" height="40" rx="8" fill="#FFF7F5" stroke="#FA4616" stroke-width="1.25"/>
+  <text x="770" y="134.5" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#9A1B12">SubQ Savant 1.4</text>
+
+  <rect x="948" y="110" width="224" height="40" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.25"/>
+  <text x="1060" y="134.5" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#047857">pytest Oracle (69 tests)</text>
+
+  <!-- Step 1: Repos -> Packer -->
+  <rect x="76" y="166" width="428" height="20" rx="4" fill="#FFFFFF"/>
+  <text x="290" y="180.5" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#18181B">Pin 624 files · 12,104,570 chars · sqlglot/tests/ held out</text>
+  <circle cx="140" cy="192" r="4" fill="#18181B"/>
+  <line x1="140" y1="192" x2="438" y2="192" stroke="#18181B" stroke-width="1.75" marker-end="url(#arrowDark)"/>
+
+  <!-- Step 2: Packer -> Savant -->
+  <rect x="424" y="212" width="362" height="20" rx="4" fill="#FFFFFF"/>
+  <text x="605" y="226.5" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#9A1B12">Cold E01 · 3,005,434 tok · prefix SHA d592e32a</text>
+  <circle cx="440" cy="238" r="4" fill="#DC2626"/>
+  <line x1="440" y1="238" x2="768" y2="238" stroke="#DC2626" stroke-width="1.75" marker-end="url(#arrowVermillion)"/>
+
+  <!-- Step 3: Savant -> Packer (dashed) -->
+  <rect x="357" y="258" width="496" height="20" rx="4" fill="#FFFFFF"/>
+  <text x="605" y="272.5" text-anchor="middle" class="mono" font-size="12" font-weight="500" fill="#3F3F46">6/6 exact fails · 302.8 s · $0.3092 · req_proxy_mxtvknjw_a1wchv</text>
+  <circle cx="770" cy="284" r="4" fill="#18181B"/>
+  <line x1="770" y1="284" x2="442" y2="284" stroke="#3F3F46" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrowDark)"/>
+
+  <!-- Callout Band centered on Savant lane -->
+  <rect x="488" y="302" width="564" height="36" rx="8" fill="#FFF1F0" stroke="#FA4616" stroke-width="1.25"/>
+  <text x="770" y="324.5" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#9A1B12">KV PREFIX PINNED: 3,003,776 tok cached · 99.94% warm reuse · ~$0.034/warm call</text>
+
+  <!-- Step 4: Packer -> Savant -->
+  <rect x="346" y="352" width="518" height="20" rx="4" fill="#FFFFFF"/>
+  <text x="605" y="366.5" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#9A1B12">Warm E02 (3,005,465 tok · $0.0348) &amp; Warm E03 (3,005,452 tok · $0.0339)</text>
+  <circle cx="440" cy="378" r="4" fill="#DC2626"/>
+  <line x1="440" y1="378" x2="768" y2="378" stroke="#DC2626" stroke-width="1.75" marker-end="url(#arrowVermillion)"/>
+
+  <!-- Step 5: Savant -> Packer (dashed) -->
+  <rect x="392" y="398" width="426" height="20" rx="4" fill="#FFFFFF"/>
+  <text x="605" y="412.5" text-anchor="middle" class="sans" font-size="12" font-weight="500" fill="#3F3F46">E02: 4/4 exact fails (129.0 s) · E03: 2/2 exact fails (106.3 s)</text>
+  <circle cx="770" cy="424" r="4" fill="#18181B"/>
+  <line x1="770" y1="424" x2="442" y2="424" stroke="#3F3F46" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrowDark)"/>
+
+  <!-- Step 6: Packer -> Oracle -->
+  <rect x="520" y="444" width="460" height="20" rx="4" fill="#FFFFFF"/>
+  <text x="750" y="458.5" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#18181B">Apply 3 upstream sqlglot diffs &amp; run 69 sqlmesh pytest tests (1.918 s base)</text>
+  <circle cx="440" cy="470" r="4" fill="#18181B"/>
+  <line x1="440" y1="470" x2="1058" y2="470" stroke="#18181B" stroke-width="1.75" marker-end="url(#arrowDark)"/>
+
+  <!-- Step 7: Oracle -> Packer (dashed, emerald) -->
+  <rect x="528" y="490" width="444" height="20" rx="4" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="750" y="504.5" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#047857">1.0000 Micro F1 · 12 TP / 0 FP / 0 FN · 3/3 Exact Match</text>
+  <circle cx="1060" cy="516" r="4" fill="#059669"/>
+  <line x1="1060" y1="516" x2="442" y2="516" stroke="#059669" stroke-width="1.75" stroke-dasharray="6 4" marker-end="url(#arrowEmerald)"/>
+
+  <!-- Clean Footer -->
+  <line x1="28" y1="538" x2="1172" y2="538" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="28" y="562" class="mono" font-size="12" fill="#52525B">sqlglot@092da63c (186 files) + sqlmesh@6f9be725 (438 files) · Arm A total incl. cold: $0.377864</text>
+  <text x="1172" y="562" text-anchor="end" class="mono" font-size="12" fill="#52525B">6 HTTP 200 [DONE] · 23.2% faster than 128K RAG</text>
+</svg>

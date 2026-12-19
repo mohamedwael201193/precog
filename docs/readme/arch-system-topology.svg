@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="topo-title topo-desc">
+  <title id="topo-title">PRECOG End-to-End System Topology</title>
+  <desc id="topo-desc">Three-column architecture topology linking single-repo, cross-repo, and PR diff sources through the deterministic corpus packer, SubQ Savant 1.4 bidirectional engine, and deterministic oracles to the live web command deck, FastAPI sandbox, CLI and GitHub Action PR gate, and 67-receipt proof ledger.</desc>
+  <defs>
+    <style>
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <linearGradient id="topoLaser" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FA4616"/>
+      <stop offset="100%" stop-color="#DC2626"/>
+    </linearGradient>
+    <marker id="tArrowDark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#3F3F46"/>
+    </marker>
+    <marker id="tArrowVerm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#FA4616"/>
+    </marker>
+    <marker id="tArrowEmer" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card Canvas -->
+  <rect x="0.5" y="0.5" width="1199" height="559" rx="16" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <rect x="28" y="0" width="96" height="3.5" rx="1.75" fill="url(#topoLaser)"/>
+
+  <!-- Header -->
+  <text x="28" y="32" class="mono" font-size="12" font-weight="700" letter-spacing="1.0" fill="#DC2626">SYSTEM ARCHITECTURE · BIDIRECTIONAL ENGINE · VERIFIABLE SURFACES</text>
+  <text x="28" y="61" class="sans" font-size="24" font-weight="700" letter-spacing="-0.4" fill="#09090B">End-to-End PRECOG Topology</text>
+  <text x="28" y="83" class="mono" font-size="12" fill="#52525B">Deterministic packing · Pinned 4M KV prefix · Forward prediction &amp; reverse BACKTRACE</text>
+
+  <!-- Top Right Carbon Dark Pill -->
+  <rect x="850" y="21" width="322" height="58" rx="12" fill="#09090B"/>
+  <text x="1011" y="46" text-anchor="middle" class="mono" font-size="15" font-weight="700" fill="#FFFFFF">24/24 Offline Verify</text>
+  <text x="1011" y="67" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#34D399">67 API Receipts · HTTP 200</text>
+
+  <line x1="28" y1="98" x2="1172" y2="98" stroke="#E4E4E7" stroke-width="1"/>
+
+  <!-- Column Eyebrows -->
+  <text x="28" y="128" class="mono" font-size="12" font-weight="700" letter-spacing="0.8" fill="#52525B">1 · CODEBASE &amp; DIFF SOURCES</text>
+  <text x="416" y="128" class="mono" font-size="12" font-weight="700" letter-spacing="0.8" fill="#52525B">2 · CORE ENGINE (precog/)</text>
+  <text x="836" y="128" class="mono" font-size="12" font-weight="700" letter-spacing="0.8" fill="#52525B">3 · LIVE, CLI &amp; PROOF SURFACES</text>
+
+  <!-- ================= CONNECTORS (drawn behind cards) ================= -->
+  <!-- Gutter 1: Col 1 -> Packer (Card 2A) -->
+  <path d="M 364 192 L 414 192" fill="none" stroke="#3F3F46" stroke-width="1.6" marker-end="url(#tArrowDark)"/>
+  <path d="M 364 316 L 390 316 L 390 192" fill="none" stroke="#3F3F46" stroke-width="1.6"/>
+  <path d="M 364 440 L 390 440 L 390 316" fill="none" stroke="#3F3F46" stroke-width="1.6"/>
+  <circle cx="390" cy="192" r="3" fill="#3F3F46"/>
+  <circle cx="390" cy="316" r="3" fill="#3F3F46"/>
+
+  <!-- Inside Col 2: Packer -> Savant 1.4 <-> Verifier -->
+  <line x1="600" y1="242" x2="600" y2="264" stroke="#3F3F46" stroke-width="1.6" marker-end="url(#tArrowDark)"/>
+  <line x1="582" y1="366" x2="582" y2="388" stroke="#FA4616" stroke-width="1.6" marker-end="url(#tArrowVerm)"/>
+  <line x1="618" y1="390" x2="618" y2="368" stroke="#059669" stroke-width="1.6" marker-end="url(#tArrowEmer)"/>
+  <text x="572" y="382" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#9A1B12">PRECOG</text>
+  <text x="628" y="382" text-anchor="start" class="mono" font-size="12" font-weight="600" fill="#047857">BACKTRACE</text>
+
+  <!-- Gutter 2 Rail A: Savant 1.4 (2B) -> Web (3A) & FastAPI (3B) -->
+  <path d="M 784 316 L 802 316 L 802 180 L 834 180" fill="none" stroke="#FA4616" stroke-width="1.6" marker-end="url(#tArrowVerm)"/>
+  <path d="M 802 270 L 834 270" fill="none" stroke="#FA4616" stroke-width="1.6" marker-end="url(#tArrowVerm)"/>
+  <circle cx="802" cy="270" r="3" fill="#FA4616"/>
+
+  <!-- Gutter 2 Rail B: Verifier (2C) -> CLI/Action (3C) & Proof Ledger (3D) -->
+  <path d="M 784 440 L 816 440 L 816 360 L 834 360" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#tArrowEmer)"/>
+  <path d="M 816 440 L 816 450 L 834 450" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#tArrowEmer)"/>
+  <circle cx="816" cy="440" r="3" fill="#059669"/>
+
+  <!-- ================= COLUMN 1: SOURCES (x=28, w=336) ================= -->
+  <!-- Card 1A -->
+  <rect x="28" y="142" width="336" height="100" rx="10" fill="#FAFAFA" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="46" y="170" class="sans" font-size="14.5" font-weight="700" fill="#09090B">Single-Repo Compiler</text>
+  <text x="46" y="196" class="mono" font-size="12" font-weight="600" fill="#3F3F46">sqlglot · 186 files · 865,882 tok</text>
+  <text x="46" y="218" class="mono" font-size="12" fill="#52525B">31 SQL dialects (+ base) · tests/ held out</text>
+
+  <!-- Card 1B -->
+  <rect x="28" y="266" width="336" height="100" rx="10" fill="#FAFAFA" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="46" y="294" class="sans" font-size="14.5" font-weight="700" fill="#09090B">Cross-Repo Ecosystem</text>
+  <text x="46" y="320" class="mono" font-size="12" font-weight="600" fill="#3F3F46">sqlglot + sqlmesh · 624 files</text>
+  <text x="46" y="342" class="mono" font-size="12" fill="#52525B">3,005,450 avg tok · 69 pytest tests</text>
+
+  <!-- Card 1C -->
+  <rect x="28" y="390" width="336" height="100" rx="10" fill="#FAFAFA" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="46" y="418" class="sans" font-size="14.5" font-weight="700" fill="#09090B">Any Git Repo / PR Diff</text>
+  <text x="46" y="444" class="mono" font-size="12" font-weight="600" fill="#3F3F46">precog check CLI &amp; GitHub Action</text>
+  <text x="46" y="466" class="mono" font-size="12" fill="#52525B">Up to 12.8 MB (~3.2M tok) corpus cap</text>
+
+  <!-- ================= COLUMN 2: CORE ENGINE (x=416, w=368) ================= -->
+  <!-- Card 2A -->
+  <rect x="416" y="142" width="368" height="100" rx="10" fill="#FAFAFA" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="434" y="170" class="sans" font-size="14.5" font-weight="700" fill="#09090B">Deterministic Corpus Packer</text>
+  <text x="434" y="196" class="mono" font-size="12" font-weight="600" fill="#3F3F46">Sorted paths · SHA-256 prefix hash</text>
+  <text x="434" y="218" class="mono" font-size="12" fill="#52525B">Strict sqlglot/tests/ holdout</text>
+
+  <!-- Card 2B (highlighted vermillion) -->
+  <rect x="416" y="266" width="368" height="100" rx="10" fill="#FFF8F6" stroke="#FA4616" stroke-width="1.5"/>
+  <rect x="434" y="266" width="88" height="3.5" rx="1.75" fill="url(#topoLaser)"/>
+  <text x="434" y="294" class="sans" font-size="14.5" font-weight="700" fill="#9A1B12">SubQ Savant 1.4 Engine</text>
+  <text x="434" y="320" class="mono" font-size="12" font-weight="600" fill="#3F3F46">Forward PRECOG · Reverse BACKTRACE</text>
+  <text x="434" y="342" class="mono" font-size="12" fill="#52525B">4M window · 99.94% warm KV cache</text>
+
+  <!-- Card 2C (highlighted emerald) -->
+  <rect x="416" y="390" width="368" height="100" rx="10" fill="#F0FDF9" stroke="#059669" stroke-width="1.5"/>
+  <rect x="434" y="390" width="88" height="3.5" rx="1.75" fill="#059669"/>
+  <text x="434" y="418" class="sans" font-size="14.5" font-weight="700" fill="#047857">Deterministic Oracles &amp; Verifier</text>
+  <text x="434" y="444" class="mono" font-size="12" font-weight="600" fill="#3F3F46">18,069 SQL behaviors · pytest · AST</text>
+  <text x="434" y="466" class="mono" font-size="12" fill="#52525B">python3 -m precog verify (24/24 PASS)</text>
+
+  <!-- ================= COLUMN 3: SURFACES (x=836, w=336) ================= -->
+  <!-- Card 3A -->
+  <rect x="836" y="142" width="336" height="76" rx="10" fill="#FAFAFA" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="854" y="165" class="sans" font-size="14" font-weight="700" fill="#09090B">Web Command Deck &amp; Live Lab</text>
+  <text x="854" y="186" class="mono" font-size="12" font-weight="600" fill="#DC2626">precog-savant.vercel.app</text>
+  <text x="854" y="206" class="mono" font-size="12" fill="#52525B">/ · /live · /judges · /docs</text>
+
+  <!-- Card 3B -->
+  <rect x="836" y="232" width="336" height="76" rx="10" fill="#FAFAFA" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="854" y="255" class="sans" font-size="14" font-weight="700" fill="#09090B">FastAPI Live Sandbox</text>
+  <text x="854" y="276" class="mono" font-size="12" font-weight="600" fill="#3F3F46">precog-api-rhx4.onrender.com</text>
+  <text x="854" y="296" class="mono" font-size="12" fill="#52525B">Live Savant streams · S01-S48 AST sites</text>
+
+  <!-- Card 3C -->
+  <rect x="836" y="322" width="336" height="76" rx="10" fill="#FAFAFA" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="854" y="345" class="sans" font-size="14" font-weight="700" fill="#09090B">Drop-In CLI &amp; PR Gate</text>
+  <text x="854" y="366" class="mono" font-size="12" font-weight="600" fill="#3F3F46">precog check · action.yml</text>
+  <text x="854" y="386" class="mono" font-size="12" fill="#52525B">Composite GitHub Action · pytest scaffold</text>
+
+  <!-- Card 3D (carbon dark card) -->
+  <rect x="836" y="412" width="336" height="78" rx="10" fill="#09090B" stroke="#27272A" stroke-width="1"/>
+  <text x="854" y="436" class="sans" font-size="14" font-weight="700" fill="#FFFFFF">Cryptographic Proof Ledger</text>
+  <text x="854" y="457" class="mono" font-size="12" font-weight="600" fill="#34D399">67 HTTP 200 req_proxy_* receipts</text>
+  <text x="854" y="477" class="mono" font-size="12" fill="#D4D4D8">Frozen data/bench/*.json</text>
+
+  <!-- Footer -->
+  <line x1="28" y1="514" x2="1172" y2="514" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="28" y="538" class="mono" font-size="12" fill="#52525B">Single-repo SHA 966d014c · Cross-repo SHA d592e32a · 48 allowlisted AST sites (S01–S48)</text>
+  <text x="1172" y="538" text-anchor="end" class="mono" font-size="12" fill="#52525B">precog/ · api/ · web/ · action.yml</text>
+</svg>
