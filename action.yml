@@ -22,6 +22,10 @@ inputs:
     description: "Fail the workflow step when high-severity regressions are predicted."
     required: false
     default: "true"
+  max-corpus-bytes:
+    description: "Maximum packed repository corpus size in bytes (default 12800000, ~3.2M tokens)."
+    required: false
+    default: "12800000"
   python-version:
     description: "Python version to use."
     required: false
@@ -59,10 +63,12 @@ runs:
           EXTRA_ARGS+=(--no-fail)
         fi
         set +e
-        python3 "${{ github.action_path }}/check.py" \
+        export PYTHONPATH="${{ github.action_path }}${PYTHONPATH:+:${PYTHONPATH}}"
+        python3 "${{ github.action_path }}/precog/check.py" \
           --repo "${{ inputs.repo-path }}" \
           --diff "${{ inputs.diff-ref }}" \
           --out-test "${{ inputs.out-test }}" \
+          --max-corpus-bytes "${{ inputs.max-corpus-bytes }}" \
           --json "${EXTRA_ARGS[@]}" > "${REPORT_PATH}"
         EXIT_CODE=$?
         set -e

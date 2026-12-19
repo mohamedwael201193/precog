@@ -27,6 +27,43 @@ import {
   McNemarAutopsySection,
   Parity13Section,
 } from "./JudgesExtendedProofs";
+import backtraceRaw from "../../public/data/backtrace.json";
+
+interface BacktraceLedgerEntry {
+  case_id: string;
+  arm: string;
+  ok: boolean;
+  n_symptoms: number;
+  truth: {
+    file: string;
+    line: number;
+    function: string;
+  };
+  verification: {
+    status: string;
+    restored_all?: boolean;
+    behaviors_checked?: number;
+    localization?: {
+      exact_line?: boolean;
+      line_delta?: number | null;
+      resolution?: string;
+    };
+  };
+  receipt?: {
+    request_id?: string | null;
+    prompt_tokens?: number | null;
+    cached_tokens?: number | null;
+    total_s?: number | null;
+  };
+}
+
+const BACKTRACE_ENTRIES: BacktraceLedgerEntry[] = Object.values(
+  backtraceRaw as Record<string, BacktraceLedgerEntry>
+).sort((a, b) =>
+  a.case_id === b.case_id
+    ? a.arm.localeCompare(b.arm)
+    : a.case_id.localeCompare(b.case_id)
+);
 
 type CaseFilter = "all" | "a_wins" | "ties" | "misses";
 type JudgesTabId =
@@ -169,7 +206,7 @@ export function JudgesLedgerClient({
     {
       key: "E",
       label: "Arm E — Agentic Grep",
-      sublabel: "grep / read_file tools, ≤128K",
+      sublabel: "8-case subset · see 13/13 Parity",
       stats: data.arms.E,
     },
     {
@@ -806,6 +843,107 @@ export function JudgesLedgerClient({
 
                 {/* Complete 13/13 Mutant 5-Arm Parity */}
                 <Parity13Section armEComplete={extended.armEComplete} />
+
+                {/* 12-Run BACKTRACE Reverse-Causality Ledger */}
+                <section id="backtrace" className="scroll-mt-24 space-y-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h2 className="font-sans text-xl sm:text-2xl font-semibold text-[#101828]">
+                      12-Run BACKTRACE Reverse-Causality Ledger
+                    </h2>
+                    <span className="font-mono text-xs text-[#676767]">
+                      Source: data/bench/backtrace.json · 6 cases × 2 arms (A vs
+                      D)
+                    </span>
+                  </div>
+
+                  <div className="overflow-x-auto rounded-[8px] border border-[#E5E5E5] bg-white shadow-subtle">
+                    <table className="w-full border-collapse text-left font-mono text-xs pc-num">
+                      <thead>
+                        <tr className="border-b border-[#E5E5E5] bg-[#F5F5F5] text-[#4A5565]">
+                          <th className="px-4 py-3 font-semibold">Case / Arm</th>
+                          <th className="px-3 py-3 font-semibold">
+                            Ground Truth Site
+                          </th>
+                          <th className="px-3 py-3 font-semibold">Verdict</th>
+                          <th className="px-3 py-3 text-right">Localization</th>
+                          <th className="px-3 py-3 text-right">Restored</th>
+                          <th className="px-3 py-3">x-request-id</th>
+                          <th className="px-4 py-3 text-right">Latency</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#E5E5E5]">
+                        {BACKTRACE_ENTRIES.map((entry) => {
+                          const restored = Boolean(
+                            entry.verification?.restored_all
+                          );
+                          const loc = entry.verification?.localization;
+                          const locLabel = loc?.exact_line
+                            ? "exact (Δ=0)"
+                            : loc?.line_delta !== null &&
+                                loc?.line_delta !== undefined
+                              ? `Δ=${loc.line_delta} (${loc.resolution ?? "—"})`
+                              : loc?.resolution ?? "—";
+                          return (
+                            <tr
+                              key={`${entry.case_id}:${entry.arm}`}
+                              className={
+                                restored
+                                  ? "border-l-2 border-l-[#047857] bg-[#ECFDF5]/40"
+                                  : "hover:bg-[#FAFAFA]"
+                              }
+                            >
+                              <td className="px-4 py-3 font-semibold text-[#101828]">
+                                {entry.case_id}:{entry.arm}
+                              </td>
+                              <td className="px-3 py-3 text-[#364153]">
+                                {entry.truth.file.replace("sqlglot/", "")}:
+                                {entry.truth.line} ({entry.truth.function})
+                              </td>
+                              <td className="px-3 py-3">
+                                <span
+                                  className={`rounded px-2 py-0.5 text-[10px] font-bold ${
+                                    restored
+                                      ? "bg-[#ECFDF5] text-[#047857]"
+                                      : entry.verification.status ===
+                                          "NO_PREDICTION"
+                                        ? "bg-[#FEF2F2] text-[#B91C1C]"
+                                        : "bg-[#F5F5F5] text-[#4A5565]"
+                                  }`}
+                                >
+                                  {entry.verification.status}
+                                </span>
+                              </td>
+                              <td className="px-3 py-3 text-right text-[#364153]">
+                                {locLabel}
+                              </td>
+                              <td className="px-3 py-3 text-right font-semibold">
+                                {restored ? (
+                                  <span className="text-[#047857]">
+                                    {(
+                                      entry.verification.behaviors_checked ??
+                                      18069
+                                    ).toLocaleString()}
+                                    /18,069
+                                  </span>
+                                ) : (
+                                  <span className="text-[#676767]">—</span>
+                                )}
+                              </td>
+                              <td className="px-3 py-3 text-[#4A5565]">
+                                {entry.receipt?.request_id ?? "—"}
+                              </td>
+                              <td className="px-4 py-3 text-right text-[#364153]">
+                                {entry.receipt?.total_s != null
+                                  ? `${entry.receipt.total_s.toFixed(1)} s`
+                                  : "—"}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
 
                 {/* Per-Case Breakdown */}
                 <section id="cases" className="space-y-4">

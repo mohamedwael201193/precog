@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Leap #1: 3.0M-Token Cross-Repo Ecosystem Prediction Benchmark (sqlglot + sqlmesh).
+"""3.0M-Token Cross-Repo Ecosystem Prediction Benchmark (sqlglot + sqlmesh).
 
 Compares:
   - Arm A: Full ecosystem packed (~3.0M tokens: sqlglot/ + sqlmesh/ + sqlmesh/tests/)
@@ -12,11 +12,12 @@ tests (tests/core/test_dialect.py, test_schema_diff.py, test_macros.py) at basel
 and under each of 3 real upstream sqlglot diffs.
 
 Usage:
-  .venv/bin/python ecosystem_bench.py
+  SUBQ_API_KEY=... python3 scripts/ecosystem_bench.py --out data/bench/ecosystem_3m.json
 """
 
 from __future__ import annotations
 
+import argparse
 import ast
 import hashlib
 import json
@@ -32,11 +33,11 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
+REPO_ROOT = BASE_DIR.parent
 SQLGLOT_DIR = BASE_DIR / "sqlglot"
 SQLMESH_DIR = BASE_DIR / "sqlmesh"
 PYTEST_BIN = BASE_DIR / ".venv" / "bin" / "pytest"
-ENV_FILE = Path("/workspace/contextmax-hackathon/.env")
-OUT_JSON = BASE_DIR / "ecosystem_3m.json"
+DEFAULT_OUT_JSON = REPO_ROOT / "data" / "bench" / "ecosystem_3m.json"
 
 SUBQ_URL = os.environ.get("SUBQ_URL", "https://api.subq.ai/v1/chat/completions")
 SUBQ_MODEL = "subq-savant-1.4"
@@ -124,8 +125,15 @@ def load_api_key() -> str:
         v = (os.environ.get(name) or "").strip()
         if v:
             return v
-    if ENV_FILE.is_file():
-        for line in ENV_FILE.read_text(encoding="utf-8").splitlines():
+    candidates = [
+        Path.cwd() / ".env",
+        REPO_ROOT / ".env",
+        REPO_ROOT.parent / ".env",
+    ]
+    for env_file in candidates:
+        if not env_file.is_file():
+            continue
+        for line in env_file.read_text(encoding="utf-8").splitlines():
             line = line.strip()
             if not line or line.startswith("#") or "=" not in line:
                 continue
@@ -663,7 +671,22 @@ def aggregate_arm(case_results: list[dict], arm: str) -> dict:
     }
 
 
-def main() -> None:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Run the 3.0M-token cross-repo ecosystem benchmark (sqlglot + sqlmesh)."
+    )
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=DEFAULT_OUT_JSON,
+        help="Destination JSON path (default: data/bench/ecosystem_3m.json).",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = parse_args(argv)
+    out_json = args.out
     api_key = load_api_key()
     tests = collect_suite()
     valid_tests = set(tests)
@@ -788,8 +811,9 @@ def main() -> None:
         "summary": summary,
         "cases": results_cases,
     }
-    OUT_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    print(f"\n[done] Saved verified results to {OUT_JSON}", flush=True)
+    out_json.parent.mkdir(parents=True, exist_ok=True)
+    out_json.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print(f"\n[done] Saved verified results to {out_json}", flush=True)
     print(json.dumps(summary, indent=2), flush=True)
 
 

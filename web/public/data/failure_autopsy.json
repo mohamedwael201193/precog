@@ -192,8 +192,39 @@
           "inexact_true_positives": null
         }
       },
-      "backtrace_verdict": null,
-      "backtrace_summary": {}
+      "backtrace_verdict": "Arm A APPLIED (exact line 186, 18,069/18,069 restored, req_proxy_mxtnwt6z_6lyr6m); Arm D REJECTED_NON_OPERATOR_OR_NO_MATCH (line_delta=6, req_proxy_mxto0hph_jzj6jy)",
+      "backtrace_summary": {
+        "A": {
+          "status": "APPLIED",
+          "applied_at_line": 186,
+          "exact_line": true,
+          "line_delta": 0,
+          "restored_all": true,
+          "remaining_flips": 0,
+          "behaviors_checked": 18069,
+          "oracle_ms": 5355.2,
+          "request_id": "req_proxy_mxtnwt6z_6lyr6m",
+          "prompt_tokens": 865768,
+          "cached_tokens": 864768,
+          "total_s": 166.428,
+          "est_cost_usd": 0.016629
+        },
+        "D": {
+          "status": "REJECTED_NON_OPERATOR_OR_NO_MATCH",
+          "applied_at_line": null,
+          "exact_line": false,
+          "line_delta": 6,
+          "restored_all": false,
+          "remaining_flips": null,
+          "behaviors_checked": 18069,
+          "oracle_ms": null,
+          "request_id": "req_proxy_mxto0hph_jzj6jy",
+          "prompt_tokens": 121925,
+          "cached_tokens": 0,
+          "total_s": 198.205,
+          "est_cost_usd": 0.017587
+        }
+      }
     },
     "M10": {
       "case_id": "M10",
@@ -395,8 +426,32 @@
           "inexact_true_positives": null
         }
       },
-      "backtrace_verdict": null,
-      "backtrace_summary": {}
+      "backtrace_verdict": "Arm A NO_PREDICTION (3x finish_reason=length at 32k reasoning tokens + attempt 4 TimeoutError at 2579.557s, req_proxy_mxto2e6w_x25zje); Arm D REJECTED_NON_OPERATOR_OR_NO_MATCH (wrong file, req_proxy_mxtnlp0k_jlfxna)",
+      "backtrace_summary": {
+        "A": {
+          "status": "NO_PREDICTION",
+          "applied_at_line": null,
+          "exact_line": false,
+          "restored_all": false,
+          "attempts": 4,
+          "error": "TimeoutError: The read operation timed out",
+          "request_id": "req_proxy_mxto2e6w_x25zje",
+          "total_s": 2579.557
+        },
+        "D": {
+          "status": "REJECTED_NON_OPERATOR_OR_NO_MATCH",
+          "applied_at_line": null,
+          "exact_line": false,
+          "file_match": false,
+          "restored_all": false,
+          "behaviors_checked": 18069,
+          "request_id": "req_proxy_mxtnlp0k_jlfxna",
+          "prompt_tokens": 112543,
+          "cached_tokens": 0,
+          "total_s": 215.777,
+          "est_cost_usd": 0.021066
+        }
+      }
     }
   }
 }

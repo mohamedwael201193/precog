@@ -1,12 +1,12 @@
 # Honest Failure Autopsy — M13 & M10
 
-Grounded strictly in frozen benchmark receipts from `/workspace/contextmax-hackathon/precog/data/bench/` and completed 13/13 Arm E runs in `arm_e_complete.json`.
+Grounded strictly in frozen benchmark receipts from `data/bench/` and completed 13/13 Arm E runs in `arm_e_complete.json`.
 
 ## M13 — `sqlglot/expressions/temporal.py:186` (`__init__`)
 
 - **Candidates:** 24 (9 flips, 8 DEEP flips)
 - **Arm A receipt:** `req=req_proxy_mxtjiw2k_kvnp1p`, prompt=866353, cached=866304, latency=20.054s, cost=$0.009335
-- **BACKTRACE verdict:** `None`
+- **BACKTRACE verdict:** Arm A `APPLIED` (exact line 186, 18,069/18,069 behaviors restored, 0 remaining flips, `req=req_proxy_mxtnwt6z_6lyr6m`, 166.428s, 99.88% cached); Arm D `REJECTED_NON_OPERATOR_OR_NO_MATCH` (`line_delta=6`, `req=req_proxy_mxto0hph_jzj6jy`, 198.205s)
 
 ```diff
 --- a/sqlglot/expressions/temporal.py
@@ -50,7 +50,7 @@ Grounded strictly in frozen benchmark receipts from `/workspace/contextmax-hacka
 
 - **Candidates:** 24 (10 flips, 7 DEEP flips)
 - **Arm A receipt:** `req=req_proxy_mxtj7cfl_uf2zd1`, prompt=866011, cached=81792, latency=124.786s, cost=$0.082302
-- **BACKTRACE verdict:** `None`
+- **BACKTRACE verdict:** Arm A `NO_PREDICTION` (attempts 1–3 hit `finish_reason=length` at 32,000 reasoning tokens; attempt 4 `TimeoutError` after 2579.557s, `req=req_proxy_mxto2e6w_x25zje`); Arm D `REJECTED_NON_OPERATOR_OR_NO_MATCH` (`sqlglot/expressions/core.py:1324`, `req=req_proxy_mxtnlp0k_jlfxna`, 215.777s)
 
 ```diff
 --- a/sqlglot/parser.py

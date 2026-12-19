@@ -284,7 +284,7 @@ export function DocsClient({ data }: DocsClientProps) {
               <p className="text-[15px] leading-relaxed text-[#4A5565]">
                 Any judge can verify every SHA-256 hash, score metric, and
                 deterministic SQL oracle output offline in under 10 seconds with
-                zero API keys (13/13 checks):
+                zero API keys (24/24 checks):
               </p>
               <div className="relative rounded-[8px] border border-[#262626] bg-[#0A0A0A] p-5 font-mono text-xs text-[#E5E5E5]">
                 <button
@@ -408,11 +408,11 @@ export function DocsClient({ data }: DocsClientProps) {
                 local repository and git diff. Every predicted regression is
                 cross-checked deterministically against the checkout (file
                 existence, line range validity, and symbol presence), and
-                PRECOG optionally emits a ready-to-run{" "}
+                PRECOG optionally emits a{" "}
                 <code className="rounded-[6px] border border-[#E5E5E5] bg-[#F5F5F5] px-1.5 py-0.5 font-mono text-xs text-[#101828]">
                   pytest
                 </code>{" "}
-                regression file.
+                regression test scaffold.
               </p>
               <div className="rounded-[8px] border border-[#262626] bg-[#0A0A0A] p-5 font-mono text-xs text-[#E5E5E5]">
                 <pre className="overflow-x-auto leading-relaxed">{`SUBQ_API_KEY=... python3 -m precog check \\
@@ -434,12 +434,13 @@ export function DocsClient({ data }: DocsClientProps) {
                 </div>
                 <div className="rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] p-4">
                   <div className="font-semibold text-[#101828]">
-                    Auto-Generated Pytest
+                    Pytest Regression Scaffold
                   </div>
                   <p className="mt-1.5 font-sans text-xs leading-relaxed text-[#4A5565]">
                     Pass <code className="font-mono text-[#101828]">--out-test</code>{" "}
-                    to synthesize executable regression test stubs directly from
-                    predicted behavioral changes.
+                    to synthesize a pytest regression test scaffold (using{" "}
+                    <code className="font-mono text-[#101828]">pytest.xfail</code>)
+                    directly from predicted behavioral changes.
                   </p>
                 </div>
                 <div className="rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] p-4">
@@ -491,7 +492,7 @@ jobs:
         with:
           fetch-depth: 0
       - run: git diff "\${{ github.event.pull_request.base.sha }}...\${{ github.sha }}" > /tmp/pr.diff
-      - uses: ./
+      - uses: mohamedwael201193/precog@main
         with:
           subq-api-key: \${{ secrets.SUBQ_API_KEY }}
           repo-path: .

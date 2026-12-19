@@ -1,7 +1,7 @@
 """Repo-agnostic `precog check` CLI for whole-repo behavioral regression prediction.
 
 Usage:
-    python check.py --repo <path> --diff <file|git-ref> [--out-test <path>] [--json]
+    python3 -m precog check --repo <path> --diff <file|git-ref> [--out-test <path>] [--max-corpus-bytes <bytes>] [--json]
 
 Features:
 - Packs any git repository into SubQ Savant 1.4 context, respecting .gitignore and skipping
@@ -9,7 +9,7 @@ Features:
 - Predicts concrete behavioral regressions with cited file paths, line numbers, and symbols.
 - Runs a deterministic citation verifier against the local repository checkout so every
   cited file, line number, and symbol is transparently verified or flagged.
-- Generates a runnable pytest regression test file documenting each predicted regression.
+- Generates a pytest regression test scaffold documenting each predicted regression.
 - Accepts an injected client object for offline unit testing without network calls.
 """
 
@@ -32,7 +32,7 @@ from typing import Any, Callable, Protocol
 DEFAULT_SUBQ_URL = os.environ.get("SUBQ_URL", "https://api.subq.ai/v1/chat/completions")
 DEFAULT_MODEL = "subq-savant-1.4"
 DEFAULT_MAX_FILE_BYTES = 200_000
-DEFAULT_MAX_CORPUS_BYTES = 3_600_000
+DEFAULT_MAX_CORPUS_BYTES = 12_800_000
 TOKENS_PER_CHAR_EST = 0.25
 
 PRICE_INPUT_PER_M = 0.10
@@ -473,10 +473,10 @@ def generate_pytest_file(
     repo_name: str,
     diff_source: str,
 ) -> str:
-    """Generate a runnable pytest regression test file from predicted regressions."""
+    """Generate a pytest regression test scaffold from predicted regressions."""
     ver_by_id = {d["regression_id"]: d for d in verification.get("details", [])}
     lines = [
-        '"""Auto-generated behavioral regression checks by precog check.',
+        '"""Auto-generated behavioral regression test scaffold by precog check.',
         "",
         f"Repository: {repo_name}",
         f"Diff source: {diff_source}",
@@ -525,9 +525,11 @@ def generate_pytest_file(
             f"    before_behavior = {before!r}",
             f"    after_behavior = {after!r}",
             f"    citation_verified = {bool(ver.get('verified'))!r}",
-            "    assert example_input or before_behavior != after_behavior or True",
-            "    if before_behavior and after_behavior and before_behavior == after_behavior:",
-            '        pytest.skip("No behavioral delta predicted between before and after.")',
+            "    _ = (example_input, before_behavior, after_behavior, citation_verified)",
+            "    pytest.xfail(",
+            '        "Predicted behavioral change scaffold — replace with concrete assertion "',
+            '        "for your repo\'s test harness"',
+            "    )",
             "",
         ]
     return "\n".join(lines)
@@ -767,7 +769,13 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="precog check", description="Predict behavioral regressions across a full repository.")
     p.add_argument("--repo", required=True, help="Path to git repository root.")
     p.add_argument("--diff", required=True, help="Path to unified diff file or git ref/range (e.g. HEAD~1..HEAD).")
-    p.add_argument("--out-test", default=None, help="Optional output path for generated pytest regression file.")
+    p.add_argument("--out-test", default=None, help="Optional output path for generated pytest regression test scaffold.")
+    p.add_argument(
+        "--max-corpus-bytes",
+        type=int,
+        default=DEFAULT_MAX_CORPUS_BYTES,
+        help=f"Maximum packed corpus size in bytes (default: {DEFAULT_MAX_CORPUS_BYTES}, ~3.2M tokens).",
+    )
     p.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
     p.add_argument("--no-fail", action="store_true", help="Always exit 0 even when high-severity regressions are found.")
     return p
@@ -777,7 +785,12 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     try:
-        result = run_check(args.repo, args.diff, out_test=args.out_test)
+        result = run_check(
+            args.repo,
+            args.diff,
+            out_test=args.out_test,
+            max_corpus_bytes=args.max_corpus_bytes,
+        )
     except Exception as exc:  # noqa: BLE001
         if args.as_json:
             print(json.dumps({"error": str(exc)}))

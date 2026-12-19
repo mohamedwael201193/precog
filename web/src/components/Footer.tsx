@@ -140,7 +140,7 @@ export function Footer({ corpusSha256 = DEFAULT_SHA }: FooterProps) {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/judges#backtrace" className="hover:text-[#000000] transition-colors">
+                  <Link href="/judges?tab=overview#backtrace" className="hover:text-[#000000] transition-colors">
                     12-Run BACKTRACE
                   </Link>
                 </li>

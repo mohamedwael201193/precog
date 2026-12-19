@@ -130,11 +130,26 @@ def test_run_check_end_to_end_and_generates_runnable_pytest(tmp_path: Path) -> N
     assert result["verification"]["verified_citations"] == 1
     assert result["verification"]["unverified_citations"] == 0
     assert out_test.is_file()
+    generated_src = out_test.read_text(encoding="utf-8")
+    assert "import pytest" in generated_src
+    assert "pytest.xfail(" in generated_src
+    assert "or True" not in generated_src
+    assert "divide(5, 2)" in generated_src
+    assert "before_behavior = '2.5'" in generated_src
+    assert "after_behavior = '2'" in generated_src
     assert len(fake.calls) == 1
     assert "src/calc.py" in fake.calls[0][1]["content"]
 
     proc = subprocess.run([sys.executable, "-m", "pytest", "-q", str(out_test)], capture_output=True, text=True)
     assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert "xfailed" in proc.stdout.lower()
+
+
+def test_default_max_corpus_bytes_and_cli_flag() -> None:
+    assert check.DEFAULT_MAX_CORPUS_BYTES == 12_800_000
+    parser = check.build_parser()
+    parsed = parser.parse_args(["--repo", ".", "--diff", "HEAD~1..HEAD", "--max-corpus-bytes", "6400000"])
+    assert parsed.max_corpus_bytes == 6_400_000
 
 
 def test_load_diff_from_git_ref(tmp_path: Path) -> None:

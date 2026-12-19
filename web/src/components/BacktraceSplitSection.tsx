@@ -235,7 +235,7 @@ export function BacktraceSplitSection() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/judges#backtrace"
+                href="/judges?tab=overview#backtrace"
                 className="pc-btn-sheen pc-btn-carbon px-5 py-3.5 text-[14px] uppercase"
               >
                 Inspect All {TOTAL_RUNS} Runs

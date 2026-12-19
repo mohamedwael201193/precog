@@ -6,10 +6,15 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
+  pull-requests: read
+
+concurrency:
+  group: precog-pr-gate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   precog-check:
+    name: Precog Behavioral Regression Gate
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -17,11 +22,25 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Check SUBQ_API_KEY availability
+        id: key-check
+        env:
+          SUBQ_API_KEY: ${{ secrets.SUBQ_API_KEY }}
+        run: |
+          if [ -n "${SUBQ_API_KEY:-}" ]; then
+            echo "has_key=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_key=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::SUBQ_API_KEY secret is not configured for this PR (e.g., fork PR); skipping live Savant behavioral gate."
+          fi
+
       - name: Generate PR diff
+        if: steps.key-check.outputs.has_key == 'true'
         run: git diff "${{ github.event.pull_request.base.sha }}...${{ github.sha }}" > /tmp/pr.diff
 
       - name: Run Precog behavioral regression check
         id: precog
+        if: steps.key-check.outputs.has_key == 'true'
         uses: ./
         with:
           subq-api-key: ${{ secrets.SUBQ_API_KEY }}
@@ -30,8 +49,8 @@ jobs:
           out-test: precog-generated-tests/test_precog_regression.py
           fail-on-high: "true"
 
-      - name: Upload Precog report and generated pytest file
-        if: always()
+      - name: Upload Precog report and generated pytest scaffold
+        if: always() && steps.key-check.outputs.has_key == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: precog-pr-report

@@ -68,6 +68,8 @@ def cmd_check(a) -> int:
     argv = ["--repo", a.repo, "--diff", a.diff]
     if a.out_test:
         argv.extend(["--out-test", a.out_test])
+    if a.max_corpus_bytes is not None:
+        argv.extend(["--max-corpus-bytes", str(a.max_corpus_bytes)])
     if a.as_json:
         argv.append("--json")
     if a.no_fail:
@@ -139,7 +141,13 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("check", help="predict behavioral regressions across a full repository")
     s.add_argument("--repo", required=True, help="Path to git repository root.")
     s.add_argument("--diff", required=True, help="Path to unified diff file or git ref/range (e.g. HEAD~1..HEAD).")
-    s.add_argument("--out-test", default=None, help="Optional output path for generated pytest regression file.")
+    s.add_argument("--out-test", default=None, help="Optional output path for generated pytest regression test scaffold.")
+    s.add_argument(
+        "--max-corpus-bytes",
+        type=int,
+        default=12_800_000,
+        help="Maximum packed corpus size in bytes (default: 12800000, ~3.2M tokens).",
+    )
     s.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
     s.add_argument("--no-fail", action="store_true", help="Always exit 0 even when high-severity regressions are found.")
     s.set_defaults(fn=cmd_check)

@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-verify:
+    name: Python Tests & Receipt Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]" pyyaml
+
+      - name: Run pytest suite
+        run: pytest -q
+
+      - name: Verify 24/24 benchmark receipt integrity checks
+        run: python3 -m precog verify
+
+      - name: Verify CLI entrypoints and external invocation
+        run: |
+          python3 -m precog check --help
+          python3 scripts/ecosystem_bench.py --help
+          (cd /tmp && PYTHONPATH="${{ github.workspace }}" python3 "${{ github.workspace }}/precog/check.py" --help)
+
+      - name: Validate action.yml and workflow YAML
+        run: |
+          python3 - <<'PY'
+          import pathlib, yaml
+
+          action_path = pathlib.Path("action.yml")
+          action = yaml.safe_load(action_path.read_text(encoding="utf-8"))
+          assert action and action.get("runs", {}).get("using") == "composite", "Invalid action.yml"
+          assert pathlib.Path("precog/check.py").is_file(), "precog/check.py missing"
+
+          for wf in sorted(pathlib.Path(".github/workflows").glob("*.yml")):
+              parsed = yaml.safe_load(wf.read_text(encoding="utf-8"))
+              assert isinstance(parsed, dict) and "jobs" in parsed, f"Invalid workflow: {wf}"
+              print(f"OK: {wf}")
+          print("OK: action.yml + precog/check.py")
+          PY
+
+  web-build:
+    name: Web Production Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install web dependencies
+        run: npm ci
+
+      - name: Build production bundle
+        run: npm run build
