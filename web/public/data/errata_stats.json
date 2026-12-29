@@ -1,0 +1,213 @@
+{
+  "addendum": "Post-deadline Savant 1.5 addendum, 2026-12-29 UTC. Derived from frozen artifacts at commit 14a2b6d.",
+  "frozen_commit": "14a2b6df172da146223d13ec70604260c54a90e4",
+  "case_level_sign_tests": {
+    "A_vs_D": {
+      "cases": 19,
+      "wins": 6,
+      "losses": 1,
+      "ties": 12,
+      "p_two_sided": 0.125,
+      "display": "6W/1L/12T",
+      "p_display": "0.125"
+    },
+    "A_vs_blind": {
+      "cases": 19,
+      "wins": 10,
+      "losses": 0,
+      "ties": 9,
+      "p_two_sided": 0.001953125,
+      "display": "10W/0L/9T",
+      "p_display": "0.00195"
+    },
+    "A_vs_E_13": {
+      "cases": 13,
+      "wins": 5,
+      "losses": 1,
+      "ties": 7,
+      "p_two_sided": 0.21875,
+      "display": "5W/1L/7T",
+      "p_display": "0.219"
+    },
+    "A_vs_D_13": {
+      "cases": 13,
+      "wins": 5,
+      "losses": 1,
+      "ties": 7,
+      "p_two_sided": 0.21875,
+      "display": "5W/1L/7T",
+      "p_display": "0.219"
+    },
+    "A_vs_blind_13": {
+      "cases": 13,
+      "wins": 9,
+      "losses": 0,
+      "ties": 4,
+      "p_two_sided": 0.00390625,
+      "display": "9W/0L/4T",
+      "p_display": "0.00391"
+    },
+    "A_vs_D_reverts": {
+      "cases": 6,
+      "wins": 1,
+      "losses": 0,
+      "ties": 5,
+      "p_two_sided": 1.0,
+      "display": "1W/0L/5T",
+      "p_display": "1.000"
+    },
+    "A_vs_blind_reverts": {
+      "cases": 6,
+      "wins": 1,
+      "losses": 0,
+      "ties": 5,
+      "p_two_sided": 1.0,
+      "display": "1W/0L/5T",
+      "p_display": "1.000"
+    }
+  },
+  "groups": {
+    "mutants": {
+      "cases": 13,
+      "flips": 90,
+      "deep_flips": 75,
+      "A": {
+        "tp": 80,
+        "fp": 0,
+        "fn": 10,
+        "f1": 0.9412
+      },
+      "D": {
+        "tp": 58,
+        "fp": 0,
+        "fn": 32,
+        "f1": 0.7838
+      },
+      "blind": {
+        "tp": 45,
+        "fp": 46,
+        "fn": 45,
+        "f1": 0.4972
+      },
+      "coverage": {
+        "tp": 90,
+        "fp": 222,
+        "fn": 0,
+        "f1": 0.4478
+      }
+    },
+    "reverts": {
+      "cases": 6,
+      "flips": 40,
+      "deep_flips": 2,
+      "A": {
+        "tp": 39,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.9873
+      },
+      "D": {
+        "tp": 36,
+        "fp": 0,
+        "fn": 4,
+        "f1": 0.9474
+      },
+      "blind": {
+        "tp": 38,
+        "fp": 0,
+        "fn": 2,
+        "f1": 0.9744
+      },
+      "coverage": {
+        "tp": 40,
+        "fp": 104,
+        "fn": 0,
+        "f1": 0.4348
+      }
+    }
+  },
+  "per_flip_mcnemar": {
+    "A_vs_D_deep": "1.943e-05",
+    "A_vs_E_deep": "1.943e-05",
+    "A_vs_E_all": "4.629e-07",
+    "A_vs_blind_deep": "1.537e-08",
+    "deep_a_only": 23,
+    "all_a_only": 27,
+    "top_cases": [
+      "M02",
+      "M12"
+    ],
+    "top_cases_deep_a_only": 16,
+    "top_cases_all_a_only": 18
+  },
+  "ecosystem": {
+    "cases": 3,
+    "tests": 69,
+    "pytest_s": 1.918,
+    "test_files_in_prompt": 190,
+    "a_total": 0.377864,
+    "d_total": 0.066404,
+    "cost_ratio": 5.69,
+    "a_mean_s": 179.366,
+    "d_mean_s": 233.45,
+    "warm_a_mean_s": 117.638,
+    "warm_d_mean_s": 240.566,
+    "calls": [
+      {
+        "id": "E01",
+        "warm": false,
+        "a_cost": 0.309207,
+        "d_cost": 0.02041,
+        "a_s": 302.82,
+        "d_s": 219.217
+      },
+      {
+        "id": "E02",
+        "warm": true,
+        "a_cost": 0.034788,
+        "d_cost": 0.023495,
+        "a_s": 129.027,
+        "d_s": 239.974
+      },
+      {
+        "id": "E03",
+        "warm": true,
+        "a_cost": 0.033869,
+        "d_cost": 0.022499,
+        "a_s": 106.25,
+        "d_s": 241.159
+      }
+    ]
+  },
+  "real_prs": {
+    "n": 4,
+    "flag_matches": 4,
+    "always_yes": 3,
+    "strict": 10,
+    "dual_root": 13,
+    "citations": 20,
+    "pr9667_findings": 11,
+    "pr9667_pad_findings": [
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9",
+      "R10"
+    ]
+  },
+  "oracle": {
+    "modules": 32,
+    "runtime_s": 4.9,
+    "parameter_only": {
+      "bigquery": 596,
+      "dax": 1,
+      "spark2": 162
+    }
+  },
+  "receipts": {
+    "first_stamped": "2026-12-18T22:00:01Z",
+    "last_stamped": "2026-12-19T00:11:01Z",
+    "stamped": 33
+  }
+}
