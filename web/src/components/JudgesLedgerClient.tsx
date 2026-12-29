@@ -106,7 +106,7 @@ const TABS: {
   },
   {
     id: "ecosystem",
-    label: "3.0M Cross-Repo Proof",
+    label: "3.0M Cross-Repo Demo",
     shortLabel: "3.0M Cross-Repo",
     icon: Layers,
   },
@@ -118,8 +118,8 @@ const TABS: {
   },
   {
     id: "mcnemar",
-    label: "McNemar & Autopsy",
-    shortLabel: "McNemar & Autopsy",
+    label: "Statistics & Autopsy",
+    shortLabel: "Stats & Autopsy",
     icon: Scale,
   },
   {

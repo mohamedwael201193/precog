@@ -37,7 +37,7 @@ export function DialectMarquee() {
     >
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
         <p className="mb-5 text-center font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#4A5565] pc-num">
-          VERIFIED ACROSS 31 PRODUCTION SQL DIALECTS · 18,069 DETERMINISTIC BEHAVIORS
+          32 DIALECT TEST MODULES · 18,069 DETERMINISTIC BEHAVIORS
         </p>
       </div>
 

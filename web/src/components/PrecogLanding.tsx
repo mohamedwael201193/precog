@@ -26,14 +26,14 @@ export function PrecogLanding({ data, extended }: PrecogLandingProps) {
         {/* 1. HeroCommandDeck (3.005M + 866K KPIs) */}
         <HeroCommandDeck data={data} />
 
-        {/* 2. Wall128KSection (interactive 128K WALL -> 3.0M instrument) */}
+        {/* 2. Within-benchmark comparison */}
         <Wall128KSection
           data={data}
           ecosystem={extended.ecosystem}
           armEComplete={extended.armEComplete}
         />
 
-        {/* 3. InteractiveWorkbenchSection (31-dialect wheel + shear toggle + thermal receipt) */}
+        {/* 3. InteractiveWorkbenchSection (dialect wheel + shear toggle + thermal receipt) */}
         <InteractiveWorkbenchSection data={data} />
 
         {/* 4. BacktraceSplitSection (sculptural hero + M13:A / M04:A toggle) */}
@@ -59,8 +59,8 @@ export function PrecogLanding({ data, extended }: PrecogLandingProps) {
                     Run a live mutation or audit the complete proof ledger.
                   </h2>
                   <p className="mt-2.5 text-[16px] leading-relaxed text-[#4A5565]">
-                    Inspect 3.0M cross-repo receipts, 4 real post-cutoff
-                    upstream PRs, exact McNemar significance, and honest failure
+                    Inspect 3.0M cross-repo receipts, 4 upstream PRs,
+                    case-level statistics, and honest failure
                     autopsies — or trigger SubQ Savant 1.4 live.
                   </p>
                 </div>

@@ -372,7 +372,7 @@ export function InteractiveWorkbenchSection({
             <div>
               <div className="mb-3 flex items-center justify-between gap-2">
                 <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4A5565]">
-                  31-DIALECT PROPAGATION ASTROLABE
+                  DIALECT PROPAGATION ASTROLABE
                 </span>
                 <span className="font-mono text-[11px] text-[#676767] pc-num">
                   {activeCase.n_flips} flips ({activeCase.n_deep_flips} DEEP)

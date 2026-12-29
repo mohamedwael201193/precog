@@ -23,7 +23,7 @@ const STATS = [
   {
     value: "18,069",
     label: "Verified SQL Behaviors",
-    detail: "Deterministic oracle across 31 production SQL dialects",
+    detail: "Deterministic oracle across 32 dialect test modules",
   },
 ] as const;
 

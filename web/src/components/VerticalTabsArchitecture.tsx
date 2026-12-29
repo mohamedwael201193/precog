@@ -44,7 +44,7 @@ const ARCH_TABS: ArchTab[] = [
     consoleLines: [
       { tag: "PREFIX", text: "186 files · 3,437,879 chars · 865,882 prompt tokens · tests/ 100% held out" },
       { tag: "CACHE", text: "84.2% mean warm cache hit (up to 99.8% per call) · $0.011–$0.021 warm", tone: "signal" },
-      { tag: "DISPATCH", text: "getattr(self, f\"{key}_sql\") resolved across optimizer → 31 dialect generators" },
+      { tag: "DISPATCH", text: "getattr(self, f\"{key}_sql\") resolved across optimizer → dialect generators" },
       { tag: "SCORE", text: "119/130 TP · 0 FP (100% precision) · 68/77 DEEP · MCC 0.9410 · 75.0 s median", tone: "pass" },
     ],
     Icon: Cpu,
@@ -77,21 +77,21 @@ const ARCH_TABS: ArchTab[] = [
     shortTitle: "Agentic Grep Arm E",
     title: "Arm E — Iterative Agentic Grep (13/13 Mutants)",
     summary:
-      "Multi-turn agentic loop (≤8 grep/read tool calls, ≤128K budget) across all 13 compiler mutants (M01–M13). Even with interactive search, it misses 40% of DEEP flips and trails Arm A by 28.0 pts (p = 1.943e-05).",
+      "Multi-turn agentic loop (≤8 grep/read tool calls, ≤128K budget) across all 13 compiler mutants (M01–M13). Even with interactive search, it misses 40% of DEEP flips and trails Arm A by 28.0 pts (per case 5W/1L/7T, p = 0.219).",
     ctaHref: "/judges#parity-13",
     ctaLabel: "Inspect 13/13 Parity Table",
     metrics: [
       { label: "Arm E F1", value: "73.61%" },
       { label: "Arm E DEEP", value: "60.0%" },
       { label: "Prec / Recall", value: "98.15% / 58.89%" },
-      { label: "McNemar (A vs E)", value: "p = 1.943e-05", accent: true },
+      { label: "Per case (A vs E)", value: "p = 0.219", accent: true },
     ],
     consoleHeader: "arm_e · agentic_grep_loop · matched_13_mutants",
     consoleLines: [
       { tag: "SCOPE", text: "Matched 13 mutants: M01–M13 (312 candidates, 90 flips, 75 DEEP · <=8 tool calls)" },
       { tag: "ARM E", text: "73.61% F1 · 98.15% P · 58.89% R · 45/75 DEEP (60.0%) · 53 TP / 1 FP / 37 FN", tone: "fail" },
       { tag: "ARM A", text: "94.12% F1 · 100.0% P · 88.89% R · 66/75 DEEP (88.0%) · 80 TP / 0 FP / 10 FN", tone: "pass" },
-      { tag: "MCNEMAR", text: "Exact two-sided McNemar DEEP flips: Arm A +28.0 pts over Arm E (p = 1.943e-05)", tone: "signal" },
+      { tag: "SIGN TEST", text: "Case-level sign test, Arm A vs Arm E: 5W/1L/7T (p = 0.219)", tone: "signal" },
     ],
     Icon: GitBranch,
   },

@@ -222,13 +222,13 @@ export function DocsClient({ data }: DocsClientProps) {
                   <span className="text-[#676767]">Oracle Scope</span>
                   <span className="text-[#101828]">
                     {fmtNum(data.corpus.oracle_cases)} HEAD-passing behaviors
-                    across 31 SQL dialects (+ base)
+                    across 32 dialect test modules
                   </span>
                 </div>
                 <div className="flex flex-wrap justify-between gap-2">
                   <span className="text-[#676767]">Holdout Rule</span>
                   <span className="text-[#101828]">
-                    tests/ (3.35M chars) strictly excluded from every prompt
+                    sqlglot tests/ (3.35M chars) excluded from the single-repo prompt
                   </span>
                 </div>
               </div>
@@ -241,8 +241,7 @@ export function DocsClient({ data }: DocsClientProps) {
               </h2>
               <p className="text-[15px] leading-relaxed text-[#4A5565]">
                 A candidate SQL behavior is classified as{" "}
-                <strong className="text-[#101828]">DEEP</strong> before any
-                model call if and only if all three conditions hold:
+                <strong className="text-[#101828]">DEEP</strong> if and only if all three conditions hold:
               </p>
               <ul className="list-disc space-y-2 pl-5 text-[15px] text-[#4A5565]">
                 <li>
@@ -271,8 +270,15 @@ export function DocsClient({ data }: DocsClientProps) {
                   sys.settrace
                 </code>{" "}
                 from behaviors that actually execute the mutated line yet stay
-                unchanged — defeating trivial coverage-only heuristics (Coverage
-                Control scores 44.37% F1, 0/130 exact).
+                unchanged, or from the same test or class. The all-positive
+                control scores 44.37% F1 with 100% recall.
+              </p>
+              <p className="text-[15px] leading-relaxed text-[#4A5565]">
+                Selecting mutants for DEEP flips, which require a weak BM25
+                rank, favors full context over retrieval. The selection was
+                documented after the runs and is not a pre-registration. See
+                the{" "}
+                <a className="underline" href="https://github.com/mohamedwael201193/precog/blob/savant-1.5/ERRATA.md">errata</a>.
               </p>
             </section>
 
@@ -505,10 +511,10 @@ jobs:
             {/* 08 Reproducing the 3.0M Cross-Repo Ecosystem Benchmark */}
             <section id="ecosystem-repro" className="scroll-mt-24 space-y-4">
               <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-[#101828]">
-                08 · Reproducing the 3.0M Cross-Repo Ecosystem Benchmark
+                08 · Reproducing the 3.0M Cross-Repo Demonstration
               </h2>
               <p className="text-[15px] leading-relaxed text-[#4A5565]">
-                The 3.0M-token cross-repo proof packs all 624 Python files from{" "}
+                The 3.0M-token cross-repo demonstration packs all 624 Python files from{" "}
                 <code className="font-mono text-xs text-[#101828]">
                   tobymao/sqlglot
                 </code>{" "}
@@ -519,7 +525,7 @@ jobs:
                 (248 core + 190 test files) into a single Savant 1.4 prefix and
                 evaluates Arm A (3.0M) vs Arm D (128K BM25) against real{" "}
                 <code className="font-mono text-xs text-[#101828]">pytest</code>{" "}
-                ground truth on upstream diffs E01–E03.
+                ground truth on curated mutations E01–E03.
               </p>
               <div className="rounded-[8px] border border-[#262626] bg-[#0A0A0A] p-5 font-mono text-xs text-[#E5E5E5]">
                 <pre className="overflow-x-auto leading-relaxed">{`# Run the 3.0M cross-repo benchmark (sqlglot + sqlmesh)

@@ -8,7 +8,7 @@ const PROOF_BADGES = [
   {
     metric: "18,069",
     title: "SQL Oracle Behaviors",
-    detail: "4.9 s deterministic grading across 31 dialects",
+    detail: "4.9 s deterministic grading across 32 test modules",
   },
   {
     metric: "865,882",
@@ -54,7 +54,7 @@ export function ProofBadgesSplit() {
               VERIFIED BENCHMARK RECORD
             </p>
             <h2 className="mt-3 font-display text-[36px] font-normal leading-[1.08] tracking-[-0.025em] text-[#101828] sm:text-[42px]">
-              95.6% F1. Zero tests executed.
+              95.6% F1 over 19 cases.
             </h2>
             <p className="mt-3 text-[16px] leading-[1.5] text-[#4A5565]">
               Every number is reproducible offline without an API key and backed

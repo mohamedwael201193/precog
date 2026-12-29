@@ -25,13 +25,13 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://precog-savant.vercel.app"),
-  title: "PRECOG — Compile nothing. Predict everything.",
+  title: "PRECOG — Whole-compiler regression prediction",
   description:
-    "Whole-compiler mental execution for tobymao/sqlglot in one 865,882-token SubQ Savant 1.4 pass. 95.6% F1, 88.3% DEEP recall (+27.3 pts vs 128K), verified against 18,069 executable SQL behaviors.",
+    "Whole-compiler behavioral prediction for tobymao/sqlglot in one 865,882-token SubQ Savant 1.4 pass. 95.6% F1 over 19 cases; per case vs 128K retrieval 6 wins, 1 loss, 12 ties (p = 0.125).",
   openGraph: {
-    title: "PRECOG — Compile nothing. Predict everything.",
+    title: "PRECOG — Whole-compiler regression prediction",
     description:
-      "95.6% F1 predicting 18,069 SQL behaviors across 31 dialects in one 865,882-token SubQ Savant 1.4 pass (+27.3 pts DEEP recall vs 128K) — zero tests executed.",
+      "95.6% F1 over 19 cases in one 865,882-token SubQ Savant 1.4 pass. Per case vs 128K retrieval: 6 wins, 1 loss, 12 ties (p = 0.125).",
     url: "https://precog-savant.vercel.app",
     siteName: "PRECOG",
     type: "website",
@@ -46,9 +46,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "PRECOG — Compile nothing. Predict everything.",
+    title: "PRECOG — Whole-compiler regression prediction",
     description:
-      "95.6% F1 and 88.3% DEEP recall (+27.3 pts vs 128K) predicting 18,069 SQL behaviors across 31 dialects in one 866K SubQ Savant 1.4 pass.",
+      "95.6% F1 over 19 cases in one 866K SubQ Savant 1.4 pass. Per case vs 128K retrieval: 6 wins, 1 loss, 12 ties (p = 0.125).",
     images: ["/images/og-precog-command-deck.png"],
   },
 };

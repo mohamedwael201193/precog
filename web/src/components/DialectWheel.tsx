@@ -237,7 +237,7 @@ export function DialectWheel({
           viewBox="0 0 680 680"
           className="relative z-10 h-full w-full select-none"
           role="img"
-          aria-label={`Precision Compiler Astrolabe showing 31 SQL dialects and 186 sqlglot files for ${activeCase.id}`}
+          aria-label={`Precision Compiler Astrolabe showing SQL dialects and 186 sqlglot files for ${activeCase.id}`}
         >
           {/* L0: Precision Astrolabe Drafting Reticle (r=328) */}
           <g aria-hidden="true">
@@ -296,7 +296,7 @@ export function DialectWheel({
             strokeDasharray="3 5"
           />
 
-          {/* L1: 31 SQL Dialect Sector Ring (r=256..304) */}
+          {/* L1: SQL Dialect Sector Ring (r=256..304) */}
           <g>
             {dialectSectors.map((sector) => {
               const isTargeted = sector.status !== null;

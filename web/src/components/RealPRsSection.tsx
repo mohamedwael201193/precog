@@ -93,14 +93,14 @@ export function RealPRsSection({
           <div className="max-w-[760px]">
             <div className="inline-flex items-center gap-2 rounded-[8px] border border-[#D4D4D4] bg-white px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-[#4A5565]">
               <GitPullRequest className="h-3.5 w-3.5 text-[#E42B0C]" />
-              POST-CUTOFF UPSTREAM PRs &amp; DROP-IN PR GATE
+              UPSTREAM PRs &amp; DROP-IN PR GATE
             </div>
             <h2 className="mt-4 font-display text-[36px] sm:text-[48px] font-light leading-[1.1] tracking-[-0.025em] text-[#101828]">
-              {realPrs.summary.change_flag_accuracy}/{realPrs.summary.n_prs} on
-              real upstream sqlglot PRs — shipped as a CLI &amp; GitHub Action.
+              {realPrs.summary.n_prs} upstream sqlglot PRs, checked with the CLI
+              &amp; GitHub Action.
             </h2>
             <p className="mt-3 text-[16px] leading-relaxed text-[#4A5565]">
-              Evaluated strictly on PRs opened or updated{" "}
+              Evaluated on PRs opened or updated{" "}
               <strong className="font-medium text-[#101828]">after</strong>{" "}
               pinned commit{" "}
               <code className="rounded-[6px] border border-[#E5E5E5] bg-white px-1.5 py-0.5 font-mono text-xs text-[#101828]">
@@ -109,17 +109,21 @@ export function RealPRsSection({
               ({realPrs.pinned_cutoff_date}):{" "}
               {realPrs.summary.n_behavioral_fixes} behavioral fixes +{" "}
               {realPrs.summary.n_no_behavior_controls} typing-only control.
-              Every file/line/symbol citation is deterministically verified
-              against the checkout.
+              Each citation is checked for the symbol&apos;s presence in the cited
+              file. Individual findings were not executed, and some restate the
+              change the PR itself makes.
             </p>
           </div>
 
           <div className="rounded-[8px] border border-[#E5E5E5] bg-white px-4 py-3 font-mono text-xs text-[#101828] pc-num shadow-subtle">
             <div>
-              Change-flag accuracy:{" "}
+              Yes/no change flag:{" "}
               <span className="font-bold text-[#047857]">
-                {realPrs.summary.change_flag_accuracy}/{realPrs.summary.n_prs}{" "}
-                (100%)
+                {realPrs.summary.change_flag_accuracy}/{realPrs.summary.n_prs}
+              </span>{" "}
+              <span className="text-[#4A5565]">
+                (always-yes: {realPrs.summary.n_behavioral_fixes}/
+                {realPrs.summary.n_prs})
               </span>
             </div>
             <div className="mt-1 text-[#4A5565]">

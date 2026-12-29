@@ -6,7 +6,7 @@ import { JudgesLedgerClient } from "@/components/JudgesLedgerClient";
 export const metadata = {
   title: "Judges Proof Ledger — PRECOG",
   description:
-    "Complete 5-arm ablation table, 13/13 mutant parity, exact McNemar significance, honest failure autopsy, and downloadable raw Savant 1.4 receipts.",
+    "Complete 5-arm ablation table, 13/13 mutant parity, case-level sign tests, honest failure autopsy, and downloadable raw Savant 1.4 receipts.",
 };
 
 export default function JudgesPage() {

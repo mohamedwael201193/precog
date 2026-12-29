@@ -38,6 +38,11 @@ export function Footer({ corpusSha256 = DEFAULT_SHA }: FooterProps) {
 
   return (
     <footer className="w-full">
+      <div className="border-t border-[#E5E5E5] bg-[#F5F5F5] px-4 py-3 text-center font-mono text-[12px] text-[#364153]">
+        Post-deadline Savant 1.5 addendum · results are the frozen Savant 1.4 runs ·{" "}
+        <a className="underline" href="https://github.com/mohamedwael201193/precog/blob/savant-1.5/ERRATA.md">Errata</a>{" · "}
+        <a className="underline" href="https://x.com/Mowael777/status/2134190023666757744">Demo video</a>
+      </div>
       {/* Thick Full-Width #FA4616 Signature Top Bar */}
       <div className="bg-[#FA4616] text-white">
         <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6 lg:px-8">

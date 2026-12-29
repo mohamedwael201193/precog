@@ -17,7 +17,7 @@ interface FeatureTrioGridProps {
    ============================================================================ */
 function FeatureAstRefractionSvg() {
   const layers = [
-    { name: "31 DIALECTS", y: 184, active: true },
+    { name: "DIALECTS", y: 184, active: true },
     { name: "GENERATOR", y: 158, active: true },
     { name: "OPTIMIZER", y: 132, active: true },
     { name: "AST NODES", y: 106, active: false },
@@ -498,7 +498,7 @@ export function FeatureTrioGrid({ data }: FeatureTrioGridProps) {
               </h3>
               <p className="mt-2.5 text-[15px] leading-[1.55] text-[#4A5565]">
                 One 1-line edit refracts through Tokenizer, Parser, AST,
-                Optimizer, Generator, and 31 Dialects in a single 866K pass.
+                Optimizer, Generator, and dialect generators in a single 866K pass.
               </p>
               <a
                 href="#workbench"

@@ -7,6 +7,7 @@ import {
   FailureAutopsyData,
   StatsMcNemarData,
 } from "@/lib/extended-data";
+import errata from "../../public/data/errata_stats.json";
 import { fmtNum } from "@/lib/benchmark";
 
 export function Parity13Section({
@@ -173,19 +174,94 @@ export function McNemarAutopsySection({
     },
   ];
 
+  const t = errata.case_level_sign_tests;
+  const caseRows = [
+    { comp: "Arm A vs Arm D (128K retrieval)", s: t.A_vs_D, cohort: "All 19 cases" },
+    { comp: "Arm A vs Arm E (agentic grep)", s: t.A_vs_E_13, cohort: "13 mutants" },
+    { comp: "Arm A vs Blind (no repository)", s: t.A_vs_blind, cohort: "All 19 cases" },
+    { comp: "Arm A vs Arm D (128K retrieval)", s: t.A_vs_D_reverts, cohort: "6 historical reverts" },
+    { comp: "Arm A vs Blind (no repository)", s: t.A_vs_blind_reverts, cohort: "6 historical reverts" },
+  ];
+  const groups = [
+    { name: "Synthetic mutants", g: errata.groups.mutants },
+    { name: "Historical reverts", g: errata.groups.reverts },
+  ];
+
   return (
     <div className="space-y-10">
-      {/* Exact Two-Sided McNemar Significance Table */}
       <section id="mcnemar" className="scroll-mt-24 space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-sans text-xl sm:text-2xl font-semibold text-[#101828]">
-            Exact Two-Sided McNemar Significance
+            Case-Level Sign Tests
+          </h2>
+          <span className="font-mono text-xs text-[#676767]">
+            Source: errata_stats.json · Exact two-sided sign test on per-case F1
+          </span>
+        </div>
+        <div className="overflow-x-auto rounded-[8px] border border-[#E5E5E5] bg-white shadow-subtle">
+          <table className="w-full border-collapse text-left font-mono text-xs pc-num">
+            <thead>
+              <tr className="border-b border-[#E5E5E5] bg-[#F5F5F5] text-[#4A5565]">
+                <th className="px-4 py-3 font-semibold">Cohort</th>
+                <th className="px-3 py-3 font-semibold">Comparison</th>
+                <th className="px-3 py-3 text-right">Wins / Losses / Ties</th>
+                <th className="px-4 py-3 text-right">Exact Two-Sided p</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E5E5E5]">
+              {caseRows.map((row) => (
+                <tr key={row.comp + row.cohort}>
+                  <td className="px-4 py-3 text-[#4A5565]">{row.cohort}</td>
+                  <td className="px-3 py-3 font-sans text-xs font-semibold text-[#101828]">{row.comp}</td>
+                  <td className="px-3 py-3 text-right text-[#101828]">{row.s.display}</td>
+                  <td className="px-4 py-3 text-right font-bold text-[#101828]">p = {row.s.p_display}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="overflow-x-auto rounded-[8px] border border-[#E5E5E5] bg-white shadow-subtle">
+          <table className="w-full border-collapse text-left font-mono text-xs pc-num">
+            <thead>
+              <tr className="border-b border-[#E5E5E5] bg-[#F5F5F5] text-[#4A5565]">
+                <th className="px-4 py-3 font-semibold">Group</th>
+                <th className="px-3 py-3 text-right">Arm A caught</th>
+                <th className="px-3 py-3 text-right">Arm D caught</th>
+                <th className="px-4 py-3 text-right">Blind caught</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E5E5E5]">
+              {groups.map(({ name, g }) => (
+                <tr key={name}>
+                  <td className="px-4 py-3 text-[#4A5565]">{name} ({g.cases})</td>
+                  <td className="px-3 py-3 text-right">{g.A.tp}/{g.flips}</td>
+                  <td className="px-3 py-3 text-right">{g.D.tp}/{g.flips}</td>
+                  <td className="px-4 py-3 text-right">{g.blind.tp}/{g.flips} ({g.blind.fp} FP)</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Per-flip McNemar table, kept for reference */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-sans text-xl sm:text-2xl font-semibold text-[#101828]">
+            Per-Flip McNemar (reference only)
           </h2>
           <span className="font-mono text-xs text-[#676767]">
             Source: stats_mcnemar.json · Exact binomial tail on discordant pairs
             (b, c)
           </span>
         </div>
+        <p className="text-sm leading-relaxed text-[#4A5565]">
+          These tests treat flips from the same case as independent, so they
+          overstate the evidence. {errata.per_flip_mcnemar.top_cases.join(" and ")}{" "}
+          supply {errata.per_flip_mcnemar.top_cases_deep_a_only} of the{" "}
+          {errata.per_flip_mcnemar.deep_a_only} DEEP flips only Arm A caught
+          against Arm D.
+        </p>
 
         <div className="overflow-x-auto rounded-[8px] border border-[#E5E5E5] bg-white shadow-subtle">
           <table className="w-full border-collapse text-left font-mono text-xs pc-num">
@@ -221,7 +297,7 @@ export function McNemarAutopsySection({
                   <td className="px-3 py-3 text-right font-semibold text-[#047857]">
                     +{row.data.diff_pts.toFixed(2)} pts
                   </td>
-                  <td className="px-4 py-3 text-right font-bold text-[#E42B0C]">
+                  <td className="px-4 py-3 text-right text-[#4A5565]">
                     p = {row.data.p_sci}
                   </td>
                 </tr>

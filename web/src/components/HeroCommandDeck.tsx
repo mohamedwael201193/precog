@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { BenchmarkData } from "@/lib/types";
+import errata from "../../public/data/errata_stats.json";
 import { HeroIsometricComposer } from "./HeroIsometricComposer";
 
 interface HeroCommandDeckProps {
@@ -31,13 +32,13 @@ export function HeroCommandDeck({ data }: HeroCommandDeckProps) {
           <div className="lg:col-span-5">
             <div className="inline-flex items-center gap-2 rounded-[8px] border border-[#D4D4D4] bg-[#FFFFFF] px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#4A5565] pc-num">
               <span className="h-1.5 w-1.5 rounded-full bg-[#FA4616]" />
-              866K COMPILER · 3.005M ECOSYSTEM
+              866K COMPILER · 3.005M DEMO (n={errata.ecosystem.cases})
             </div>
 
             <h1 className="mt-6 font-display text-[clamp(2.85rem,5vw,4.5rem)] font-normal leading-[1.0] tracking-[-0.03em] text-[#101828]">
-              Compile nothing.
+              Read it all.
               <br />
-              Predict everything.
+              Predict flips.
             </h1>
 
             <p className="mt-5 max-w-[490px] text-[18px] leading-[1.5] text-[#4A5565]">
@@ -53,8 +54,8 @@ export function HeroCommandDeck({ data }: HeroCommandDeckProps) {
               <code className="font-mono text-[15px] text-[#1A1A1A]">
                 sqlmesh
               </code>{" "}
-              ecosystem (3.005M tokens, 624 files) — in one pass. Predict exact
-              SQL &amp; cross-repo flips with zero tests executed.
+              ecosystem (3.005M tokens, 624 files) — in one pass and predict which
+              candidate behaviors a change will flip.
             </p>
 
             {/* Primary & Secondary CTAs */}
@@ -96,14 +97,15 @@ export function HeroCommandDeck({ data }: HeroCommandDeckProps) {
                 </span>
                 <span>
                   <strong className="font-semibold text-[#101828]">
-                    p = 1.94e-5
-                  </strong>
+                    {errata.case_level_sign_tests.A_vs_D.display}
+                  </strong>{" "}
+                  vs 128K (p = {errata.case_level_sign_tests.A_vs_D.p_display})
                 </span>
               </div>
 
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span className="inline-flex items-center rounded-[4px] border border-[#FECBC0] bg-[#FFF4F1] px-1.5 py-0.5 text-[10px] font-semibold tracking-[0.06em] text-[#E42B0C]">
-                  3.005M ECOSYSTEM
+                  3.005M DEMO (n={errata.ecosystem.cases})
                 </span>
                 <span>
                   <strong className="font-semibold text-[#FA4616]">
@@ -127,6 +129,11 @@ export function HeroCommandDeck({ data }: HeroCommandDeckProps) {
                   </strong>{" "}
                   warm cache
                 </span>
+              </div>
+              <div className="flex flex-wrap gap-x-3 gap-y-1">
+                <span>Post-deadline addendum</span>
+                <a className="underline" href="https://github.com/mohamedwael201193/precog/blob/savant-1.5/ERRATA.md">Errata</a>
+                <a className="underline" href="https://x.com/Mowael777/status/2134190023666757744">Demo video</a>
               </div>
             </div>
           </div>

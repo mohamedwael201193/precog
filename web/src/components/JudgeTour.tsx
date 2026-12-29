@@ -26,7 +26,7 @@ export const TOUR_STEPS: {
   {
     id: 2,
     title: "Dynamic Dispatch",
-    body: 'sqlglot dispatches SQL emitters via getattr(self, f"{key}_sql"). Static grep cannot follow runtime-only edges across parser, optimizer, and 31 dialects.',
+    body: 'sqlglot dispatches SQL emitters via getattr(self, f"{key}_sql"). Static grep can miss runtime-only edges across parser, optimizer, and dialect generators.',
     action: { selectCaseId: "M02", setSheared: false, scrollToId: "workbench" },
   },
   {

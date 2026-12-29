@@ -63,7 +63,7 @@ export function Ecosystem3MSection({
           <div className="max-w-[740px]">
             <div className="inline-flex items-center gap-2 rounded-[8px] border border-[#D4D4D4] bg-[#F5F5F5] px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-[#4A5565]">
               <Layers className="h-3.5 w-3.5 text-[#E42B0C]" />
-              3.0M-TOKEN CROSS-REPO ECOSYSTEM PROOF
+              3.0M-TOKEN CROSS-REPO DEMONSTRATION
             </div>
             <h2 className="mt-4 font-display text-[36px] sm:text-[48px] font-light leading-[1.1] tracking-[-0.025em] text-[#101828]">
               Predict downstream{" "}
@@ -85,6 +85,14 @@ export function Ecosystem3MSection({
               </code>{" "}
               execution ({ecosystem.baseline_pytest.total_tests}/
               {ecosystem.baseline_pytest.passed} baseline passing).
+            </p>
+            <p className="mt-3 text-[14px] leading-relaxed text-[#4A5565]">
+              A demonstration on {ecoA.cases} curated mutations. Both arms chose
+              from the fixed list of {ecosystem.baseline_pytest.total_tests}{" "}
+              tests, the test files were in the full prompt, and the retrieval
+              query included the test names. Full context cost $
+              {ecoA.total_est_cost_usd.toFixed(4)} in total against $
+              {ecoD.total_est_cost_usd.toFixed(4)}.
             </p>
           </div>
 
@@ -124,7 +132,8 @@ export function Ecosystem3MSection({
                 <th className="px-3 py-3 text-right">Micro F1</th>
                 <th className="px-3 py-3 text-right">Exact Match</th>
                 <th className="px-3 py-3 text-right">Warm Cache</th>
-                <th className="px-4 py-3 text-right">Avg Latency</th>
+                <th className="px-3 py-3 text-right">Avg Latency</th>
+                <th className="px-4 py-3 text-right">Total Cost</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E5E5E5]">
@@ -157,8 +166,11 @@ export function Ecosystem3MSection({
                 <td className="px-3 py-3.5 text-right font-semibold text-[#101828]">
                   {(ecoA.warm_calls_cache_hit_rate * 100).toFixed(2)}%
                 </td>
-                <td className="px-4 py-3.5 text-right text-[#101828]">
+                <td className="px-3 py-3.5 text-right text-[#101828]">
                   {(ecoA.avg_latency_ms / 1000).toFixed(1)} s
+                </td>
+                <td className="px-4 py-3.5 text-right text-[#101828]">
+                  ${ecoA.total_est_cost_usd.toFixed(4)}
                 </td>
               </tr>
               <tr className="hover:bg-[#FAFAFA]">
@@ -190,8 +202,11 @@ export function Ecosystem3MSection({
                 <td className="px-3 py-3.5 text-right text-[#4A5565]">
                   {(ecoD.warm_calls_cache_hit_rate * 100).toFixed(1)}%
                 </td>
-                <td className="px-4 py-3.5 text-right text-[#4A5565]">
+                <td className="px-3 py-3.5 text-right text-[#4A5565]">
                   {(ecoD.avg_latency_ms / 1000).toFixed(1)} s
+                </td>
+                <td className="px-4 py-3.5 text-right text-[#4A5565]">
+                  ${ecoD.total_est_cost_usd.toFixed(4)}
                 </td>
               </tr>
             </tbody>
@@ -232,7 +247,7 @@ export function Ecosystem3MSection({
               <div className="rounded-[8px] border border-[#E5E5E5] bg-white p-4">
                 <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.03em] text-[#4A5565]">
                   <FileCode2 className="h-3.5 w-3.5 text-[#E42B0C]" />
-                  Upstream Diff · {activeCase.rel}:{activeCase.line_hint}
+                  Curated Mutation · {activeCase.rel}:{activeCase.line_hint}
                 </div>
                 <div className="mt-1.5 font-sans text-sm font-semibold text-[#101828]">
                   {activeCase.title}

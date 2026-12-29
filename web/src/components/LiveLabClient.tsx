@@ -1311,7 +1311,7 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                       <svg
                         viewBox="0 0 540 44"
                         className="w-full h-auto font-mono"
-                        aria-label="Animated compiler pipeline: Lexer, Parser, AST, Optimizer, Generator, 31 Dialects"
+                        aria-label="Animated compiler pipeline: Lexer, Parser, AST, Optimizer, Generator, Dialects"
                         role="img"
                       >
                         {[
@@ -1320,7 +1320,7 @@ export function LiveLabClient({ data }: LiveLabClientProps) {
                           { x: 182, label: "AST" },
                           { x: 272, label: "Optimizer" },
                           { x: 362, label: "Generator" },
-                          { x: 452, label: "31 Dialects" },
+                          { x: 452, label: "Dialects" },
                         ].map((node, i, arr) => (
                           <g key={node.label}>
                             <rect
