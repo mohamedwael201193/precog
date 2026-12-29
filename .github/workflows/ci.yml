@@ -38,6 +38,9 @@ jobs:
       - name: Verify 24/24 benchmark receipt integrity checks
         run: python3 -m precog verify
 
+      - name: Verify published figures match the data
+        run: python3 scripts/sync_docs.py --check
+
       - name: Verify CLI entrypoints and external invocation
         run: |
           python3 -m precog check --help
