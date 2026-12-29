@@ -1,7 +1,7 @@
 """Deterministically select + build the 14 new benchmark cases (8 DEEP mutants M09..M16, 6 real reverts R01..R06).
 
 Selection never consults a model. Order inside each bucket is sha256(site key); a candidate is accepted only if it
-meets the pre-registered rules in precog/bench.py (MUTANT_RULES / REVERT_RULES) once its 24 candidates are built.
+meets the selection rules in precog/bench.py (MUTANT_RULES / REVERT_RULES) once its 24 candidates are built.
 
 usage: python scripts/select_bench.py <survey_mutants.json> <survey_reverts.json> <sqlglot_history_clone>
 """

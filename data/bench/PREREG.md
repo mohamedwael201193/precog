@@ -1,3 +1,6 @@
+> [!WARNING]
+> **Erratum (post-deadline Savant 1.5 addendum, 2026-12-29 UTC).** This document is not a pre-registration. It was first committed in `5dfa918` (2026-12-19 01:32 UTC), after the runs that began 2026-12-18 22:00 UTC, with a table in which only M09 matched the cases actually run. Commit `9f532db` (03:42 UTC) rewrote the table and added the `23:58Z` date. The data files themselves did not change. See [ERRATA.md](../../ERRATA.md). The original text follows unchanged.
+
 # Pre-Registered Case Selection Protocol
 
 This document records the deterministic selection rules applied **before any model

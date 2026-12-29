@@ -30,7 +30,7 @@ MAX_FLIPS_IN_CASE = 15
 DEEP_RANK_CUTOFF = 10
 GENERIC_FN_TOKENS = {"parse", "build", "sql", "get", "new", "init", "the", "and", "from", "with"}
 
-# Pre-registered selection rules (written before any model call; see data/bench/PREREG.md).
+# Selection rules. Not a verifiable pre-registration; see ERRATA.md item 3.
 MUTANT_RULES = {"flips_min": 4, "flips_max": 12, "deep_flips_min": 4, "deep_fraction_min": 0.6, "decoys_needed": 24}
 REVERT_RULES = {"flips_min": 2, "flips_max": 15, "patch_lines_max": 200}
 

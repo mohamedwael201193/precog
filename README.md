@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Post-deadline Savant 1.5 addendum** (started 2026-12-29 UTC). The submitted Contextmaxxing entry is frozen at commit [`14a2b6d`](https://github.com/mohamedwael201193/precog/tree/14a2b6df172da146223d13ec70604260c54a90e4). This branch corrects the description of those Savant 1.4 results; see [**ERRATA.md**](ERRATA.md). The frozen data is unchanged, and no Savant 1.5 results are reported here. The live site and the original post still show the earlier wording.
+
 <p align="center">
   <a href="https://precog-savant.vercel.app">
     <img src="docs/readme/precog-banner.svg" alt="PRECOG: Whole-compiler and 3.005M-token cross-repo behavioral regression prediction on SubQ Savant 1.4." width="100%">
@@ -7,15 +10,15 @@
 <p align="center">
   <a href="https://precog-savant.vercel.app"><img src="https://img.shields.io/badge/LIVE_APP-precog--savant.vercel.app-EE3F23?style=for-the-badge&labelColor=111111" alt="Live App"></a>
   <a href="https://precog-api-rhx4.onrender.com/health"><img src="https://img.shields.io/badge/LIVE_API-RENDER_ONLINE-EE3F23?style=for-the-badge&labelColor=111111" alt="Live API"></a>
-  <a href="#3005m-cross-repo-ecosystem-benchmark"><img src="https://img.shields.io/badge/ECOSYSTEM_F1-1.0000_@_3.005M-059669?style=for-the-badge&labelColor=111111" alt="3.005M Ecosystem F1"></a>
+  <a href="#3005m-cross-repo-ecosystem-demonstration"><img src="https://img.shields.io/badge/ECOSYSTEM_DEMO-1.0000_F1_(n%3D3)-262626?style=for-the-badge&labelColor=111111" alt="3.005M Ecosystem F1"></a>
   <a href="#19-case-ablation--1313-mutant-5-arm-parity"><img src="https://img.shields.io/badge/SINGLE--REPO_F1-0.9558_@_866K-262626?style=for-the-badge&labelColor=111111" alt="Single-Repo F1"></a>
-  <a href="#19-case-ablation--1313-mutant-5-arm-parity"><img src="https://img.shields.io/badge/MCNEMAR-p_=_1.943e--05-262626?style=for-the-badge&labelColor=111111" alt="Exact McNemar"></a>
+  <a href="#19-case-ablation--1313-mutant-5-arm-parity"><img src="https://img.shields.io/badge/PER_CASE_VS_128K-6W_1L_12T_(p%3D0.125)-262626?style=for-the-badge&labelColor=111111" alt="Case-level sign test"></a>
   <a href="#independent-judge-verification--reproduction"><img src="https://img.shields.io/badge/OFFLINE_AUDIT-24%2F24_PASS-059669?style=for-the-badge&labelColor=111111" alt="Offline Verification"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-262626?style=for-the-badge&labelColor=111111" alt="MIT License"></a>
 </p>
 
 <h3 align="center">
-  Compile nothing. Predict everything.<br>
+  Read the whole compiler. Predict what one change flips.<br>
   Whole-compiler &amp; 3.005M-token cross-repo behavioral regression prediction in one cached Savant 1.4 pass.
 </h3>
 
@@ -24,31 +27,41 @@
   <a href="https://precog-savant.vercel.app/judges"><b>Judges Ledger</b></a>&nbsp;·&nbsp;
   <a href="https://precog-savant.vercel.app/live"><b>Live Lab</b></a>&nbsp;·&nbsp;
   <a href="https://precog-savant.vercel.app/docs"><b>Docs</b></a>&nbsp;·&nbsp;
-  <a href="#3005m-cross-repo-ecosystem-benchmark"><b>3.005M Proof</b></a>&nbsp;·&nbsp;
-  <a href="#drop-in-precog-check-cli--github-action"><b>PR Gate CLI</b></a>
+  <a href="#3005m-cross-repo-ecosystem-demonstration"><b>3.005M Demo</b></a>&nbsp;·&nbsp;
+  <a href="#drop-in-precog-check-cli--github-action"><b>PR Gate CLI</b></a>&nbsp;·&nbsp;
+  <a href="ERRATA.md"><b>Errata</b></a>&nbsp;·&nbsp;
+  <a href="https://x.com/Mowael777/status/2134190023666757744"><b>Demo Video</b></a>
 </p>
 
 > [!IMPORTANT]
-> Every metric, `request_id`, token count, cache-hit rate, latency, cost, and exact McNemar p-value in this README is grounded verbatim in frozen JSON artifacts under [`data/benchmark.json`](data/benchmark.json) and [`data/bench/`](data/bench/). Ground truth is computed deterministically by executing real `sqlglot` behaviors (18,069 SQL tests) and real downstream `sqlmesh` pytest suites (69 tests) — zero model-as-a-judge grading.
+> Metrics, `request_id`s, token counts, cache rates, latency and cost come from the frozen artifacts in [`data/benchmark.json`](data/benchmark.json) and [`data/bench/`](data/bench/), with corrected statistics in [`data/addendum/errata_stats.json`](data/addendum/errata_stats.json). Ground truth comes from executing 18,069 `sqlglot` behaviors and 69 `sqlmesh` tests, with no model grading. `python3 scripts/sync_docs.py --check` confirms the headline figures, case table and receipt ledger match.
 
 > [!TIP]
-> **30-second Judge Verification Path** — audit all 24 cryptographic hashes, frozen receipts, 5-arm parity tables, McNemar p-values, BACKTRACE runs, and 3.005M cross-repo metrics offline with zero API key:
+> **30-second Judge Verification Path** — audit all 24 cryptographic hashes, frozen receipts, 5-arm parity tables, BACKTRACE runs, and 3.005M cross-repo metrics offline with zero API key:
 > ```bash
 > python3 -m precog verify && python3 -m precog check --help
 > ```
 
 ---
 
+## Demo Video
+
+<p align="center">
+  <a href="https://x.com/Mowael777/status/2134190023666757744"><img src="docs/readme/demo-video-thumb.jpg" alt="Watch the PRECOG demo video on X" width="480"></a><br>
+  <a href="https://x.com/Mowael777/status/2134190023666757744">▶ Watch the 66-second demo on X</a><br>
+  <sub>Posted 2026-12-19 07:32 UTC with the original entry. It predates the <a href="ERRATA.md">errata</a>.</sub>
+</p>
+
 ## Table of Contents
 
 1. [Executive Summary](#executive-summary)
-2. [3.005M Cross-Repo Ecosystem Benchmark](#3005m-cross-repo-ecosystem-benchmark)
-3. [19-Case Ablation & 13/13 Mutant 5-Arm Parity](#19-case-ablation--1313-mutant-5-arm-parity)
+2. [19-Case Ablation & 13/13 Mutant 5-Arm Parity](#19-case-ablation--1313-mutant-5-arm-parity)
+3. [3.005M Cross-Repo Ecosystem Demonstration](#3005m-cross-repo-ecosystem-demonstration)
 4. [Production Tour](#production-tour)
 5. [Architecture & Dataflow](#architecture--dataflow)
 6. [Honest Failure Autopsy (M13 & M10)](#honest-failure-autopsy-m13--m10)
 7. [BACKTRACE Reverse Debugging Proof](#backtrace-reverse-debugging-proof)
-8. [4 Real Post-Cutoff Upstream `sqlglot` PRs](#4-real-post-cutoff-upstream-sqlglot-prs)
+8. [4 Upstream `sqlglot` PRs](#4-upstream-sqlglot-prs)
 9. [Complete 67-Receipt Audit Ledger](#complete-67-receipt-audit-ledger)
 10. [Trust Model & Honest Boundaries](#trust-model--honest-boundaries)
 11. [Drop-In `precog check` CLI & GitHub Action](#drop-in-precog-check-cli--github-action)
@@ -62,38 +75,71 @@
 
 When a one-line change lands in a compiler (`sqlglot`) or an upstream library consumed by a downstream orchestrator (`sqlmesh`), determining which behaviors will silently flip requires tracing execution across dynamic `getattr` dispatch tables, metaclass dialect registries, multi-layer AST rewrites, and cross-repository call graphs.
 
-- **Chunking breaks dynamic dispatch.** BM25 and bounded grep agents (≤128K) drop multi-hop call chains whenever the mutated symbol has zero lexical overlap with the failing SQL query or downstream test.
-- **Cross-repo ecosystems exceed 1M tokens.** Packing `tobymao/sqlglot` (186 files) together with `TobikoData/sqlmesh` (`sqlmesh/sqlmesh` + `sqlmesh/tests`, 438 files) totals **624 Python files and 3,005,450 avg prompt tokens** — impossible inside 128K or 1M windows without lossy truncation.
-- **Prefix caching makes 3.005M context faster and cheaper than retrieval.** On SubQ Savant 1.4's 4M-token window, the entire 624-file ecosystem sits in one pinned KV-cached prefix (**99.94% warm hit**). Warm calls cost **~$0.034** ($0.0339–$0.0348) and average **23.2% faster** (179.4 s vs 233.5 s) than 128K grep + BM25 while jumping from **0.6923 to 1.0000 Micro F1** (+30.77 pts).
+- **Results are counted per case.** Full context beat 128K retrieval on more cases than it lost, but most cases tied and the difference is not statistically significant. The lead over a prompt with no repository is significant.
+- **The advantage comes from synthetic mutants.** On historical bug reverts, the no-repository prompt was nearly as good. Mutants were selected for flips that lexical retrieval ranks poorly, which favors full context.
+- **The 3.005M run is a three-case demonstration.** `tobymao/sqlglot` (186 files) and `TobikoData/sqlmesh` (438 files) were packed into one prompt of 624 files.
 
-| Proof Pillar | Scale | Savant 1.4 Whole-Context | Baseline / Comparison |
+<!-- sync:cost -->
+- **Full context cost more than retrieval in the 3.005M demonstration.** Total estimated cost was **$0.3779** against **$0.0664** (5.69x). The two warm calls cost $0.0348 and $0.0339, against $0.0235 and $0.0225 for retrieval on the same cases.
+- **Latency depended on the cache.** Over all three calls the mean was 179.4 s against 233.5 s. The two warm calls averaged 117.6 s against 240.6 s; the cold call was slower, 302.8 s against 219.2 s.
+<!-- /sync -->
+
+<!-- sync:summary -->
+| Evidence | Scale | Savant 1.4 whole context | Comparison |
 | :--- | :--- | :--- | :--- |
-| **3.005M Ecosystem** ([`json`](data/bench/ecosystem_3m.json)) | 624 files · 3,005,450 tok (3 upstream mutations, 69 downstream tests) | **1.0000 F1** · 3/3 EM · 99.94% warm (~$0.034) | 0.6923 F1 · 1/3 EM · 0.0% cache |
-| **19-Case Single-Repo** ([`json`](data/benchmark.json)) | 186 files · 865,882 tok · 18,069 SQL | **0.9558 F1** · 88.31% DEEP R · **82/93** non-exc EM (82/93 + 36/37 = 118/130) | 0.8393 F1 · 61.04% DEEP R · 58/93 EM |
-| **13/13 5-Arm Parity** ([`json`](data/bench/arm_e_complete.json)) | 312 cand. · 75 DEEP | **0.9412 F1** · **100.0% P** · 0.9223 MCC | Arm D: 0.7838 · Arm E: 0.7361 |
-| **Exact McNemar** ([`json`](data/bench/stats_mcnemar.json)) | Discordant pairs `(b, c)` | **p = 1.943e-05** (vs D & E DEEP) | **p = 4.629e-07** (all vs E) |
-| **BACKTRACE Debug** ([`json`](data/bench/backtrace.json)) | 6 mutants · 0 traces | **2/6 restored** (M13:A, M04:A) | Arm D: **0/6 restored** |
-| **Real Upstream PRs** ([`json`](data/bench/real_prs.json)) | 4 post-cutoff PRs | **4/4 (100%)** · 13/20 dual-root · **$0.1303** | Zero prior exposure |
-
----
-
-## 3.005M Cross-Repo Ecosystem Benchmark
-
-<p align="center">
-  <img src="docs/readme/benchmark-3m-ecosystem.svg" alt="PRECOG SVG benchmark card comparing SubQ Savant 1.4 3.005M full-ecosystem context (1.0000 Micro F1, 3/3 Exact Match, 99.94% warm cache) against 128K BM25 retrieval (0.6923 Micro F1, 1/3 Exact Match) across 624 sqlglot and sqlmesh files." width="100%">
-</p>
-
-Upstream `tobymao/sqlglot@092da63c` (186 files) + downstream `TobikoData/sqlmesh@6f9be725` (`sqlmesh/sqlmesh` 248 files + `sqlmesh/tests` 190 files) = **624 Python files · 12,104,570 chars · SHA-256 `d592e32a1acd2efd8de7f14767baa93d5ccb5434796f7195d1357d020106215d`**. Ground truth: **69 baseline-passing `sqlmesh` pytest tests** (1.918 s baseline). Full raw receipts are inside the [67-receipt audit ledger](#complete-67-receipt-audit-ledger) below.
+| **Case-level sign test** ([`json`](data/addendum/errata_stats.json)) | 19 cases | **6W/1L/12T**, p = 0.125 vs retrieval | **10W/0L/9T**, p = 0.00195 vs blind |
+| **19-case single repo** ([`json`](data/benchmark.json)) | 186 files · 865,882 tok · 18,069 behaviors | **0.9558 F1** · 88.31% DEEP recall · 82/93 exact | 0.8393 F1 · 61.04% DEEP recall · 58/93 exact |
+| **13-mutant 5-arm** ([`json`](data/bench/arm_e_complete.json)) | 312 candidates · 75 DEEP | **0.9412 F1** · 100.0% precision · 0.9223 MCC | Arm D 0.7838 · Arm E 0.7361 |
+| **3.005M demonstration** ([`json`](data/bench/ecosystem_3m.json)) | 624 files · 3,005,450 tok · 3 curated mutations | **1.0000 F1** · 3/3 exact · $0.3779 | 0.6923 F1 · 1/3 exact · $0.0664 |
+| **BACKTRACE** ([`json`](data/bench/backtrace.json)) | 6 mutants, no trace | **2/6 restored** | Arm D 0/6 restored |
+| **Upstream PRs** ([`json`](data/bench/real_prs.json)) | 4 PRs · $0.1303 | Yes/no flag 4/4 · citations 10/20 strict, 13/20 dual-root | Always answering yes scores 3/4 |
+<!-- /sync -->
 
 ---
 
 ## 19-Case Ablation & 13/13 Mutant 5-Arm Parity
 
-<p align="center">
-  <img src="docs/readme/benchmark-5arm-ablation.svg" alt="PRECOG SVG benchmark card showing 19-case single-repo benchmark (Arm A 0.9558 F1 vs Arm D 0.8393), complete 13/13 mutant 5-arm parity (Arm A 0.9412, Arm D 0.7838, Arm E 0.7361, Blind 0.4972, Coverage 0.4478), and exact two-sided McNemar p-values (1.943e-05, 4.629e-07, 1.537e-08)." width="100%">
-</p>
+Pinned `tobymao/sqlglot@092da63c` (186 files, 3,437,879 chars, SHA-256 `966d014cd7d3dc214ac4ca45bef611a17aae73767cb22510968262e73656a627`, 865,882 prompt tokens, `tests/` held out). Each case gives every arm the same 24 candidate behaviors, drawn from 18,069 behaviors in 32 `tests/dialects` test modules. The case selection was documented after the runs and is not a pre-registration ([ERRATA.md](ERRATA.md)).
 
-Pinned `tobymao/sqlglot@092da63c` (186 files, 3,437,879 chars, SHA-256 `966d014cd7d3dc214ac4ca45bef611a17aae73767cb22510968262e73656a627`, 865,882 real prompt tokens, `tests/` held out of the prompt). Graded deterministically against **18,069 SQL behaviors across 31 SQL dialects (+ base dialect)**. Exact Arm A − comparator significance is computed via two-sided binomial tail on discordant pairs `(b, c)` under $H_0: p = 0.5$ in [`data/bench/stats_mcnemar.json`](data/bench/stats_mcnemar.json).
+### Case-level statistics
+
+<!-- sync:case_stats -->
+| Full context (Arm A) vs | Cases | Wins / losses / ties | Exact two-sided sign test |
+| :--- | :--- | :---: | :---: |
+| 128K retrieval (Arm D) | All 19 cases | 6W/1L/12T | p = 0.125 |
+| Agentic grep (Arm E) | 13 mutants | 5W/1L/7T | p = 0.219 |
+| No repository (Blind) | All 19 cases | 10W/0L/9T | p = 0.00195 |
+| 128K retrieval (Arm D) | 13 mutants | 5W/1L/7T | p = 0.219 |
+| 128K retrieval (Arm D) | 6 historical reverts | 1W/0L/5T | p = 1.000 |
+| No repository (Blind) | 6 historical reverts | 1W/0L/5T | p = 1.000 |
+
+One observation per case, comparing per-case F1. The lead over retrieval is not significant at the 0.05 level. The earlier headline p = 1.943e-05 (vs Arm D on DEEP flips; also 1.943e-05 vs Arm E on DEEP flips, 4.629e-07 vs Arm E on all flips, 1.537e-08 vs Blind on DEEP flips) is a per-flip McNemar test. It treats flips from the same case as independent, so it overstates the evidence: M02 and M12 supply 16 of the 23 DEEP flips that only Arm A caught against Arm D. Source: [`data/addendum/errata_stats.json`](data/addendum/errata_stats.json).
+<!-- /sync -->
+
+### Synthetic mutants and historical reverts
+
+<!-- sync:groups -->
+| Group | Cases | Flips (DEEP) | Arm A caught | Arm D caught | Blind caught |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Synthetic mutants | 13 | 90 (75) | 80/90 (0 FP) | 58/90 (0 FP) | 45/90 (46 FP) |
+| Historical reverts | 6 | 40 (2) | 39/40 (0 FP) | 36/40 (0 FP) | 38/40 (0 FP) |
+<!-- /sync -->
+
+### F1 with recall and precision
+
+<!-- sync:arms -->
+| Arm | 19 cases: F1 | Recall | Precision | 13 mutants: F1 | Recall | Precision |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Arm A | 0.9558 | 0.9154 | 1.0000 | 0.9412 | 0.8889 | 1.0000 |
+| Arm D | 0.8393 | 0.7231 | 1.0000 | 0.7838 | 0.6444 | 1.0000 |
+| Arm E | n/a | n/a | n/a | 0.7361 | 0.5889 | 0.9815 |
+| Blind | 0.6409 | 0.6385 | 0.6434 | 0.4972 | 0.5000 | 0.4945 |
+| All-positive control | 0.4437 | 1.0000 | 0.2851 | 0.4478 | 1.0000 | 0.2885 |
+<!-- /sync -->
+
+<p align="center">
+  <img src="docs/readme/benchmark-5arm-ablation.svg" alt="F1 by arm on the 19-case and 13-mutant sets, with case-level sign tests: 6W/1L/12T vs retrieval and 10W/0L/9T vs blind." width="100%">
+</p>
 
 <details>
 <summary><b>Complete 19-Case Per-Mutant Breakdown (M01–M13, R01–R06)</b></summary>
@@ -128,9 +174,21 @@ Computed directly from [`data/benchmark.json`](data/benchmark.json). Each case c
 
 ---
 
+## 3.005M Cross-Repo Ecosystem Demonstration
+
+<p align="center">
+  <img src="docs/readme/benchmark-3m-ecosystem.svg" alt="Three-case demonstration: full 3.005M context 1.0000 F1 at $0.3779 total, 128K retrieval 0.6923 F1 at $0.0664 total." width="100%">
+</p>
+
+Upstream `tobymao/sqlglot@092da63c` (186 files) + downstream `TobikoData/sqlmesh@6f9be725` (`sqlmesh/sqlmesh` 248 files + `sqlmesh/tests` 190 files) = **624 Python files · 12,104,570 chars · SHA-256 `d592e32a1acd2efd8de7f14767baa93d5ccb5434796f7195d1357d020106215d`**. Ground truth: **69 baseline-passing `sqlmesh` pytest tests** (1.918 s baseline). Full raw receipts are inside the [67-receipt audit ledger](#complete-67-receipt-audit-ledger) below.
+
+This is a demonstration, not an open-discovery benchmark. It uses three curated mutations. Both arms chose from a fixed list of 69 tests, the 190 `sqlmesh/tests` files were in the full prompt, and the retrieval query included the test names. Running those tests directly took 1.918 s.
+
+---
+
 ## Production Tour
 
-All 6 screenshots below were captured live at 1440×900 (2× HiDPI → 2880×1800) directly from [`https://precog-savant.vercel.app`](https://precog-savant.vercel.app) with web fonts (Plus Jakarta Sans, Inter, JetBrains Mono) verified loaded and zero console or page errors.
+These screenshots show the frozen live site as submitted. They predate the [errata](ERRATA.md) and still display some withdrawn wording.
 
 ### 1 · Whole-Compiler Command Deck
 
@@ -138,15 +196,15 @@ All 6 screenshots below were captured live at 1440×900 (2× HiDPI → 2880×180
   <img src="docs/screenshots/hero-command-deck.png" alt="PRECOG Command Deck hero showing navbar badge SUBQ SAVANT 1.4 · 3.0M TOKENS, interactive Mental Execution Matrix, and verified benchmark KPIs." width="100%">
 </p>
 
-**Whole-Compiler Command Deck** — Live SUBQ SAVANT 1.4 · 3.0M TOKENS status pill, interactive 6-layer Mental Execution Matrix (LEX → PAR → AST → OPT → GEN → 31 SQL dialects + base) across verified mutations (M02, M04, M12), and headline single-repo (95.6% F1, 88.3% DEEP recall, p = 1.94e-5) and 3.005M cross-repo (1.0000 vs 0.6923 Micro F1, 99.94% warm cache) KPIs at [`precog-savant.vercel.app`](https://precog-savant.vercel.app).
+**Whole-Compiler Command Deck** — Live SUBQ SAVANT 1.4 · 3.0M TOKENS status pill, interactive 6-layer Mental Execution Matrix (LEX → PAR → AST → OPT → GEN → dialects) across verified mutations (M02, M04, M12), and single-repo (95.6% F1, 88.3% DEEP recall) and 3.005M cross-repo (1.0000 vs 0.6923 Micro F1, 99.94% warm cache) KPIs at [`precog-savant.vercel.app`](https://precog-savant.vercel.app).
 
-### 2 · The 128K Wall Scaling Instrument
+### 2 · Context Comparison Chart
 
 <p align="center">
-  <img src="docs/screenshots/wall-128k-ecosystem-3m.png" alt="The 128K Wall empirical scaling instrument comparing Arm D (0.6923), Arm E (0.7361), 866K Arm A (0.9558), and 3.005M Arm A (1.0000)." width="100%">
+  <img src="docs/screenshots/wall-128k-ecosystem-3m.png" alt="The submitted comparison chart, since corrected." width="100%">
 </p>
 
-**128K Wall Scaling Instrument** — Empirical F1 step-up from 0.6923 (128K BM25, 3M ecosystem) and 0.7361 (Agentic Grep, 13 mutants) to 0.9558 (866K, 19 cases) and 1.0000 (3.005M ecosystem, 624 files).
+**Context Comparison Chart** — The submitted chart shown here mixed F1 from different benchmarks in one progression. On this branch it compares arms only within the same set of cases.
 
 ### 3 · Judges Ledger · 3.0M Cross-Repo Proof
 
@@ -170,7 +228,7 @@ All 6 screenshots below were captured live at 1440×900 (2× HiDPI → 2880×180
   <img src="docs/screenshots/judges-real-prs-cli.png" alt="Judges Proof Ledger Real Upstream PRs and CLI tab showing PR #9674 and PR #9672 cards with styled inline code pills and verified receipts." width="100%">
 </p>
 
-**Judges Ledger · Real PRs & CLI Tab (`/judges?tab=real-prs`)** — **4/4 (100%)** change-flag accuracy on live post-cutoff `sqlglot` PRs (#9674, #9672, #9667, #9671) for **$0.1303** total.
+**Judges Ledger · Real PRs & CLI Tab (`/judges?tab=real-prs`)** — Yes/no change flag matched on 4 of 4 `sqlglot` PRs (#9674, #9672, #9667, #9671), where always answering yes scores 3/4. Total cost **$0.1303**.
 
 ### 6 · Optical Glass Live Execution & BACKTRACE Chamber
 
@@ -188,7 +246,7 @@ All 6 screenshots below were captured live at 1440×900 (2× HiDPI → 2880×180
 
 <p align="center"><img src="docs/readme/arch-prefix-lifecycle.svg" alt="PRECOG Prefix-Cached 3.005M-Token Cross-Repo Lifecycle" width="100%" /></p>
 
-<sub>Every 3.005M cross-repo call shares one deterministic 624-file prefix (`d592e32a...6215d`), achieving 99.94% warm KV reuse and lower average latency than 128K lexical retrieval.</sub>
+<sub>Every 3.005M cross-repo call shares one deterministic 624-file prefix (`d592e32a...6215d`), with 99.94% warm reuse. Warm calls were faster than retrieval and the cold call was slower; all three cost more.</sub>
 
 ### End-to-End System Topology
 
@@ -266,9 +324,9 @@ Source: [`data/bench/backtrace.json`](data/bench/backtrace.json) · Given **only
 
 ---
 
-## 4 Real Post-Cutoff Upstream `sqlglot` PRs
+## 4 Upstream `sqlglot` PRs
 
-Source: [`data/bench/real_prs.json`](data/bench/real_prs.json) · Evaluated strictly on live `tobymao/sqlglot` pull requests opened or updated **after** cutoff `092da63c` (2026-12-18T17:48:27Z). Total: **3,036,707 prompt tok**, **2,274,688 cached tok**, **$0.130338 total cost**.
+Source: [`data/bench/real_prs.json`](data/bench/real_prs.json) · Four `tobymao/sqlglot` pull requests opened or updated after the pinned commit `092da63c` (2026-12-18T17:48:27Z). Total: **3,036,707 prompt tok**, **2,274,688 cached tok**, **$0.130338 total cost**.
 
 | PR | Kind | Change Flag | Citations (Dual-Root) | Cost | Summary |
 | :--- | :--- | :---: | :---: | ---: | :--- |
@@ -276,7 +334,9 @@ Source: [`data/bench/real_prs.json`](data/bench/real_prs.json) · Evaluated stri
 | **[#9672](https://github.com/tobymao/sqlglot/pull/9672)** | Fix | **Match** (True) | **4/6** | $0.015672 | SQLite collation/sort in PKs (2 cite newly added method) |
 | **[#9667](https://github.com/tobymao/sqlglot/pull/9667)** | Fix | **Match** (True) | **6/11** | $0.023264 | DuckDB binary `LPAD` / `RPAD` semantics |
 | **[#9671](https://github.com/tobymao/sqlglot/pull/9671)** | Control | **Match** (False) | 0/0 | $0.076667 | Typing-only `iter_expressions` fix (0 runtime change) |
-| **Total** | **3+1** | **4 / 4 (100%)** | **13/20** (10/20 strict) | **$0.130338** | All HTTP 200 [DONE] receipts below |
+| **Total** | **3+1** | **4 / 4** | **13/20** (10/20 strict) | **$0.130338** | All HTTP 200 [DONE] receipts below |
+
+The flag only asks whether behavior changed; always answering yes scores 3/4. Individual findings were not executed. On #9667, six of eleven findings describe the binary LPAD/RPAD rewrite that the PR itself makes.
 
 ---
 
@@ -298,7 +358,7 @@ Source: [`data/bench/real_prs.json`](data/bench/real_prs.json) · Evaluated stri
 | **E03 · A** | `req_proxy_mxtvtwl2_bxf5yc` | 3,005,452 / 3,003,776 | 106.3 s | $0.033869 | 1.0000 (EM) |
 | **E03 · D** | `req_proxy_mxtw61sw_9ucvpf` | 111,356 / 0 | 241.2 s | $0.022499 | 1.0000 (EM) |
 
-#### Real Post-Cutoff Upstream PR Receipts (4 HTTP 200 Calls)
+#### Upstream PR Receipts (4 HTTP 200 Calls)
 
 | PR · Kind | `request_id` | Prompt / Cached | Latency | Cost | Citations |
 | :--- | :--- | ---: | ---: | ---: | :---: |
@@ -386,15 +446,16 @@ Source: [`data/bench/real_prs.json`](data/bench/real_prs.json) · Evaluated stri
 <td valign="top">
   <ul>
     <li><b>Deterministic ground truth:</b> Real <code>sqlglot</code> execution (18,069 behaviors) and real <code>sqlmesh</code> pytest (69 tests) — zero model-based grading.</li>
-    <li><b>Zero test leakage:</b> <code>sqlglot/tests/</code> is excluded from the 866K prompt; corpus SHA-256 is verified offline.</li>
+    <li><b>Held-out tests (single repo):</b> <code>sqlglot/tests/</code> is excluded from the 866K prompt; corpus SHA-256 is verified offline.</li>
     <li><b>Cryptographic receipts:</b> All 67 benchmark receipts carry server-issued <code>req_proxy_*</code> IDs, exact tokens, cache hits, latency, and cost.</li>
     <li><b>Safe live sandbox:</b> Live Lab restricts swaps to 48 allowlisted AST sites (S01–S48) in throwaway copies.</li>
   </ul>
 </td>
 <td valign="top">
   <ul>
-    <li><b>Sample sizes:</b> 19 single-repo cases (456 candidates), 3 cross-repo upstream mutations (69 tests), 6 BACKTRACE mutants, 4 post-cutoff PRs.</li>
-    <li><b>Why Arm E trails Arm D:</b> Arm E (Agentic Grep, 73.6% F1) scored below Arm D (128K BM25+Grep, 78.4% F1) because grep-driven multi-turn search misses cross-file implicit callers when symbol names change across dialect inheritance hierarchies.</li>
+    <li><b>Sample sizes:</b> 19 single-repo cases (456 candidates), 3 curated cross-repo mutations (69 tests), 6 BACKTRACE mutants, 4 upstream PRs.</li>
+    <li><b>Running the tests is cheaper:</b> for both suites used here, executing the existing tests is faster than a model call and costs nothing.</li>
+    <li><b>Arm E and Arm D:</b> Arm E (Agentic Grep, 73.6% F1) scored below Arm D (128K BM25+Grep, 78.4% F1) on 13 mutants. The cause was not isolated.</li>
     <li><b>Known misses:</b> Forward Arm A missed M13 (9 FN); BACKTRACE had 1 timeout (M10:A) and 3 rejected patches.</li>
     <li><b>New-symbol citations:</b> Pre-PR base checkout verification flags methods introduced by the PR itself (e.g., PR #9672).</li>
     <li><b>Cold vs warm 3.005M calls:</b> Cold pass takes 302.8 s ($0.3092); warm calls reuse 99.94% KV cache in 106.3–129.0 s (~$0.034/call: $0.0348 E02, $0.0339 E03).</li>
@@ -409,6 +470,8 @@ Source: [`data/bench/real_prs.json`](data/bench/real_prs.json) · Evaluated stri
 
 Run whole-repository behavioral regression prediction and deterministic citation verification on **any** git repository and unified diff — and emit a **pytest regression test scaffold**. Default corpus cap is `--max-corpus-bytes 12800000` (12.8 MB / ~3.2M tokens), configurable per repository.
 
+Known limits: a citation passes if the symbol appears anywhere in the file, generated tests are `pytest.xfail` placeholders, and `fail-on-high` can fail a build on an unexecuted prediction.
+
 ```bash
 export SUBQ_API_KEY="your-subq-api-key"
 
@@ -421,7 +484,7 @@ python3 -m precog check \
   --json
 ```
 
-**Grounded `precog check` output excerpt** (grounded in [`data/bench/real_prs.json`](data/bench/real_prs.json) — upstream [`tobymao/sqlglot#9667`](https://github.com/tobymao/sqlglot/pull/9667), 3 of 11 findings shown):
+**Grounded `precog check` output excerpt** (grounded in [`data/bench/real_prs.json`](data/bench/real_prs.json) — upstream [`tobymao/sqlglot#9667`](https://github.com/tobymao/sqlglot/pull/9667), 3 of 11 findings shown; these three describe changes the PR itself makes):
 
 ```text
 precog check — tobymao/sqlglot
@@ -467,14 +530,15 @@ jobs:
 
 | Surface | URL | What to Inspect |
 | :--- | :--- | :--- |
-| **Command Deck** | [`precog-savant.vercel.app`](https://precog-savant.vercel.app) | 866K Matrix, 128K Wall, 19-Case Workbench, BACKTRACE |
-| **Judges Ledger** | [`precog-savant.vercel.app/judges`](https://precog-savant.vercel.app/judges) | 5-Arm Parity, 3.0M Cross-Repo, Real PRs & CLI, McNemar, Receipts |
+| **Command Deck** | [`precog-savant.vercel.app`](https://precog-savant.vercel.app) | 866K Matrix, 19-Case Workbench, BACKTRACE |
+| **Judges Ledger** | [`precog-savant.vercel.app/judges`](https://precog-savant.vercel.app/judges) | 5-Arm Parity, 3.0M Cross-Repo, Real PRs & CLI, Statistics, Receipts |
 | **Live Lab** | [`precog-savant.vercel.app/live`](https://precog-savant.vercel.app/live) | 48 allowlisted AST sites + live 866K optical glass chamber |
 | **Backend Health** | [`precog-api-rhx4.onrender.com/health`](https://precog-api-rhx4.onrender.com/health) | FastAPI health, corpus SHA-256, allowlist status |
 
 ```bash
 # 1. Offline zero-key audit (all 24 integrity checks)
 python3 -m precog verify
+python3 scripts/sync_docs.py --check
 
 # 2. Full unit & integration test suite
 pytest -q
@@ -510,9 +574,9 @@ python3 -m precog run S01 --arm A --json
 
 | Evaluation Dimension | Where to Verify |
 | :--- | :--- |
-| **Why 4M Context Matters** | [3.005M Ecosystem Card](#3005m-cross-repo-ecosystem-benchmark) · 1.0000 vs 0.6923 F1 (+30.77 pts), 99.94% warm cache, 23.2% faster |
-| **Statistical & Methodological Rigor** | [5-Arm Ablation Card](#19-case-ablation--1313-mutant-5-arm-parity) · Exact McNemar (p = 1.943e-05, 4.629e-07, 1.537e-08) · [Failure Autopsy](#honest-failure-autopsy-m13--m10) |
-| **Real-World Generalization & Utility** | [4 Post-Cutoff PRs](#4-real-post-cutoff-upstream-sqlglot-prs) (4/4, $0.1303) · [`precog check` & Action](#drop-in-precog-check-cli--github-action) · [BACKTRACE](#backtrace-reverse-debugging-proof) |
+| **Long Context** | [3.005M Demonstration](#3005m-cross-repo-ecosystem-demonstration) · 1.0000 vs 0.6923 F1 on 3 curated cases, 99.94% warm cache |
+| **Statistics & Method** | [Case-level statistics](#case-level-statistics) · [Errata](ERRATA.md) · [Failure Autopsy](#honest-failure-autopsy-m13--m10) |
+| **Utility** | [4 Upstream PRs](#4-upstream-sqlglot-prs) · [`precog check` & Action](#drop-in-precog-check-cli--github-action) · [BACKTRACE](#backtrace-reverse-debugging-proof) |
 | **Reproducibility & Live Craft** | `python3 -m precog verify` (24/24 PASS) · [67-Receipt Ledger](#complete-67-receipt-audit-ledger) · [Live App](https://precog-savant.vercel.app) |
 
 ---
@@ -520,6 +584,8 @@ python3 -m precog run S01 --arm A --json
 ## Links & License
 
 - **Live:** [`precog-savant.vercel.app`](https://precog-savant.vercel.app) · [`/judges`](https://precog-savant.vercel.app/judges) · [`/live`](https://precog-savant.vercel.app/live) · [`/docs`](https://precog-savant.vercel.app/docs) · [`api/health`](https://precog-api-rhx4.onrender.com/health)
+- **Demo Video:** [original entry post on X](https://x.com/Mowael777/status/2134190023666757744)
+- **Errata:** [`ERRATA.md`](ERRATA.md) · [`errata_stats.json`](data/addendum/errata_stats.json)
 - **Proof Files:** [`benchmark.json`](data/benchmark.json) · [`ecosystem_3m.json`](data/bench/ecosystem_3m.json) · [`arm_e_complete.json`](data/bench/arm_e_complete.json) · [`stats_mcnemar.json`](data/bench/stats_mcnemar.json) · [`backtrace.json`](data/bench/backtrace.json) · [`real_prs.json`](data/bench/real_prs.json) · [`failure_autopsy.md`](data/bench/failure_autopsy.md)
 - **License:** [MIT](LICENSE)
 

@@ -72,7 +72,7 @@
   <rect x="28" y="142" width="336" height="100" rx="10" fill="#FAFAFA" stroke="#E4E4E7" stroke-width="1"/>
   <text x="46" y="170" class="sans" font-size="14.5" font-weight="700" fill="#09090B">Single-Repo Compiler</text>
   <text x="46" y="196" class="mono" font-size="12" font-weight="600" fill="#3F3F46">sqlglot · 186 files · 865,882 tok</text>
-  <text x="46" y="218" class="mono" font-size="12" fill="#52525B">31 SQL dialects (+ base) · tests/ held out</text>
+  <text x="46" y="218" class="mono" font-size="12" fill="#52525B">32 dialect test modules · tests/ held out</text>
 
   <!-- Card 1B -->
   <rect x="28" y="266" width="336" height="100" rx="10" fill="#FAFAFA" stroke="#E4E4E7" stroke-width="1"/>

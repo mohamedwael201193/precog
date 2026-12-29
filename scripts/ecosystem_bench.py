@@ -9,7 +9,7 @@ Compares:
 
 Ground truth is obtained by running pytest locally on 69 pure-Python sqlmesh core unit
 tests (tests/core/test_dialect.py, test_schema_diff.py, test_macros.py) at baseline
-and under each of 3 real upstream sqlglot diffs.
+and under each of 3 curated sqlglot mutations.
 
 Usage:
   SUBQ_API_KEY=... python3 scripts/ecosystem_bench.py --out data/bench/ecosystem_3m.json
@@ -58,7 +58,7 @@ TEST_FILES = [
     "tests/core/test_macros.py",
 ]
 
-# 3 real upstream sqlglot diffs across 3 distinct core modules
+# 3 curated sqlglot mutations across 3 distinct core modules
 CASES = [
     {
         "id": "E01",
